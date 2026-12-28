@@ -373,7 +373,7 @@ function openPerson() {
 function openCoach() {
   hush();
   const D = $("#coach"), chips = `<button data-k="c">${L(X.circ)}</button><button data-k="m">${L(X.mem)}</button>` + COACH.map((c, i) => `<button data-c="${i}">${L(c.q)}</button>`).join("");
-  D.innerHTML = `<div class="chead">${GUIDE}<h3>${L(T.ask)}</h3><button data-x>${L(T.close)}</button></div><div class="log" aria-live="polite"><p>${L(T.hi)}</p></div><div class="chips">${chips}</div><form class="row"><input type="text" id="cq" autocomplete="off" aria-label="${L(T.type)}" placeholder="${L(T.type)}"><button class="go">${L(T.send)}</button></form>`;
+  D.innerHTML = `<div class="chead">${GUIDE}<h3>${L(T.ask)}</h3><button data-x>${L(T.close)}</button></div><div class="log" aria-live="polite"><p>${L(T.hi)}</p></div><div class="chips">${chips}</div><p class="small tel"><a href="tel:14416">Tele-MANAS 14416</a> · <a href="tel:112">112</a>${col() && col().counselling ? ` · <a href="tel:${col().counselling.replace(/\D/g, "")}">${col().counselling}</a>` : ""}</p><form class="row"><input type="text" id="cq" autocomplete="off" aria-label="${L(T.type)}" placeholder="${L(T.type)}"><button class="go">${L(T.send)}</button></form>`;
   const log = D.querySelector(".log"), add = (t, c) => { const p = document.createElement("p"); if (c) p.className = c; p.textContent = t; log.append(p); p.scrollIntoView({ block: "nearest" }); };
   const acts = l => { const p = document.createElement("div"); p.className = "chips"; l.forEach(([t, f, c]) => { const b = document.createElement("button"); b.textContent = t; if (c) b.className = c; b.onclick = f; p.append(b); }); log.append(p); p.scrollIntoView({ block: "nearest" }); };
   const person = [L(X.person), () => { D.close(); openPerson(); }, "go"], go = n => [L(X.open) + " " + n, () => { D.close(); location.hash = "stop-" + n; }];
@@ -385,7 +385,7 @@ function openCoach() {
   D.querySelector("form").onsubmit = e => {
     e.preventDefault(); const i = $("#cq"), q = i.value.trim(); if (!q) return; i.value = ""; add(q, "me");
     if (HELP_RE.test(q)) return reply(helpText());
-    const c = [...COACH].reverse().find(c => c.re.test(q)); reply(L(c ? c.a : COACH_NO)); if (c) rel(COACH.indexOf(c)); else acts([person]);
+    const c = [...COACH].reverse().find(c => c.re.test(q)); reply(L(c ? c.a : COACH_NO)); if (c) rel(COACH.indexOf(c)); if (!c || !(REL[COACH.indexOf(c)] || []).includes("p")) acts([person]); // a person is one tap away after every typed message
   };
   D.showModal();
 }
