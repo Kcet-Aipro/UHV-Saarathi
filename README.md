@@ -1,6 +1,6 @@
 # UHV with Saarathi
 
-A free, self-paced journey in Universal Human Values: 15 stops, 11 open now. English, Tamil and Thanglish. No login needed.
+A free, self-paced journey in Universal Human Values: 15 stops, all open. English, Tamil and Thanglish. No login needed.
 
 ## For another college
 
@@ -15,7 +15,7 @@ Your students' records go only to your own Sheet. Never put a class code or a st
 ## Files
 
 - `colleges.js`: one entry per college. `config.js`: stops, self-check, videos, guides.
-- `stop1.js` to `stop11.js`: one file per stop. Every student text is `[English, Tamil, Thanglish]`. `kural` holds the verse and its meaning.
+- `stop1.js` to `stop15.js`: one file per stop. Every student text is `[English, Tamil, Thanglish]`. `kural` holds the verse and its meaning.
 - `world.js`: the village drawing. `agent.js`: words for missions, suggestions and "Talk to a person".
 - `cast.js`, `saarathi.js`: characters and Saarathi's scripted replies. `app.js`, `style.css`, `index.html`: the site.
 - `Code.gs`: the tracking Sheet's script. The site itself does not use it.
