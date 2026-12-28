@@ -1,12 +1,12 @@
 /* UHV with Saarathi | KCET Cuddalore | edit this one file for each cohort.
    Every text that students read is written as [English, Tamil, Thanglish]. */
 window.UHV = {
-  cohort: "Pilot, January to March 2027",
+  cohort: "Self-paced",
   faculty: "Dr. S. Karthikeyan, Professor of Mechanical Engineering",
   college: "Krishnasamy College of Engineering & Technology, Cuddalore",
   tamilReviewed: true,           // Stops 1 to 3 and the menus were approved on 28 Dec 2026. Later stops carry their own taReviewed mark.
-  pace: false,                   // true: each stop opens on its date below. false: all finished stops are open (for preview)
-  opens: ["2027-01-18", "2027-01-25", "2027-02-01", "2027-02-08", "2027-02-15", "2027-02-22", "2027-03-01"],
+  pace: false,                   // self-paced: every finished stop is open. A college that wants fixed dates sets true and fills opens.
+  opens: [],                     // optional, for example ["2027-07-05", "2027-07-12"]
   endpoint: "https://script.google.com/macros/s/AKfycbzFkYIRNCuxL7e_ZrIRtfA_JyDLdjixiCqLJVLiofuu9ah5fcj7OUYxHXfSPE37u3vxbg/exec",
   counselling: "04142 285 601",  // Guidance and Counselling Cell
   guide: "saarathi",             // saarathi, kayal or maran

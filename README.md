@@ -14,7 +14,7 @@ Stories, activities and drawings are original. Influence: UHV-I material by NC-U
 
 Tracking: paste Code.gs into a Google Sheet (Extensions > Apps Script), deploy it as a web app, and put its address in `endpoint` in `config.js`. Never put the class code here.
 
-Pacing: set `pace: true` in `config.js` before the pilot, so that each stop opens on its date in `opens`. Raise "Open stops" in the Sheet as stops open.
+Pacing: self-paced by default. For fixed dates, set `pace: true` and fill `opens` in `config.js`. Raise "Open stops" in the Sheet as new stops are added.
 Tamil: when a stop is approved, delete its `taReviewed: false` line.
 
 Each stop file has a `kural` line: number, the two lines of the verse, and the meaning in three languages.
