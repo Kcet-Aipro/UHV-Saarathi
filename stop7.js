@@ -1,7 +1,7 @@
 /* Stop 7. Original story and activities. Influence: UHV-I Session 7 (self-regulation and health).
    Kept free of weights, calories, food rules and targets on purpose. */
 STOPS[7] = {
-  taReviewed: false,
+  taReviewed: true,
   aim: ["The bus is serviced every night. Who services yours?", "பேருந்துக்குத் தினமும் பராமரிப்பு உண்டு. உங்கள் வண்டிக்கு?", "Bus-க்கு தினமும் service இருக்கு. உங்க வண்டிக்கு?"],
   kural: { n: 948, v: ["நோய்நாடி நோய்முதல் நாடி அதுதணிக்கும்", "வாய்நாடி வாய்ப்பச் செயல்."], m: ["Find the illness, find its cause, find what will ease it, and then act well.", "நோயை அறிந்து, அதன் காரணத்தை அறிந்து, தணிக்கும் வழியை அறிந்து, பொருத்தமாகச் செயல்பட வேண்டும்.", "நோய் என்னன்னு பார்த்து, காரணம் என்னன்னு பார்த்து, சரியாக்குற வழியைப் பார்த்து, சரியா செய்யணும்."] },
   story: [

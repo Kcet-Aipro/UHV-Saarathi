@@ -1,6 +1,6 @@
 /* Stop 4. Original story and activities. Influence: UHV-I Session 4 (happiness and excitement, process of self-exploration). */
 STOPS[4] = {
-  taReviewed: false,
+  taReviewed: true,
   aim: ["Some joys fade by evening. Some stay.", "சில மகிழ்ச்சிகள் மாலைக்குள் மறையும். சில நிலைக்கும்.", "சில சந்தோஷம் evening-க்குள்ள போயிடும். சிலது தங்கும்."],
   kural: { n: 39, v: ["அறத்தான் வருவதே இன்பம்மற் றெல்லாம்", "புறத்த புகழும் இல."], m: ["Joy is what comes from living rightly. The rest lies outside it, and brings no true praise.", "அறவழியில் வருவதே இன்பம். மற்றவை அதற்குப் புறம்பானவை, உண்மையான புகழும் அவற்றில் இல்லை.", "சரியா வாழ்றதுல இருந்து வர்றதுதான் இன்பம். மத்ததெல்லாம் அதுக்கு வெளிய, உண்மையான புகழும் அதுல இல்ல."] },
   story: [

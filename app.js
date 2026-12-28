@@ -294,7 +294,7 @@ function agentCard() {
 /* ---- missions ---- */
 function missions() {
   const mine = OPEN.filter(n => st(n).act != null), duo = OPEN.filter(n => X.duos[n]), tag = n => `<span class="small">${L(X.fromStop)} ${n}: ${L(C.stops[n - 1].t)}</span>`;
-  return `<section class="band soft"><div class="in"><h1>${L(X.quests)}</h1><p>${L(X.questsS)}</p>${S.lang ? `<p class="small">${L(X.review)}</p>` : ""}</div></section>
+  return `<section class="band soft"><div class="in"><h1>${L(X.quests)}</h1><p>${L(X.questsS)}</p>${S.lang && !C.tamilReviewed ? `<p class="small">${L(X.review)}</p>` : ""}</div></section>
 <section class="band"><div class="in"><h2>${L(X.mine)}</h2>${mine.length ? mine.map(n => { const s = st(n); return `<div class="quest ${s.told != null && s.told < 2 ? "lit" : ""}">${tag(n)}<h3>${L(STOPS[n].dos[s.act])}</h3><p><b>${L(X.how)}</b></p><div class="row">${X.res.map((r, i) => `<button data-tell="${n}" data-v="${i}" aria-pressed="${s.told === i}">${L(r)}</button>`).join("")}</div>${s.told != null ? say(L(X.resA[s.told]), HELPER) + `<label for="saw-${n}"><b>${L(X.saw)}</b></label><p class="small">${L(T.priv)}</p><textarea id="saw-${n}" rows="3" data-saw="${n}"></textarea><div id="sh${n}"></div>` : ""}</div>`; }).join("") : `<p>${L(X.none)}</p>`}</div></section>
 <section class="band sea"><div class="in"><h2>${L(X.duo)}</h2><p>${L(X.duoS)}</p><div class="cols">${duo.map(n => `<div class="quest ${st(n).duo ? "lit" : ""}">${tag(n)}<h3>${L(X.duos[n])}</h3>${st(n).duo ? `<p><b>${L(X.duoOk)}</b></p>` : `<button data-duo="${n}">${L(X.duoGo)}</button>`}</div>`).join("")}</div></div></section>`;
 }

@@ -4,7 +4,7 @@ window.UHV = {
   cohort: "Self-paced",
   faculty: "Dr. S. Karthikeyan, Professor of Mechanical Engineering",
   college: "Krishnasamy College of Engineering & Technology, Cuddalore",
-  tamilReviewed: true,           // Stops 1 to 3 and the menus were approved on 28 Dec 2026. Later stops carry their own taReviewed mark.
+  tamilReviewed: true,           // All text up to Stop 7 was approved on 28 Dec 2026. A later stop under review sets taReviewed: false.
   pace: false,                   // self-paced: every finished stop is open. A college that wants fixed dates sets true and fills opens.
   opens: [],                     // optional, for example ["2027-07-05", "2027-07-12"]
   guide: "saarathi",             // saarathi, kayal or maran

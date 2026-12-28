@@ -1,6 +1,6 @@
 /* Stop 6. Original story and activities. Influence: UHV-I Session 6 (sources of imagination, peer pressure). */
 STOPS[6] = {
-  taReviewed: false,
+  taReviewed: true,
   aim: ["Find out who is choosing when you choose.", "நீங்கள் தேர்ந்தெடுக்கும்போது, யார் தேர்ந்தெடுக்கிறார்கள் என்று அறியுங்கள்.", "நீங்க choose பண்ணும்போது, யார் choose பண்றாங்கன்னு கண்டுபிடிங்க."],
   kural: { n: 34, v: ["மனத்துக்கண் மாசிலன் ஆதல் அனைத்தறன்", "ஆகுல நீர பிற."], m: ["To be clean in one's own mind is the whole of virtue. The rest is noise.", "மனத்தில் குற்றமின்றி இருப்பதே முழு அறம். மற்றவை வெறும் ஆரவாரம்.", "மனசுல தப்பு இல்லாம இருக்கிறதுதான் முழு அறம். மத்ததெல்லாம் வெறும் சத்தம்."] },
   story: [
