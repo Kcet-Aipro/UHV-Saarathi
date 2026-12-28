@@ -4,6 +4,13 @@ let S = { lang: 0, stops: {}, pre: [], post: [] };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const L = a => Array.isArray(a) ? (a[S.lang] || a[0]) : a;
+window.L3 = L;
+const COLS = window.COLLEGES || {}, col = () => COLS[S.college] || null;
+{ const q = new URLSearchParams(location.search).get("c"); if (S.me && !S.college) S.college = "kcet"; else if (q && COLS[q] && !S.me) S.college = q; }
+const helpText = () => L(HELP) + (col() && col().counselling ? ": " + col().counselling : "");
+const back = () => Object.keys(S.stops).filter(n => S.stops[n].punched).map(Number);
+const lamps = () => Object.values(S.stops).filter(s => (s.told != null && s.told < 2) || s.duo).reduce((a, s) => a + (s.told != null && s.told < 2 ? 1 : 0) + (s.duo ? 1 : 0), 0);
+const colPick = () => `<p>${L(X.colS)}</p><label for="col"><b>${L(X.col)}</b></label><select id="col" ${S.me ? "disabled" : ""}><option value="">${L(X.colNo)}</option>${Object.keys(COLS).map(k => `<option value="${k}" ${S.college === k ? "selected" : ""}>${L(COLS[k].name)}</option>`).join("")}</select>`;
 const st = n => S.stops[n] || (S.stops[n] = { step: 0, sort: [], check: [], road: [], pot: [5, 5, 5], peel: [], note: "" });
 const T = {
   home: ["Route", "பயணம்", "Route"], pass: ["My tickets", "என் பயணச்சீட்டுகள்", "என் tickets"], tog: ["Together in class", "வகுப்பில் ஒன்றாக", "Class-ல together"], about: ["About", "பற்றி", "About"],
@@ -64,12 +71,14 @@ function speak(text, btn, ta) {
 }
 const listen = '<button class="listen" data-listen></button>';
 const say = (h, who) => `<div class="say">${who || GUIDE}<p>${who && C.helper ? `<b class="who">${L(CAST[C.helper].name)}</b>` : ""}${h}</p></div>`;
-const helpBox = () => `<p class="help" role="alert">${L(HELP)}</p>`;
+const helpBox = () => `<p class="help" role="alert">${helpText()}</p><p><button class="go" data-human>${L(X.person)}</button></p>`;
 
 /* ---- pages ---- */
 function home() {
   const nxt = OPEN.find(n => !st(n).punched) || 1, any = OPEN.some(n => st(n).choice != null);
-  return `<section class="hero"><div class="in"><h1>${L(T.hero)}</h1><p>${L(T.sub)}</p><div class="row"><a class="btn go" href="#stop-${nxt}">${any ? L(T.cont) + " " + nxt : L(T.start)}</a><a class="btn" href="#tickets">${L(T.meT)}</a></div></div>${scene(L(T.board))}</section>
+  return `<section class="hero"><div class="in"><h1>${L(T.hero)}</h1><p>${L(T.sub)}</p><div class="row"><a class="btn go" href="#stop-${nxt}">${any ? L(T.cont) + " " + nxt : L(T.start)}</a><a class="btn" href="#missions">${L(X.quests)}</a></div></div>${scene(L(T.board))}</section>
+${agentCard()}
+<section class="village"><div class="in"><h2>${L(X.world)}</h2><p>${L(X.worldS)}</p><p class="tally"><b>${back().length} / 15</b> ${L(X.back)} <b>${lamps()}</b> ${L(X.lamps)}</p></div><div class="wscroll" tabindex="0">${worldSvg(back(), lamps(), { open: OPEN, label: L(X.world) })}</div><p class="in small">${L(X.swipe)}</p></section>
 <section class="band"><div class="in"><h2>${L(T.route)}</h2><p class="key">${C.groups.map((g, i) => `<b style="--c:${COL[i]}">${L(g)}</b>`).join("")}</p>
 <ol class="route">${C.stops.map((s, i) => { const n = i + 1, o = isOpen(n); return `<li class="${o ? "open" : ""}" style="--c:${COL[s.g]}"><i>${n}</i>${o ? `<a href="#stop-${n}">${L(s.t)}</a>` : L(s.t)}<small>${o ? (st(n).punched ? L(T.got) : L(T.open)) : STOPS[n] && C.pace ? L(T.from) + " " + day(C.opens[i]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : L(T.soon)}</small></li>`; }).join("")}</ol></div></section>
 ${C.helper ? `<section class="band soft"><div class="in"><h2>${L(T.crew)}</h2><div class="crew">${[[C.guide, T.crewS], [C.helper, T.crewK]].map(([w, t]) => `<div>${CAST[w].svg}<div><h3>${L(CAST[w].name)}</h3><p>${L(t)}</p></div></div>`).join("")}</div></div></section>` : ""}
@@ -128,7 +137,7 @@ function drawPot(d, s) {
 const check = (n, d, s) => `<h2>${L(T.checkT)}</h2>${d.check.map((q, i) => `<div style="margin:22px 0"><h3>${L(q[0])}</h3><div class="stack3">${q[1].map((o, j) => `<button data-q="${i}" data-v="${j}" aria-pressed="${s.check[i] === j}">${L(o)}</button>`).join("")}</div>${s.check[i] != null ? `<p class="why">${s.check[i] === q[2] ? L(T.yes) + " " + L(q[3]) : L(T.tryA)}</p>` : ""}</div>`).join("")}`;
 const live = (n, d, s) => {
   const ok = doneList(n), miss = ok.map((o, i) => o ? "" : L(T.steps[i])).filter(Boolean);
-  return `<h2>${L(T.doT)}</h2><div class="stack3">${d.dos.map((x, i) => `<button data-act="${i}" aria-pressed="${s.act === i}">${L(x)}</button>`).join("")}</div>
+  return `<h2>${L(T.doT)}</h2><div class="stack3">${d.dos.map((x, i) => `<button data-act="${i}" aria-pressed="${s.act === i}">${L(x)}</button>`).join("")}</div>${s.act != null ? `<p class="why">${L(X.tellLater)} <a href="#missions">${L(X.quests)}</a></p>` : ""}
 <h2 style="margin-top:30px"><label for="note-${n}">${L(T.noteT)}</label></h2><p class="small">${L(T.priv)}</p><textarea id="note-${n}" rows="4" data-note placeholder="${L(T.noteP)}"></textarea><div id="nh"></div>
 ${say(`<b>${L(T.circT)}.</b> ${L(d.circle)}`, HELPER)}
 <div class="row">${s.punched ? `<b>${L(T.done)}</b>` : `<button class="go" data-punch ${miss.length ? "disabled" : ""}>${L(T.punch)}</button>`}${isOpen(n + 1) ? `<a class="btn" href="#stop-${n + 1}">${L(T.nexts)} ${S.lang === 1 ? "" : n + 1}</a>` : `<a class="btn" href="#tickets">${L(T.passT)}</a>`}</div>${miss.length ? `<p class="small">${L(T.need)} ${miss.join(", ")}</p>` : ""}
@@ -136,7 +145,7 @@ ${say(`<b>${L(T.circT)}.</b> ${L(d.circle)}`, HELPER)}
 <p class="small">Story and activities are original. Influence: ${d.credit}, UHV Foundation and AICTE (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>).</p>`;
 };
 const joinBox = () => S.me ? `<h2>${L(T.joinT)}</h2><p><b>${L(T.joined)} ${S.me.reg}</b><br>${S.err ? L(T.err[S.err]) : pending().length ? L(T.unsent) : L(T.synced)}</p><p class="small">${L(T.joinS)}</p><button data-leave>${L(T.leave)}</button>`
-  : `<h2>${L(T.joinT)}</h2><p>${L(T.joinS)}</p><form id="jf" novalidate><p><label for="jr">${L(T.regL)}</label><input type="text" id="jr" inputmode="numeric" autocomplete="off" maxlength="14"></p><p><label for="jc">${L(T.codeL)}</label><input type="text" id="jc" autocomplete="off" maxlength="30"></p><div class="row"><button class="go">${L(T.joinB)}</button></div><p id="je" role="alert"></p></form>`;
+  : `<h2>${L(T.joinT)}</h2>${colPick()}${!col() ? "" : !col().endpoint ? `<p>${L(X.colReg)}</p>` : `<p>${L(T.joinS)}</p><form id="jf" novalidate><p><label for="jr">${L(T.regL)}</label><input type="text" id="jr" inputmode="numeric" autocomplete="off" maxlength="14"></p><p><label for="jc">${L(T.codeL)}</label><input type="text" id="jc" autocomplete="off" maxlength="30"></p><div class="row"><button class="go">${L(T.joinB)}</button></div><p id="je" role="alert"></p></form>`}`;
 function tickets() {
   const sc = (k, t) => `<div><h3>${L(t)}</h3>${C.selfCheck.map((q, i) => `<div class="scale"><div>${L(q)}</div><div class="row">${[1, 2, 3, 4, 5].map(v => `<button data-me="${k}" data-i="${i}" data-v="${v}" aria-pressed="${S[k][i] === v}">${v}</button>`).join("")}</div></div>`).join("")}</div>`;
   return `<section class="band soft"><div class="in"><h1>${L(T.passT)}</h1><p>${L(T.passS)}</p><div class="tix">${OPEN.map(n => { const y = st(n).punched; return `<a href="#stop-${n}" style="text-decoration:none" class="tik ${y ? "yes" : "no"}"><b>${n}. ${L(C.stops[n - 1].t)}</b>${y ? L(T.got) + ", " + y : L(T.notyet)}</a>`; }).join("")}</div></div></section>
@@ -160,11 +169,11 @@ function together() {
 <h3 style="margin-top:26px">More</h3><ul class="vids">${C.official.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener"><b>${v.t}</b></a></li>`).join("")}</ul></div></section>`;
 }
 function about() {
-  return `<section class="band soft"><div class="in"><h1>${L(T.about)}</h1><p>A beyond-curriculum journey in Universal Human Values for engineering students, about 20 minutes a stop, at your own pace.</p></div></section>
+  return `<section class="band soft"><div class="in"><h1>${L(T.about)}</h1><p>A self-paced journey in Universal Human Values for college students and anyone who wishes to explore, about 20 minutes a stop, at your own pace.</p></div></section>
 <section class="band"><div class="in"><h2>Objectives and outcomes</h2>${tbl(["Objective", "The learner can", "Stops", "Evidence"], [["Explore oneself", "Tell natural acceptance from outside influence", "1 to 4", "Sorting activity, start and end self-check"], ["Harmony in myself", "Separate the needs of self and body, and plan for health", "5 to 7", "Weekly practice"], ["Harmony in the family", "Respond instead of reacting, with trust and respect", "8 to 11", "Role-play choices"], ["Society and nature", "State a personal role and act on it once", "12 to 15", "Action plan, self-evaluation"]])}
 <p class="small">Outcomes are drafted for this course by the faculty team.</p></div></section>
 <section class="band sea"><div class="in"><h2>Credits</h2><p>The stories, activities, drawings and wording on this site are original. The sequence of topics and the central proposals are influenced by the UHV-I material prepared by NC-UHV, AICTE with UHV Foundation (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>), and by "A Foundation Course in Human Values and Professional Ethics" and its Teachers' Manual. This is not an official UHV Foundation or AICTE site.</p>
-<h2 style="margin-top:26px">Privacy and help</h2><p>Your story choices, sorting answers and notes are stored only in this browser and are never sent. If you join your class, your teacher receives your register number, stops completed, first-try check scores, self-check scores and language. On a shared phone, sign out from My tickets to clear everything.</p><p>Need to talk to someone? Guidance and Counselling Cell, ${C.counselling}. Tele-MANAS 14416, free, any hour. Emergency 112. Anti-ragging helpline 1800-180-5522.</p></div></section>`;
+<h2 style="margin-top:26px">Bring this to your college</h2><p>Anyone may learn here without joining. A college can add its own name, counsellor number and tracking sheet, so its students' records stay with that college. The steps are in the README of the site's GitHub repository.</p><h2 style="margin-top:26px">Is Saarathi an AI?</h2><p>Saarathi works on your phone with fixed rules and replies written beforehand. He remembers your journey only in this browser, and he sends nothing to any AI service.</p><h2 style="margin-top:26px">Privacy and help</h2><p>Your story choices, sorting answers and notes are stored only in this browser and are never sent. If you join your class, your teacher receives your register number, stops completed, first-try check scores, self-check scores and language. On a shared phone, sign out from My tickets to clear everything.</p><p>Need to talk to someone? Tele-MANAS 14416, free, any hour. Emergency 112. Anti-ragging helpline 1800-180-5522.</p></div></section>`;
 }
 
 /* ---- routing and events ---- */
@@ -173,15 +182,18 @@ function render(top) {
   hush();
   const h = location.hash.slice(1) || "home", m = /^stop-(\d+)$/.exec(h), n = m && isOpen(+m[1]) ? +m[1] : 0;
   document.documentElement.lang = S.lang ? "ta" : "en";
-  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "together" ? together() : h === "about" ? about() : home();
+  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : home();
   cur = n;
-  $("#nav").innerHTML = [["home", T.home], ["tickets", T.pass], ["together", T.tog], ["about", T.about]].map(([k, t]) => `<a href="#${k}" ${h === k ? 'aria-current="page"' : ""}>${L(t)}</a>`).join("");
+  $("#nav").innerHTML = [["home", T.home], ["missions", X.quests], ["tickets", T.pass], ["together", T.tog], ["about", T.about]].map(([k, t]) => `<a href="#${k}" ${h === k ? 'aria-current="page"' : ""}>${L(t)}</a>`).join("");
   [0, 1, 2].forEach(i => $("#lang-" + i).setAttribute("aria-pressed", S.lang === i));
   $("#ask").innerHTML = `<b>${L(T.ask)}</b>${GUIDE}`; $("#ask").setAttribute("aria-label", L(T.ask));
-  $("#foot").innerHTML = `<div class="in"><p>${C.faculty}, ${C.college}</p><p>Influenced by the UHV-I course of UHV Foundation and AICTE. ${C.tamilReviewed ? "" : L(T.draft)}</p></div>`;
+  $("#foot").innerHTML = `<div class="in"><p>Created by ${C.faculty}, ${C.college}</p><p>Influenced by the UHV-I course of UHV Foundation and AICTE. ${C.tamilReviewed ? "" : L(T.draft)}</p></div>`;
   document.querySelectorAll("[data-listen],[data-listenk]").forEach(b => b.textContent = L(T.listen));
   const t = $("[data-note]"); if (t) { t.value = st(n).note; noteHelp(t); }
   if (n && STOPS[n].toy === "pot") drawPot(STOPS[n], st(n));
+  $("#human").textContent = L(X.person);
+  document.querySelectorAll("[data-saw]").forEach(t => { t.value = st(+t.dataset.saw).saw || ""; });
+  const w = $(".wscroll"); if (w) { const nx = OPEN.find(n => !st(n).punched) || back().pop() || 1, b = WORLD[nx - 1].box; w.scrollLeft = (b[0] + b[2] / 2) / 1500 * w.scrollWidth - w.clientWidth / 2; }
   if (top) scrollTo(0, 0);
 }
 const noteHelp = t => { $("#nh").innerHTML = HELP_RE.test(t.value) ? helpBox() : ""; };
@@ -190,11 +202,16 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset, s = cur ? st(cur) : null, has = k => k in d;
   if (b.id.startsWith("lang-")) { S.lang = +b.id.slice(5); save(); return render(); }
-  if (b.id === "ask") return openCoach();
+  if (b.id === "ask" || "coach" in d) return openCoach();
+  if (b.id === "human" || has("human")) return openPerson();
+  if (has("copy")) return copy(b);
+  if (has("mood")) { mood = +d.mood; return render(); }
+  if (has("tell")) { const q = st(+d.tell); q.told = +d.v; return upd(); }
+  if (has("duo")) { st(+d.duo).duo = true; toast(L(X.duoOk)); return upd(); }
   if (has("listen")) return speak((b.closest(".card,.in").querySelector("[data-read]") || {}).innerText || "", b);
   if (has("listenk")) return speak($("[data-kural]").innerText, b, true);
   if (has("me")) { S[d.me][d.i] = +d.v; clearTimeout(sync.t); sync.t = setTimeout(sync, 8000); return upd(); }
-  if (has("leave")) { if (!b.armed) { b.armed = true; b.textContent = L(T.leaveQ); return; } S = { lang: S.lang, stops: {}, pre: [], post: [] }; save(); toast("✓"); return render(); }
+  if (has("leave")) { if (!b.armed) { b.armed = true; b.textContent = L(T.leaveQ); return; } S = { lang: S.lang, college: S.college, stops: {}, pre: [], post: [] }; save(); toast("✓"); return render(); }
   if (!s) return;
   if (has("step")) { s.step = +d.step; save(); render(); const p = $(".steps"); p.scrollIntoView({ block: "center" }); p.children[s.step].focus({ preventScroll: true }); }
   else if (has("choice")) { s.choice = +d.choice; upd(); }
@@ -210,14 +227,16 @@ document.addEventListener("click", e => {
   else if (has("loud")) { s.radio.l = +d.loud; upd(); }
   else if (has("shut")) { s.shut = s.road[1]; s.road[1] = null; upd(); }
   else if (has("q")) { s.first = s.first || []; if (s.first[+d.q] == null) s.first[+d.q] = +d.v; s.check[+d.q] = +d.v; upd(); }
-  else if (has("act")) { s.act = +d.act; upd(); }
-  else if (has("punch")) { s.punched = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }); upd(); toast(L(T.done)); sync(); }
+  else if (has("act")) { if (s.act !== +d.act) { s.act = +d.act; s.actAt = Date.now(); s.told = null; } upd(); }
+  else if (has("punch")) { s.punched = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }); upd(); sync(); wonBox(cur); }
 });
 document.addEventListener("input", e => {
   const t = e.target;
   if ("pot" in t.dataset) { st(cur).pot[+t.dataset.pot] = +t.value; save(); drawPot(STOPS[cur], st(cur)); }
+  if ("saw" in t.dataset) { st(+t.dataset.saw).saw = t.value; save(); $("#sh" + t.dataset.saw).innerHTML = HELP_RE.test(t.value) ? helpBox() : ""; }
   if ("note" in t.dataset) { st(cur).note = t.value; save(); noteHelp(t); }
 });
+document.addEventListener("change", e => { if (e.target.id === "col") { S.college = e.target.value; save(); render(); const x = $("#col"); if (x) x.focus({ preventScroll: true }); } });
 addEventListener("hashchange", () => render(true));
 
 /* ---- class register: sends only what joinS lists ---- */
@@ -228,9 +247,9 @@ function pending() {
   return out;
 }
 async function post(me, items) {
-  if (!C.endpoint) return "off";
+  const url = col() && col().endpoint; if (!url) return "off";
   try {
-    const r = await fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ reg: me.reg, code: me.code, lang: S.lang, items: items.map(({ key, ...x }) => x) }) });
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ reg: me.reg, code: me.code, lang: S.lang, items: items.map(({ key, ...x }) => x) }) });
     const j = await r.json(); return j.ok ? "" : T.err[j.error] ? j.error : "net";
   } catch (e) { return "net"; }
 }
@@ -256,18 +275,63 @@ document.addEventListener("submit", async e => {
 });
 addEventListener("online", sync);
 
+/* ---- Saarathi's next-step rules ---- */
+let mood = null;
+function nextStep() {
+  const due = OPEN.find(n => { const s = st(n); return s.act != null && s.told == null && (s.punched || s.actAt) && Date.now() - (s.actAt || 0) > 1728e5; });
+  const mid = OPEN.find(n => { const s = st(n); return !s.punched && (s.choice != null || s.sort.length); }), nx = OPEN.find(n => !st(n).punched), full = k => [0, 1, 2, 3, 4].every(i => S[k][i]);
+  if (due) return { k: "tell", t: L(X.sTell) + " " + L(STOPS[due].dos[st(due).act]), h: "missions", b: X.lTell };
+  if (mid) return { k: "go", t: L(X.sGo) + " " + L(C.stops[mid - 1].t), h: "stop-" + mid, b: X.lGo };
+  if (!full("pre") && !back().length) return { k: "pre", t: L(X.sPre), h: "tickets", b: X.lPre, alt: nx };
+  if (nx) return { k: "next", t: L(X.sNext) + " " + L(C.stops[nx - 1].t), h: "stop-" + nx, b: X.lNext };
+  return full("post") ? { k: "end", t: L(X.sAll), h: "stop-1", b: X.lNext } : { k: "end", t: L(X.sEnd), h: "tickets", b: X.lPre };
+}
+function agentCard() {
+  const a = nextStep(), any = back().length || OPEN.some(n => st(n).choice != null);
+  return `<section class="band agent"><div class="in"><div class="say">${GUIDE}<div><p><b>${L(any ? X.again : X.hello)}</b> ${a.t}</p><div class="row"><a class="btn go" href="#${a.h}">${L(a.b)}</a>${a.alt ? `<a class="btn" href="#stop-${a.alt}">${L(T.start)}</a>` : ""}<button data-coach>${L(T.ask)}</button></div><details><summary>${L(X.why)}</summary><p class="small">${L(X.whyT[a.k])} ${L(X.whyP)}</p></details></div></div>
+<div class="mood"><b>${L(X.mood)}</b><div class="row">${X.moods.map((m, i) => `<button data-mood="${i}" aria-pressed="${mood === i}">${L(m)}</button>`).join("")}</div>${mood != null ? `<p role="status">${L(X.moodA[mood])}</p>${mood === 3 ? `<button class="go" data-human>${L(X.person)}</button>` : ""}` : ""}</div></div></section>`;
+}
+/* ---- missions ---- */
+function missions() {
+  const mine = OPEN.filter(n => st(n).act != null), duo = OPEN.filter(n => X.duos[n]), tag = n => `<span class="small">${L(X.fromStop)} ${n}: ${L(C.stops[n - 1].t)}</span>`;
+  return `<section class="band soft"><div class="in"><h1>${L(X.quests)}</h1><p>${L(X.questsS)}</p>${S.lang ? `<p class="small">${L(X.review)}</p>` : ""}</div></section>
+<section class="band"><div class="in"><h2>${L(X.mine)}</h2>${mine.length ? mine.map(n => { const s = st(n); return `<div class="quest ${s.told != null && s.told < 2 ? "lit" : ""}">${tag(n)}<h3>${L(STOPS[n].dos[s.act])}</h3><p><b>${L(X.how)}</b></p><div class="row">${X.res.map((r, i) => `<button data-tell="${n}" data-v="${i}" aria-pressed="${s.told === i}">${L(r)}</button>`).join("")}</div>${s.told != null ? say(L(X.resA[s.told]), HELPER) + `<label for="saw-${n}"><b>${L(X.saw)}</b></label><p class="small">${L(T.priv)}</p><textarea id="saw-${n}" rows="3" data-saw="${n}"></textarea><div id="sh${n}"></div>` : ""}</div>`; }).join("") : `<p>${L(X.none)}</p>`}</div></section>
+<section class="band sea"><div class="in"><h2>${L(X.duo)}</h2><p>${L(X.duoS)}</p><div class="cols">${duo.map(n => `<div class="quest ${st(n).duo ? "lit" : ""}">${tag(n)}<h3>${L(X.duos[n])}</h3>${st(n).duo ? `<p><b>${L(X.duoOk)}</b></p>` : `<button data-duo="${n}">${L(X.duoGo)}</button>`}</div>`).join("")}</div></div></section>`;
+}
+/* ---- something returns to the village ---- */
+function wonBox(n) {
+  const D = $("#won"), nx = OPEN.find(m => !st(m).punched);
+  D.innerHTML = `<h2 id="wt">${L(X.won)}</h2>${worldSvg(back(), 0, { only: n, pop: n, open: [] })}<h3>${L(WORLD[n - 1].t)}</h3><p>${L(T.done)}</p><div class="row"><button class="go" data-w="home">${L(X.see)}</button>${nx ? `<button data-w="stop-${nx}">${L(T.nexts)} ${S.lang === 1 ? "" : nx}</button>` : ""}<button data-w="">${L(T.close)}</button></div>`;
+  D.onclick = e => { const b = e.target.closest("[data-w]"); if (e.target === D || b) { D.close(); if (b && b.dataset.w) location.hash = b.dataset.w; } };
+  D.showModal();
+}
+/* ---- a real person ---- */
+async function copy(b, t) { try { await navigator.clipboard.writeText(t || $(b.dataset.copy).textContent); b.textContent = L(X.copied); } catch (e) { toast(L(T.err.net)); } }
+function openPerson() {
+  hush();
+  const D = $("#person"), c = col(), tel = n => `<a class="btn" href="tel:${n.replace(/\D/g, "")}">${n}</a>`, row = (t, b, s) => `<li><div><b>${L(t)}</b>${s ? `<span class="small">${s}</span>` : ""}</div>${b}</li>`;
+  D.innerHTML = `<h2 id="pt">${L(X.person)}</h2><p>${L(X.personS)}</p><ul class="plist">${row(X.p1, "", L(X.p1s))}${row(X.p2, c && c.counselling ? tel(c.counselling) : "", c && c.counselling ? L(c.name) : L(X.p2s))}${row(X.p3, tel("14416"))}${row(X.p4, tel("112"))}${row(X.p5, tel("1800-180-5522"))}</ul><h3>${L(X.sayT)}</h3><p class="qcard" id="sayq">${L(X.sayQ)}</p><div class="row"><button data-copy="#sayq">${L(X.copy)}</button><button data-x>${L(T.close)}</button></div>`;
+  D.onclick = e => { const b = e.target.closest("button"); if (e.target === D || (b && "x" in b.dataset)) D.close(); };
+  D.showModal();
+}
+
 /* ---- coach ---- */
 function openCoach() {
   hush();
-  const D = $("#coach"), chips = COACH.map((c, i) => `<button data-c="${i}">${L(c.q)}</button>`).join("");
+  const D = $("#coach"), chips = `<button data-k="c">${L(X.circ)}</button><button data-k="m">${L(X.mem)}</button>` + COACH.map((c, i) => `<button data-c="${i}">${L(c.q)}</button>`).join("");
   D.innerHTML = `<div class="chead">${GUIDE}<h3>${L(T.ask)}</h3><button data-x>${L(T.close)}</button></div><div class="log" aria-live="polite"><p>${L(T.hi)}</p></div><div class="chips">${chips}</div><form class="row"><input type="text" id="cq" autocomplete="off" aria-label="${L(T.type)}" placeholder="${L(T.type)}"><button class="go">${L(T.send)}</button></form>`;
   const log = D.querySelector(".log"), add = (t, c) => { const p = document.createElement("p"); if (c) p.className = c; p.textContent = t; log.append(p); p.scrollIntoView({ block: "nearest" }); };
-  const reply = t => { add(t); if (t === L(HELP)) return; D.classList.add("talking"); clearTimeout(openCoach.t); openCoach.t = setTimeout(() => D.classList.remove("talking"), Math.min(5000, t.length * 25)); };
-  D.onclick = e => { const b = e.target.closest("button"); if (e.target === D || (b && "x" in b.dataset)) return D.close(); if (b && b.dataset.c) { const c = COACH[b.dataset.c]; add(L(c.q), "me"); reply(L(c.a)); } };
+  const acts = l => { const p = document.createElement("div"); p.className = "chips"; l.forEach(([t, f, c]) => { const b = document.createElement("button"); b.textContent = t; if (c) b.className = c; b.onclick = f; p.append(b); }); log.append(p); p.scrollIntoView({ block: "nearest" }); };
+  const person = [L(X.person), () => { D.close(); openPerson(); }, "go"], go = n => [L(X.open) + " " + n, () => { D.close(); location.hash = "stop-" + n; }];
+  const rel = i => { const l = (REL[i] || []).map(r => r === "p" ? person : go(r)); if (l.length) acts(l); };
+  const circle = () => { const l = []; Object.keys(S.stops).forEach(n => STOPS[n] && (S.stops[n].sort || []).forEach((v, i) => { if (v) l.push(STOPS[n].sort[i]); })); if (!l.length) return reply(L(X.circ0)); reply(L(X.circ1)); acts(l.slice(0, 5).map(t => [L(t), () => { const q = L(X.circ2[0]) + "\"" + L(t) + "\"" + L(X.circ2[1]); add(q); const b = log.lastChild; b.className = "qcard"; acts([[L(X.copy), e => copy(e.target, q)]]); }])); };
+  const memory = () => { const v = Object.values(S.stops), m = [back().length, v.reduce((a, s) => a + (s.sort || []).filter(x => x === 1).length, 0), v.filter(s => s.act != null).length, v.filter(s => s.note || s.saw).length]; if (!m.some(Boolean)) return reply(L(X.mem0)); reply(L(X.mem1) + "\n" + X.mem2.map((t, i) => L(t) + ": " + m[i]).join("\n")); if (!S.me) acts([[L(X.memClr), e => { if (!e.target.armed) { e.target.armed = 1; e.target.textContent = L(T.leaveQ); return; } S = { lang: S.lang, college: S.college, stops: {}, pre: [], post: [] }; save(); render(); reply(L(X.mem0)); }]]); };
+  const reply = t => { add(t); if (t === helpText()) return acts([person]); D.classList.add("talking"); clearTimeout(openCoach.t); openCoach.t = setTimeout(() => D.classList.remove("talking"), Math.min(5000, t.length * 25)); };
+  D.onclick = e => { const b = e.target.closest("button"); if (e.target === D || (b && "x" in b.dataset)) return D.close(); if (b && b.dataset.c) { const c = COACH[b.dataset.c]; add(L(c.q), "me"); reply(L(c.a)); rel(+b.dataset.c); } else if (b && b.dataset.k) { add(b.textContent, "me"); (b.dataset.k === "c" ? circle : memory)(); } };
   D.querySelector("form").onsubmit = e => {
     e.preventDefault(); const i = $("#cq"), q = i.value.trim(); if (!q) return; i.value = ""; add(q, "me");
-    if (HELP_RE.test(q)) return reply(L(HELP));
-    const c = [...COACH].reverse().find(c => c.re.test(q)); reply(L(c ? c.a : COACH_NO));
+    if (HELP_RE.test(q)) return reply(helpText());
+    const c = [...COACH].reverse().find(c => c.re.test(q)); reply(L(c ? c.a : COACH_NO)); if (c) rel(COACH.indexOf(c)); else acts([person]);
   };
   D.showModal();
 }

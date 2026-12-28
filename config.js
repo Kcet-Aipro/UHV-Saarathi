@@ -1,4 +1,4 @@
-/* UHV with Saarathi | KCET Cuddalore | edit this one file for each cohort.
+/* UHV with Saarathi | created at KCET, Cuddalore | site-wide settings. College details are in colleges.js.
    Every text that students read is written as [English, Tamil, Thanglish]. */
 window.UHV = {
   cohort: "Self-paced",
@@ -7,8 +7,6 @@ window.UHV = {
   tamilReviewed: true,           // Stops 1 to 3 and the menus were approved on 28 Dec 2026. Later stops carry their own taReviewed mark.
   pace: false,                   // self-paced: every finished stop is open. A college that wants fixed dates sets true and fills opens.
   opens: [],                     // optional, for example ["2027-07-05", "2027-07-12"]
-  endpoint: "https://script.google.com/macros/s/AKfycbzFkYIRNCuxL7e_ZrIRtfA_JyDLdjixiCqLJVLiofuu9ah5fcj7OUYxHXfSPE37u3vxbg/exec",
-  counselling: "04142 285 601",  // Guidance and Counselling Cell
   guide: "saarathi",             // saarathi, kayal or maran
   helper: "kayal",               // second guide for Look inside and Live it: kayal, maran or "" for none
   stops: [

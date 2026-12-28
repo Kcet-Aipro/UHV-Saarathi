@@ -1,20 +1,27 @@
 # UHV with Saarathi
 
-Static site for a beyond-curriculum journey in Universal Human Values (15 stops, 7 written).
+A free, self-paced journey in Universal Human Values: 15 stops, 7 open now. English, Tamil and Thanglish. No login needed.
 
-- `config.js`: cohort, stop titles, self-check, video list, counselling cell contact. Edit this for each cohort.
-- `stop1.js` to `stop7.js`: one file per stop. Every student text is `[English, Tamil, Thanglish]`.
-- `saarathi.js`: drawings and Saarathi's scripted replies, including the help message.
-- `cast.js`: guide characters. Set `guide` and `helper` in `config.js`.
-- `app.js`, `style.css`, `index.html`: the site itself.
+## For another college
 
-To publish: upload all files to the repository root, then Settings > Pages > Deploy from branch > main > root.
+1. Create a blank Google Sheet, open Extensions > Apps Script, paste `Code.gs`, save, and run `setup` once.
+2. In the Sheet, fill `Settings` (class code) and `Roster` (register numbers). The register number must have 12 digits.
+3. Deploy > New deployment > Web app: run as yourself, access for Anyone. Copy the web address.
+4. Send three things to the site owner: college name, counsellor's phone number, web address. They become one entry in `colleges.js`.
+5. Share the site link with your code at the end, for example `?c=kcet`.
 
-Stories, activities and drawings are original. Influence: UHV-I material by NC-UHV, AICTE and UHV Foundation (uhv.org.in). Do not upload their slides or books here.
+Your students' records go only to your own Sheet. Never put a class code or a student list in this repository.
 
-Tracking: paste Code.gs into a Google Sheet (Extensions > Apps Script), deploy it as a web app, and put its address in `endpoint` in `config.js`. Never put the class code here.
+## Files
 
-Pacing: self-paced by default. For fixed dates, set `pace: true` and fill `opens` in `config.js`. Raise "Open stops" in the Sheet as new stops are added.
-Tamil: when a stop is approved, delete its `taReviewed: false` line.
+- `colleges.js`: one entry per college. `config.js`: stops, self-check, videos, guides.
+- `stop1.js` to `stop7.js`: one file per stop. Every student text is `[English, Tamil, Thanglish]`. `kural` holds the verse and its meaning.
+- `world.js`: the village drawing. `agent.js`: words for missions, suggestions and "Talk to a person".
+- `cast.js`, `saarathi.js`: characters and Saarathi's scripted replies. `app.js`, `style.css`, `index.html`: the site.
+- `Code.gs`: the tracking Sheet's script. The site itself does not use it.
 
-Each stop file has a `kural` line: number, the two lines of the verse, and the meaning in three languages.
+When the Tamil of a stop is approved, delete its `taReviewed: false` line.
+
+## Credits
+
+Stories, activities and drawings are original, created at KCET, Cuddalore. Influence: UHV-I material by NC-UHV, AICTE and UHV Foundation (uhv.org.in). This is not an official UHV Foundation or AICTE site. Do not upload their slides or books here.
