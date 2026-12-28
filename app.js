@@ -1,0 +1,274 @@
+{
+const C = UHV, $ = s => document.querySelector(s), KEY = "uhv-saarathi-1", COL = ["#d93a2b", "#00798c", "#6b3fa0", "#2f8f4e"];
+let S = { lang: 0, stops: {}, pre: [], post: [] };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const L = a => Array.isArray(a) ? (a[S.lang] || a[0]) : a;
+const st = n => S.stops[n] || (S.stops[n] = { step: 0, sort: [], check: [], road: [], pot: [5, 5, 5], peel: [], note: "" });
+const T = {
+  home: ["Route", "பயணம்", "Route"], pass: ["My tickets", "என் பயணச்சீட்டுகள்", "என் tickets"], tog: ["Together in class", "வகுப்பில் ஒன்றாக", "Class-ல together"], about: ["About", "பற்றி", "About"],
+  hero: ["Know yourself. Then choose your road.", "உன்னை அறி. பிறகு உன் பாதையைத் தேர்ந்தெடு.", "உன்னை நீ அறி. அப்புறம் road-ஐ choose பண்ணு."],
+  sub: ["Fifteen short stops on living well with yourself, your people and nature. Saarathi drives beside you. You decide what is true.", "உங்களுடனும், மனிதருடனும், இயற்கையுடனும் நன்றாக வாழ்வது பற்றிய பதினைந்து சிறு நிறுத்தங்கள். சாரதி உடன் வருவார். எது உண்மை என்று முடிவு செய்வது நீங்கள்.", "உங்களோடயும், மனுஷங்களோடயும், nature-ஓடயும் நல்லா வாழ்றது பத்தி 15 சின்ன stops. Saarathi கூட வருவார். எது உண்மைன்னு decide பண்றது நீங்க."],
+  board: ["To: My own answer", "செல்லுமிடம்: என் பதில்", "To: என் answer"], start: ["Get on the bus", "பேருந்தில் ஏறுங்கள்", "Bus-ல ஏறுங்க"], cont: ["Continue: stop", "தொடர்க: நிறுத்தம்", "Continue: stop"],
+  route: ["The route: fifteen stops", "பயணப் பாதை: பதினைந்து நிறுத்தங்கள்", "Route: 15 stops"], soon: ["Opens later", "பின்னர் திறக்கும்", "அப்புறம் open ஆகும்"], from: ["Opens on", "திறக்கும் நாள்", "Open ஆகும்:"], taDraft: ["", "இந்த நிறுத்தத்தின் தமிழ் உரை ஆசிரியர் மறுஆய்வில் உள்ளது.", "இந்த stop-ஓட Thanglish ஆசிரியர் review-ல இருக்கு."],
+  open: ["Open now", "இப்போது திறந்துள்ளது", "இப்போ open"],
+  how: ["What happens at a stop", "ஒரு நிறுத்தத்தில் என்ன நடக்கும்", "ஒரு stop-ல என்ன நடக்கும்"],
+  steps: [["Story", "கதை", "கதை"], ["Look inside", "உள்ளே பார்", "உள்ள பாரு"], ["The idea", "கருத்து", "Idea"], ["Check", "சரிபார்", "Check"], ["Live it", "வாழ்ந்து பார்", "வாழ்ந்து பாரு"]],
+  hs: [["Why", "ஏன்", "Why"], ["How", "எப்படி", "How"], ["What", "என்ன", "What"]],
+  hd: [["A campus story ends in a question. You say what you would honestly do.", "ஒரு கல்லூரிக் கதை கேள்வியில் முடியும். நீங்கள் உண்மையில் என்ன செய்வீர்கள் என்று சொல்லுங்கள்.", "ஒரு campus கதை question-ல முடியும். நீங்க honest-ஆ என்ன செய்வீங்கன்னு சொல்லுங்க."], ["You sort small moments: does this feel right from inside, or do I only go along?", "சிறு தருணங்களைப் பிரிப்பீர்கள்: இது உள்ளிருந்து சரியாகத் தோன்றுகிறதா, அல்லது ஒத்துப்போகிறேனா?", "சின்ன moments-ஐ sort பண்ணுவீங்க: இது உள்ள இருந்து சரின்னு தோணுதா, இல்ல சும்மா ஒத்துப்போறேனா?"], ["You test one idea with your hands, then try it in life for a week.", "ஒரு கருத்தைச் செய்து சோதித்து, ஒரு வாரம் வாழ்வில் முயல்வீர்கள்.", "ஒரு idea-வை கையால test பண்ணி, ஒரு week life-ல try பண்ணுவீங்க."]],
+  priv: ["What you write stays on this phone. Nobody else sees it.", "நீங்கள் எழுதுவது இந்தக் கைபேசியிலேயே இருக்கும். வேறு யாரும் பார்ப்பதில்லை.", "நீங்க எழுதுறது இந்த phone-லயே இருக்கும். வேற யாரும் பார்க்க மாட்டாங்க."],
+  listen: ["Listen", "கேளுங்கள்", "Listen"], stop: ["Stop", "நிறுத்து", "Stop"], next: ["Next", "அடுத்து", "Next"], again: ["Sort again", "மீண்டும் பிரிக்க", "மறுபடி sort"],
+  piles: [["Feels right, from inside", "உள்ளிருந்து சரியாகத் தோன்றுகிறது", "உள்ள இருந்து சரின்னு தோணுது"], ["I go along: habit or pressure", "ஒத்துப்போகிறேன்: பழக்கம், அழுத்தம்", "ஒத்துப்போறேன்: habit, pressure"], ["Does not feel right", "சரியாகத் தோன்றவில்லை", "சரின்னு தோணல"]],
+  sortq: ["When you picture this, what do you find inside?", "இதை நினைத்தால், உள்ளே என்ன காண்கிறீர்கள்?", "இதை நினைச்சா, உள்ள என்ன தோணுது?"],
+  sortEnd: ["There is no score here. Look at what you marked \"feels right\". Would that change tomorrow, or in another town, or with another person? If not, you may be seeing your natural acceptance.", "இங்கே மதிப்பெண் இல்லை. \"சரியாகத் தோன்றுகிறது\" என்று குறித்தவற்றைப் பாருங்கள். நாளையோ, வேறு ஊரிலோ, வேறு மனிதரிடமோ அது மாறுமா? மாறாது என்றால், அது உங்கள் இயல்பான ஏற்பாக இருக்கலாம்.", "இங்க score இல்ல. \"சரின்னு தோணுது\"-ன்னு mark பண்ணதைப் பாருங்க. நாளைக்கோ, வேற ஊர்லயோ, வேற ஆள்கிட்டயோ அது மாறுமா? மாறாதுன்னா, அது உங்க natural acceptance-ஆ இருக்கலாம்."],
+  sortGo: ["Now look at \"I go along\". What would you need, to be free of that pressure?", "இப்போது \"ஒத்துப்போகிறேன்\" என்பதைப் பாருங்கள். அந்த அழுத்தத்திலிருந்து விடுபட உங்களுக்கு என்ன தேவை?", "இப்போ \"ஒத்துப்போறேன்\"-ஐ பாருங்க. அந்த pressure-ல இருந்து வெளிய வர உங்களுக்கு என்ன வேணும்?"],
+  words: ["Words to carry", "உடன் எடுத்துச் செல்லும் சொற்கள்", "கூட எடுத்துட்டுப் போற words"], checkT: ["Did the idea reach you clearly?", "கருத்து தெளிவாகச் சேர்ந்ததா?", "Idea clear-ஆ reach ஆச்சா?"], tryA: ["Look once more.", "இன்னொரு முறை பாருங்கள்.", "இன்னொரு தடவை பாருங்க."], yes: ["Yes.", "ஆம்.", "ஆமா."],
+  doT: ["Choose one small thing for this week", "இந்த வாரத்துக்கு ஒரு சிறு செயலைத் தேர்ந்தெடுங்கள்", "இந்த week-க்கு ஒரு சின்ன விஷயம் choose பண்ணுங்க"], noteT: ["A note to myself", "எனக்கு நானே ஒரு குறிப்பு", "எனக்கு நானே ஒரு note"], noteP: ["What did I notice in me?", "என்னுள் நான் கவனித்தது என்ன?", "எனக்குள்ள என்ன notice பண்ணேன்?"],
+  circT: ["Bring this to the class circle", "இதை வகுப்பு வட்டத்துக்குக் கொண்டு வாருங்கள்", "இதை class circle-க்கு கொண்டு வாங்க"], vidT: ["Watch if you want more", "மேலும் அறிய காணொளி", "இன்னும் வேணும்னா video பாருங்க"], vidN: ["Opens YouTube and uses mobile data. The video is in English.", "YouTube-இல் திறக்கும், மொபைல் டேட்டா செலவாகும். காணொளி ஆங்கிலத்தில் உள்ளது.", "YouTube-ல open ஆகும், mobile data use ஆகும். Video English-ல இருக்கு."],
+  punch: ["Punch my ticket", "என் சீட்டைப் பதிவு செய்", "என் ticket-ஐ punch பண்ணு"], done: ["Ticket punched. See you at the next stop.", "சீட்டு பதிவானது. அடுத்த நிறுத்தத்தில் சந்திப்போம்.", "Ticket punch ஆயிடுச்சு. Next stop-ல பார்ப்போம்."], need: ["Still to do:", "இன்னும் செய்ய வேண்டியவை:", "இன்னும் பாக்கி:"], nexts: ["Go to stop", "அடுத்த நிறுத்தம்", "Next stop"],
+  passT: ["My tickets", "என் பயணச்சீட்டுகள்", "என் tickets"], passS: ["One ticket for each stop you explore. No marks, no ranks.", "ஆராயும் ஒவ்வொரு நிறுத்தத்துக்கும் ஒரு சீட்டு. மதிப்பெண் இல்லை, தரவரிசை இல்லை.", "Explore பண்ற ஒவ்வொரு stop-க்கும் ஒரு ticket. Marks இல்ல, rank இல்ல."], got: ["Explored", "ஆராய்ந்தேன்", "Explored"], notyet: ["Waiting for you", "உங்களுக்காகக் காத்திருக்கிறது", "உங்களுக்காக waiting"],
+  meT: ["Where am I now?", "நான் இப்போது எங்கே?", "நான் இப்போ எங்க?"], meS: ["Answer once before you begin and once at the end. 1 means rarely, 5 means almost always.", "தொடங்கும் முன் ஒரு முறையும், முடிவில் ஒரு முறையும் பதிலளியுங்கள். 1 என்றால் அரிதாக, 5 என்றால் பெரும்பாலும்.", "Start-க்கு முன்னாடி ஒரு தடவை, end-ல ஒரு தடவை answer பண்ணுங்க. 1-ன்னா rare, 5-ன்னா mostly."], pre: ["Before I begin", "தொடங்கும் முன்", "Start-க்கு முன்னாடி"], post: ["At the end", "முடிவில்", "End-ல"],
+  selfP: ["If you join your class below, your teacher receives these scores. Your first set of start scores is the one that counts.", "கீழே வகுப்பில் இணைந்தால், இந்த மதிப்பெண்கள் ஆசிரியருக்குச் செல்லும். தொடக்கத்தில் நீங்கள் முதலில் தரும் பதில்களே கணக்கில் கொள்ளப்படும்.", "கீழ class-ல join பண்ணா, இந்த scores teacher-க்கு போகும். Start-ல first குடுக்கிற answers தான் count ஆகும்."],
+  joinT: ["Join my class", "என் வகுப்பில் இணைய", "என் class-ல join"], joinS: ["Your teacher will see: your register number, stops completed, first-try check scores, your self-check scores and your language. Your teacher will not see your story choices, sorting, notes or chat with Saarathi. Joining is your choice.", "ஆசிரியர் பார்ப்பது: உங்கள் பதிவு எண், முடித்த நிறுத்தங்கள், முதல் முயற்சி மதிப்பெண், சுய மதிப்பீடு, மொழி. ஆசிரியர் பார்க்காதது: கதையில் உங்கள் தேர்வு, பிரித்த பதில்கள், குறிப்புகள், சாரதியுடன் பேசியது. இணைவது உங்கள் விருப்பம்.", "Teacher பார்க்கிறது: உங்க register number, முடிச்ச stops, first-try check score, self-check scores, language. Teacher பார்க்காதது: கதைல உங்க choice, sorting, notes, Saarathi chat. Join பண்றது உங்க விருப்பம்."],
+  regL: ["Register number (12 digits)", "பதிவு எண் (12 இலக்கங்கள்)", "Register number (12 digits)"], codeL: ["Class code from your teacher", "ஆசிரியர் தந்த வகுப்புக் குறியீடு", "Teacher குடுத்த class code"], joinB: ["Join", "இணை", "Join"], wait: ["Checking...", "சரிபார்க்கிறது...", "Check ஆகுது..."],
+  joined: ["Joined as", "இணைந்த பதிவு எண்:", "Joined:"], synced: ["Everything is sent.", "அனைத்தும் அனுப்பப்பட்டது.", "எல்லாம் sent."], unsent: ["Waiting to send. It will go when you are online.", "அனுப்பக் காத்திருக்கிறது. இணையம் வந்ததும் செல்லும்.", "Send ஆக wait பண்ணுது. Online வந்ததும் போகும்."], leave: ["Sign out and clear this phone", "வெளியேறி, இந்தக் கைபேசியில் உள்ளதை அழி", "Sign out பண்ணி இந்த phone-ஐ clear பண்ணு"], leaveQ: ["Tap again to clear your tickets, scores and notes from this phone.", "சீட்டுகள், மதிப்பெண்கள், குறிப்புகளை அழிக்க மீண்டும் தொடுங்கள்.", "Tickets, scores, notes clear ஆக மறுபடி tap பண்ணுங்க."],
+  err: { reg: ["This register number is not in the class list. Check the 12 digits, or ask your teacher.", "இந்தப் பதிவு எண் வகுப்புப் பட்டியலில் இல்லை. 12 இலக்கங்களைச் சரிபாருங்கள், அல்லது ஆசிரியரைக் கேளுங்கள்.", "இந்த register number class list-ல இல்ல. 12 digits check பண்ணுங்க, இல்லன்னா teacher-ஐ கேளுங்க."], code: ["The class code does not match. Ask your teacher.", "வகுப்புக் குறியீடு பொருந்தவில்லை. ஆசிரியரைக் கேளுங்கள்.", "Class code match ஆகல. Teacher-ஐ கேளுங்க."], net: ["Could not reach the class register. Check your internet and try again.", "வகுப்புப் பதிவேட்டை அடைய முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.", "Class register-ஐ reach பண்ண முடியல. Internet check பண்ணி மறுபடி try பண்ணுங்க."], off: ["Preview: the class register is not connected yet.", "முன்னோட்டம்: வகுப்புப் பதிவேடு இன்னும் இணைக்கப்படவில்லை.", "Preview: class register இன்னும் connect ஆகல."] },
+  ask: ["Talk to Saarathi", "சாரதியிடம் பேசுங்கள்", "Saarathi-கிட்ட பேசுங்க"], hi: ["Vanakkam. What is on your mind? Pick one, or type a few words. Nothing you type here is saved or sent.", "வணக்கம். மனதில் என்ன? ஒன்றைத் தேர்ந்தெடுங்கள், அல்லது சில சொற்கள் எழுதுங்கள். இங்கே எழுதுவது சேமிக்கப்படாது, அனுப்பப்படாது.", "வணக்கம். மனசுல என்ன? ஒண்ணு choose பண்ணுங்க, இல்லன்னா type பண்ணுங்க. இங்க type பண்றது save ஆகாது, யாருக்கும் போகாது."], send: ["Send", "அனுப்பு", "Send"], close: ["Close", "மூடு", "Close"], type: ["Type here", "இங்கே எழுதுங்கள்", "இங்க type பண்ணுங்க"],
+  draft: ["", "தமிழ் உரை ஆசிரியர் மறுஆய்வில் உள்ளது.", "Thanglish உரை ஆசிரியர் review-ல இருக்கு."], novoice: ["No English voice was found on this phone.", "இந்தக் கைபேசியில் தமிழ்க் குரல் இல்லை. Settings, Text-to-speech பகுதியில் தமிழைச் சேர்க்கலாம்.", "இந்த phone-ல தமிழ் voice இல்ல. Settings, Text-to-speech-ல தமிழ் add பண்ணலாம்."],
+  arrive: ["You reached:", "நீங்கள் சேர்ந்த இடம்:", "நீங்க reach ஆன இடம்:"], arriveQ: ["Ask \"and what for?\" once more. Is there anything beyond this? If not, this may be your town, and the rows above it are your roads.", "\"அதுவும் எதற்காக?\" என்று இன்னொரு முறை கேளுங்கள். இதற்கு அப்பால் ஏதாவது உள்ளதா? இல்லை என்றால், இதுவே உங்கள் ஊராக இருக்கலாம். மேலே உள்ளவை உங்கள் சாலைகள்.", "\"அதுவும் எதுக்கு?\"-ன்னு இன்னொரு தடவை கேளுங்க. இதுக்கு மேல ஏதாவது இருக்கா? இல்லன்னா, இதுவே உங்க ஊரா இருக்கலாம். மேல இருக்கிறது உங்க roads."], closeR: ["Close my road", "என் சாலையை மூடு", "என் road-ஐ close பண்ணு"], closed: ["Road closed: ", "சாலை மூடியது: ", "Road closed: "], closedQ: ["Your town has not moved. Pick another road in the second row.", "உங்கள் ஊர் நகரவில்லை. இரண்டாம் வரிசையில் வேறு சாலையைத் தேர்ந்தெடுங்கள்.", "உங்க ஊர் நகரல. ரெண்டாவது row-ல வேற road choose பண்ணுங்க."],
+  potMsg: { ok: ["The pot sits level this week. What did you do that kept it so?", "இந்த வாரம் பானை சமமாக உள்ளது. அப்படி வைக்க என்ன செய்தீர்கள்?", "இந்த week பானை level-ஆ இருக்கு. அப்படி வைக்க என்ன பண்ணீங்க?"], low: ["This stone is lower than the others: ", "இந்தக் கல் மற்றவற்றைவிடத் தாழ்ந்துள்ளது: ", "இந்த கல்லு மத்ததைவிட low-வா இருக்கு: "], lowQ: ["What is one small thing that would raise it?", "அதை உயர்த்தும் ஒரு சிறு செயல் என்ன?", "அதை உயர்த்த ஒரு சின்ன விஷயம் என்ன?"] }
+};
+const NM = { k: ["Kavin", "கவின்", "Kavin"], n: ["Nila", "நிலா", "Nila"], a: ["Arul", "அருள்", "Arul"], m: ["Meena", "மீனா", "Meena"], i: ["Imran", "இம்ரான்", "Imran"], j: ["Jenifer", "ஜெனிபர்", "Jenifer"], s: ["Saarathi", "சாரதி", "Saarathi"] };
+
+/* ---- which stops are open ---- */
+const day = d => { const [y, m, x] = d.split("-").map(Number); return new Date(y, m - 1, x); };
+const isOpen = n => !!STOPS[n] && (!C.pace || !C.opens[n - 1] || new Date() >= day(C.opens[n - 1]));
+const OPEN = Object.keys(STOPS).map(Number).filter(isOpen);
+
+/* ---- voice ---- */
+let talkBtn = null;
+const hush = () => { if (window.speechSynthesis) speechSynthesis.cancel(); document.body.classList.remove("talking"); if (talkBtn) talkBtn.textContent = L(T.listen); talkBtn = null; };
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 4200); };
+function speak(text, btn) {
+  if (talkBtn === btn) return hush();
+  hush();
+  const want = S.lang ? "ta" : "en", vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  const v = vs.find(v => v.lang.replace("_", "-").toLowerCase() === want + "-in") || vs.find(v => v.lang.toLowerCase().startsWith(want));
+  if (!window.speechSynthesis || (vs.length && !v)) return toast(L(T.novoice));
+  const u = new SpeechSynthesisUtterance(text); u.lang = want + "-IN"; u.rate = .9; if (v) u.voice = v;
+  u.onend = u.onerror = () => { if (talkBtn === btn) hush(); };
+  talkBtn = btn; btn.textContent = L(T.stop); document.body.classList.add("talking"); speechSynthesis.speak(u);
+}
+const listen = '<button class="listen" data-listen></button>';
+const say = (h, who) => `<div class="say">${who || GUIDE}<p>${h}</p></div>`;
+const helpBox = () => `<p class="help" role="alert">${L(HELP)}</p>`;
+
+/* ---- pages ---- */
+function home() {
+  const nxt = OPEN.find(n => !st(n).punched) || 1, any = OPEN.some(n => st(n).choice != null);
+  return `<section class="hero"><div class="in"><h1>${L(T.hero)}</h1><p>${L(T.sub)}</p><div class="row"><a class="btn go" href="#stop-${nxt}">${any ? L(T.cont) + " " + nxt : L(T.start)}</a><a class="btn" href="#tickets">${L(T.meT)}</a></div></div>${scene(L(T.board))}</section>
+<section class="band"><div class="in"><h2>${L(T.route)}</h2><p class="key">${C.groups.map((g, i) => `<b style="--c:${COL[i]}">${L(g)}</b>`).join("")}</p>
+<ol class="route">${C.stops.map((s, i) => { const n = i + 1, o = isOpen(n); return `<li class="${o ? "open" : ""}" style="--c:${COL[s.g]}"><i>${n}</i>${o ? `<a href="#stop-${n}">${L(s.t)}</a>` : L(s.t)}<small>${o ? (st(n).punched ? L(T.got) : L(T.open)) : STOPS[n] && C.pace ? L(T.from) + " " + day(C.opens[i]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : L(T.soon)}</small></li>`; }).join("")}</ol></div></section>
+<section class="band sea"><div class="in"><h2>${L(T.how)}</h2><div class="cols" style="margin-top:20px">${T.hs.map((h, i) => `<div><h3>${L(h)}</h3><p>${L(T.hd[i])}</p></div>`).join("")}</div><p><b>${L(T.priv)}</b></p></div></section>`;
+}
+const doneList = n => { const s = st(n), d = STOPS[n]; return [s.choice != null, s.sort.length >= d.sort.length, true, s.check.length >= d.check.length && d.check.every((q, i) => s.check[i] === q[2]), s.act != null]; };
+function stop(n) {
+  const d = STOPS[n], s = st(n), ok = doneList(n), k = s.step;
+  const body = [story, inside, idea, check, live][k](n, d, s);
+  return `<section class="stophead"><div class="band"><div class="in"><div style="padding-bottom:26px"><h1>${n}. ${L(C.stops[n - 1].t)}</h1><p>${L(d.aim)}</p></div><div class="fig">${GUIDE}</div></div></div></section>
+<section class="band"><div class="in">${S.lang && d.taReviewed === false ? `<p class="small">${L(T.taDraft)}</p>` : ""}<div class="steps scroll">${T.steps.map((t, i) => `<button data-step="${i}" aria-pressed="${i === k}" class="${ok[i] && (i !== 2 || k > 2 || s.punched) ? "ok" : ""}">${L(t)}</button>`).join("")}</div>${body}${k < 4 ? `<div class="row"><button class="go" data-step="${k + 1}">${L(T.next)}: ${L(T.steps[k + 1])}</button></div>` : ""}</div></section>`;
+}
+const story = (n, d, s) => `<div data-read>${d.story.map(([w, t]) => w ? `<div class="talk">${head(w)}<div><b>${L(NM[w])}</b>${L(t)}</div></div>` : `<p class="narr">${L(t)}</p>`).join("")}</div>${listen}
+<h2 style="margin-top:30px">${L(d.ask)}</h2><div class="stack3">${d.choices.map((c, i) => `<button data-choice="${i}" aria-pressed="${s.choice === i}">${L(c[0])}</button>`).join("")}</div>${s.choice != null ? say(L(d.choices[s.choice][1])) : ""}`;
+const inside = (n, d, s) => {
+  const i = s.sort.length;
+  if (i < d.sort.length) return `<h2>${L(T.sortq)}</h2><p class="small">${i + 1} / ${d.sort.length}. ${L(T.priv)}</p><div class="card"><p data-read>${L(d.sort[i])}</p><div class="stack3">${T.piles.map((p, j) => `<button data-pile="${j}">${L(p)}</button>`).join("")}</div>${listen}</div>`;
+  return `<div class="cols">${T.piles.map((p, j) => `<div><h3>${L(p)}</h3>${d.sort.filter((_, x) => s.sort[x] === j).map(t => `<p>${L(t)}</p>`).join("") || "<p>–</p>"}</div>`).join("")}</div>${say(L(T.sortEnd) + (s.sort.includes(1) ? "<br><br>" + L(T.sortGo) : ""), HELPER)}<button data-again>${L(T.again)}</button>`;
+};
+const idea = (n, d, s) => `<div data-read>${d.idea.map(p => `<p class="narr">${L(p)}</p>`).join("")}</div>${listen}<div class="toy"><h3>${L(d.toyT)}</h3><div id="toy" style="margin-top:14px">${toys[d.toy](d, s)}</div></div><h2>${L(T.words)}</h2><dl>${d.words.map(([e, t, m]) => `<div><dt>${e} <span lang="ta">${t}</span></dt><dd>${L(m)}</dd></div>`).join("")}</dl>`;
+const rock = (i, x, c, y) => `<g class="stone" data-st="${i}"><path d="M${x - 38} 400V${y + 24}q4-24 38-24t38 24v220z" fill="${c}"/><path d="M${x + 6} ${y}q28 2 32 24v220h-20z" fill="#0003"/></g>`;
+const rowsHtml = (rows, r, shut) => `<div class="ladder">${rows.map(([q, o], i) => `<div><b>${L(q)}</b><div class="row">${o.map((x, j) => `<button data-road="${i}" data-v="${j}" aria-pressed="${r[i] === j}" ${i === 1 && shut === j ? "disabled" : ""}>${L(x)}</button>`).join("")}</div></div>`).join("")}</div>`;
+const LC = ["#d93a2b", "#e07a1f", "#00798c", "#2f8f4e"];
+const toys = {
+  fade: (d, s) => {
+    const F = d.fade, v = s.fade || {}, get = (i, w) => v[i + "" + w], all = F.items.every((_, i) => get(i, 0) != null && get(i, 1) != null), y = l => 170 - l * 66, xs = i => 8 * (i - 1.5);
+    return `<div class="cols"><div class="ladder">${F.items.map((t, i) => `<div style="border-color:${LC[i]}"><b>${L(t)}</b>${[0, 1].map(w => `<div class="lv"><span>${L(F.when[w])}</span>${F.level.map((l, j) => `<button data-fade="${i}${w}" data-v="${j}" aria-pressed="${get(i, w) === j}">${L(l)}</button>`).join("")}</div>`).join("")}</div>`).join("")}</div>
+<svg class="slope" viewBox="0 0 320 215" role="img" aria-label="${F.items.map((t, i) => get(i, 0) != null && get(i, 1) != null ? L(t) + ": " + L(F.level[get(i, 0)]) + " → " + L(F.level[get(i, 1)]) : "").filter(Boolean).join(". ")}">${F.level.map((l, j) => `<path d="M70 ${y(j)}H290" stroke="var(--line)"/><text x="62" y="${y(j) + 5}" text-anchor="end">${L(l)}</text>`).join("")}<text x="90" y="205" text-anchor="middle">${L(F.when[0])}</text><text x="262" y="205" text-anchor="middle">${L(F.when[1])}</text>${F.items.map((_, i) => { const a = get(i, 0), b = get(i, 1); return (a != null && b != null ? `<path d="M90 ${y(a) + xs(i)}L262 ${y(b) + xs(i)}" stroke="${LC[i]}" stroke-width="5"/>` : "") + [[a, 90], [b, 262]].map(([l, x]) => l == null ? "" : `<circle cx="${x}" cy="${y(l) + xs(i)}" r="7" fill="${LC[i]}"/>`).join(""); }).join("")}</svg></div>${all ? say(L(F.end)) : ""}`;
+  },
+  needs: (d, s) => {
+    const N = d.needs, v = s.needs || [], i = v.length, last = i ? N.items[i - 1] : null, rep = last ? `<p class="why"><b>${L(last[0])}.</b> ${L(N.say[last[1]])}</p>` : "";
+    const list = w => `<div><h3>${L(N.who[w])}</h3>${N.items.filter((_, x) => v[x] === w).map(t => `<p>${L(t[0])}</p>`).join("") || "<p>–</p>"}</div>`;
+    return `${rep}${i < N.items.length ? `<div class="card" style="margin:14px 0"><p>${L(N.items[i][0])}</p><div class="row">${N.who.map((w, j) => `<button data-need="${j}">${L(w)}</button>`).join("")}</div></div>` : ""}<div class="cols">${list(0)}${list(1)}</div>${i >= N.items.length ? say(L(N.end)) + `<button data-needagain>${L(T.again)}</button>` : ""}`;
+  },
+  radio: (d, s) => {
+    const R = d.radio, r = s.radio || {}, it = r.w != null ? R.items[r.w] : null, k = r.k;
+    return `<div class="row">${R.items.map((x, j) => `<button data-wish="${j}" aria-pressed="${r.w === j}">${L(x[0])}</button>`).join("")}</div>${it ? `<div class="radio"><svg viewBox="0 0 300 66" aria-hidden="true"><path d="M20 44H280" stroke="#ffc629" stroke-width="3"/>${Array.from({ length: 27 }, (_, q) => `<path d="M${20 + q * 10} 44v-${q % 13 ? 9 : 18}" stroke="#ffc629" stroke-width="2"/>`).join("")}<path class="needle" style="transform:translateX(${k == null ? 0 : k * 130}px)" d="M20 8V58" stroke="#d93a2b" stroke-width="5" stroke-linecap="round"/></svg><div class="row">${R.st.map((x, j) => `<button data-tune="${j}" aria-pressed="${k === j}">${L(x)}</button>`).join("")}</div>${k != null ? `<p class="wave">“${L(it[1][k])}”</p>` : ""}</div>${(r.h || []).length > 2 ? `<p><b>${L(R.loud)}</b></p><div class="row">${R.st.map((x, j) => `<button data-loud="${j}" aria-pressed="${r.l === j}">${L(x)}</button>`).join("")}</div>${r.l != null ? say(L(R.end)) : ""}` : ""}` : ""}`;
+  },
+  care: (d, s) => rowsHtml(d.rows, s.road) + (d.rows.every((_, i) => s.road[i] != null) ? say(`<b>${L(d.careEnd[0])}</b><br>${d.rows.map((w, i) => L(w[0]) + ": " + L(w[1][s.road[i]])).join("<br>")}<br><br>${L(d.careEnd[1])}`) : ""),
+  peel: (d, s) => `<div class="peels">${d.labels.map((l, i) => `<button data-peel="${i}" class="${s.peel.includes(i) ? "off" : ""}">${L(l[s.peel.includes(i) ? 1 : 0])}</button>`).join("")}</div>`,
+  road: (d, s) => {
+    const r = s.road, full = [0, 1, 2, 3].every(i => r[i] != null);
+    return `${rowsHtml(d.rows, r, s.shut)}${s.shut != null && r[1] == null ? say(`<b>${L(T.closed)}${L(d.rows[1][1][s.shut])}.</b> ${L(T.closedQ)}`) : full ? say(`<b>${L(T.arrive)} ${L(d.rows[3][1][r[3]])}.</b> ${L(T.arriveQ)}`) + `<button data-shut>${L(T.closeR)}</button>` : ""}`;
+  },
+  pot: (d, s) => `<div class="pot"><div><svg viewBox="0 0 360 300" role="img" aria-label="${d.stones.map((x, i) => L(x) + " " + s.pot[i]).join(", ")}"><rect y="266" width="360" height="34" rx="8" fill="light-dark(#c58a4a,#6d4523)"/>${rock(0, 122, "#5b5470", 176)}${rock(2, 238, "#5b5470", 176)}<g id="potg"><path d="M110 92h140l-10-22H120z" fill="#6b2a18"/><ellipse cx="180" cy="70" rx="62" ry="10" fill="#8e3b22"/><path d="M118 90q-52 28-34 72 14 36 96 36t96-36q18-44-34-72z" fill="#c4532e"/><path d="M242 90q52 28 34 72-14 36-96 36 78-22 62-108z" fill="#9c3c1e"/><path d="M96 130q84 18 168 0" stroke="#ffe9b0" stroke-width="5" fill="none" stroke-dasharray="2 13" stroke-linecap="round"/></g>${rock(1, 180, "#8a82a0", 194)}</svg></div><div>${d.stones.map((x, i) => `<label for="pot-${i}">${L(x)}: <output id="po-${i}">${s.pot[i]}</output><input type="range" id="pot-${i}" min="0" max="10" value="${s.pot[i]}" data-pot="${i}"></label>`).join("")}</div></div><div id="potm"></div>`
+};
+function drawPot(d, s) {
+  if (!$("#potg")) return;
+  const y = s.pot.map(v => (10 - v) * 5.5), low = Math.min(...s.pot), hi = Math.max(...s.pot);
+  document.querySelectorAll("[data-st]").forEach((g, i) => { g.style.transform = `translateY(${y[i]}px)`; $("#po-" + i).textContent = s.pot[i]; });
+  const a = Math.atan2(y[2] - y[0], 176) * 180 / Math.PI;
+  $("#potg").style.transformOrigin = "180px 190px"; $("#potg").style.transform = `translateY(${(y[0] + y[2]) / 2}px) rotate(${a}deg)`;
+  $("#potm").innerHTML = say(hi - low <= 2 && low > 3 ? L(T.potMsg.ok) : `<b>${L(T.potMsg.low)}${d.stones.filter((_, i) => s.pot[i] === low).map(L).join(", ")}.</b> ${L(T.potMsg.lowQ)}`);
+}
+const check = (n, d, s) => `<h2>${L(T.checkT)}</h2>${d.check.map((q, i) => `<div style="margin:22px 0"><h3>${L(q[0])}</h3><div class="stack3">${q[1].map((o, j) => `<button data-q="${i}" data-v="${j}" aria-pressed="${s.check[i] === j}">${L(o)}</button>`).join("")}</div>${s.check[i] != null ? `<p class="why">${s.check[i] === q[2] ? L(T.yes) + " " + L(q[3]) : L(T.tryA)}</p>` : ""}</div>`).join("")}`;
+const live = (n, d, s) => {
+  const ok = doneList(n), miss = ok.map((o, i) => o ? "" : L(T.steps[i])).filter(Boolean);
+  return `<h2>${L(T.doT)}</h2><div class="stack3">${d.dos.map((x, i) => `<button data-act="${i}" aria-pressed="${s.act === i}">${L(x)}</button>`).join("")}</div>
+<h2 style="margin-top:30px"><label for="note-${n}">${L(T.noteT)}</label></h2><p class="small">${L(T.priv)}</p><textarea id="note-${n}" rows="4" data-note placeholder="${L(T.noteP)}"></textarea><div id="nh"></div>
+${say(`<b>${L(T.circT)}.</b> ${L(d.circle)}`, HELPER)}
+<div class="row">${s.punched ? `<b>${L(T.done)}</b>` : `<button class="go" data-punch ${miss.length ? "disabled" : ""}>${L(T.punch)}</button>`}${isOpen(n + 1) ? `<a class="btn" href="#stop-${n + 1}">${L(T.nexts)} ${S.lang === 1 ? "" : n + 1}</a>` : `<a class="btn" href="#tickets">${L(T.passT)}</a>`}</div>${miss.length ? `<p class="small">${L(T.need)} ${miss.join(", ")}</p>` : ""}
+<h2 style="margin-top:34px">${L(T.vidT)}</h2><p class="small">${L(T.vidN)}</p><ul class="vids">${d.videos.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener"><b>${v.t}</b></a><br><span class="small">${v.by}</span><p>${L(v.d)}</p></li>`).join("")}</ul>
+<p class="small">Story and activities are original. Influence: ${d.credit}, UHV Foundation and AICTE (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>).</p>`;
+};
+const joinBox = () => S.me ? `<h2>${L(T.joinT)}</h2><p><b>${L(T.joined)} ${S.me.reg}</b><br>${S.err ? L(T.err[S.err]) : pending().length ? L(T.unsent) : L(T.synced)}</p><p class="small">${L(T.joinS)}</p><button data-leave>${L(T.leave)}</button>`
+  : `<h2>${L(T.joinT)}</h2><p>${L(T.joinS)}</p><form id="jf" novalidate><p><label for="jr">${L(T.regL)}</label><input type="text" id="jr" inputmode="numeric" autocomplete="off" maxlength="14"></p><p><label for="jc">${L(T.codeL)}</label><input type="text" id="jc" autocomplete="off" maxlength="30"></p><div class="row"><button class="go">${L(T.joinB)}</button></div><p id="je" role="alert"></p></form>`;
+function tickets() {
+  const sc = (k, t) => `<div><h3>${L(t)}</h3>${C.selfCheck.map((q, i) => `<div class="scale"><div>${L(q)}</div><div class="row">${[1, 2, 3, 4, 5].map(v => `<button data-me="${k}" data-i="${i}" data-v="${v}" aria-pressed="${S[k][i] === v}">${v}</button>`).join("")}</div></div>`).join("")}</div>`;
+  return `<section class="band soft"><div class="in"><h1>${L(T.passT)}</h1><p>${L(T.passS)}</p><div class="tix">${OPEN.map(n => { const y = st(n).punched; return `<a href="#stop-${n}" style="text-decoration:none" class="tik ${y ? "yes" : "no"}"><b>${n}. ${L(C.stops[n - 1].t)}</b>${y ? L(T.got) + ", " + y : L(T.notyet)}</a>`; }).join("")}</div></div></section>
+<section class="band"><div class="in"><h2>${L(T.meT)}</h2><p>${L(T.meS)} ${L(T.selfP)}</p><div class="cols">${sc("pre", T.pre)}${sc("post", T.post)}</div></div></section><section class="band sea" id="join"><div class="in">${joinBox()}</div></section>`;
+}
+const tbl = (h, rows) => `<table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ` data-l="${h[i]}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+function together() {
+  return `<section class="band soft"><div class="in"><h1>${L(T.tog)}</h1><p>The site opens the question. The circle is where values are lived. One class of up to 60 sits together, in ten small circles of six. Teachers join as co-explorers, not judges.</p></div></section>
+<section class="band"><div class="in"><h2>Seven-week pilot: 2 hours 40 minutes per class</h2>${tbl(["Week of", "What we do", "Time", "Led by"], [
+    ["18 January", "Opening circle: names, not marks. Agree the circle rules.", "45 min", "Trained faculty, 10 student hosts"],
+    ["25 January", "Weekly circle, Stop 2 question, in pairs", "10 min", "Class tutor"],
+    ["1 February", "Weekly circle, Stop 3 question, in pairs", "10 min", "Class tutor"],
+    ["8 February", "Listening lab: one speaks, one only listens, then swap", "30 min", "Trained faculty, 10 student hosts"],
+    ["15 February", "Weekly circle, Stop 5 question, in pairs", "10 min", "Class tutor"],
+    ["22 February", "Weekly circle, Stop 6 question, in pairs", "10 min", "Class tutor"],
+    ["1 March", "Closing circle: then and now, and one promise to myself", "45 min", "Trained faculty, 10 student hosts"]])}
+<p>At home, twice (weeks 3 and 6): a 15-minute talk with one elder, using the question at that stop.</p></div></section>
+<section class="band sea"><div class="in"><h2>Opening circle with 60 students</h2>${tbl(["Minutes", "Step"], [["0 to 5", "Welcome. Read the four circle rules aloud."], ["5 to 10", "The teacher and one host show how it is done: one speaks, others listen."], ["10 to 34", "Ten circles of six. Each person has 4 minutes: my name, my place, one thing no label tells."], ["34 to 40", "One line from six of the circles."], ["40 to 45", "The teacher shares one honest line, and names the next stop."]])}
+<h2 style="margin-top:30px">Listening lab</h2>${tbl(["Minutes", "Step"], [["0 to 3", "Explain: no advice, no phone, eyes on the speaker."], ["3 to 11", "Pairs. 3 minutes each, with a quiet minute after each turn."], ["11 to 20", "Circle of six: what did it feel like to be heard?"], ["20 to 27", "Whole class: what stops us from listening?"], ["27 to 30", "Choose one person at home to listen to this week."]])}</div></section>
+<section class="band"><div class="in"><h2>A 10-minute weekly circle</h2><p>Any class tutor can lead this from the card below.</p>${tbl(["Minutes", "Step"], [["0 to 1", "Sit quietly. Recall one moment from the week."], ["1 to 7", "In pairs, answer the stop's circle question, 3 minutes each."], ["7 to 9", "Two volunteers share what they noticed in themselves."], ["9 to 10", "The tutor shares one honest line, and names the next stop."]])}</div></section>
+<section class="band soft"><div class="in"><h2>Circle rules</h2><div class="cols"><p><b>Speak for yourself.</b> Say "I", not "you people".</p><p><b>You may pass.</b> Nobody is forced to share.</p><p><b>Listen to the end.</b> No advice unless asked.</p><p><b>Respect what is shared.</b> Do not repeat it outside. If someone may be in danger, tell the teacher at once.</p></div>
+<h3 style="margin-top:20px">What a student host does</h3><p>Keeps time, gives each person a turn, and calls the teacher if someone is upset. A host does not counsel, judge or note down what others say.</p></div></section>
+<section class="band"><div class="in"><h2>A video for each stop</h2><p class="small">From the UHV Foundation student programme, July and August 2025. Mostly English; parts of 11, 12 and 13 may be in Hindi. They open in YouTube and use mobile data.</p><ol class="vids">${C.videos.map(([v, m], i) => `<li><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"><b>${i + 1}. ${L(C.stops[i].t)}</b></a> <span class="small">(${m})</span></li>`).join("")}</ol>
+<h3 style="margin-top:26px">More</h3><ul class="vids">${C.official.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener"><b>${v.t}</b></a></li>`).join("")}</ul></div></section>`;
+}
+function about() {
+  return `<section class="band soft"><div class="in"><h1>${L(T.about)}</h1><p>A beyond-curriculum journey in Universal Human Values for engineering students, about 20 minutes a week. ${C.cohort}.</p></div></section>
+<section class="band"><div class="in"><h2>Objectives and outcomes</h2>${tbl(["Objective", "The learner can", "Stops", "Evidence"], [["Explore oneself", "Tell natural acceptance from outside influence", "1 to 4", "Sorting activity, start and end self-check"], ["Harmony in myself", "Separate the needs of self and body, and plan for health", "5 to 7", "Weekly practice"], ["Harmony in the family", "Respond instead of reacting, with trust and respect", "8 to 11", "Role-play choices"], ["Society and nature", "State a personal role and act on it once", "12 to 15", "Action plan, self-evaluation"]])}
+<p class="small">Outcomes are drafted for this course by the faculty team.</p></div></section>
+<section class="band sea"><div class="in"><h2>Credits</h2><p>The stories, activities, drawings and wording on this site are original. The sequence of topics and the central proposals are influenced by the UHV-I material prepared by NC-UHV, AICTE with UHV Foundation (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>), and by "A Foundation Course in Human Values and Professional Ethics" and its Teachers' Manual. This is not an official UHV Foundation or AICTE site.</p>
+<h2 style="margin-top:26px">Privacy and help</h2><p>Your story choices, sorting answers and notes are stored only in this browser and are never sent. If you join your class, your teacher receives your register number, stops completed, first-try check scores, self-check scores and language. On a shared phone, sign out from My tickets to clear everything.</p><p>Need to talk to someone? Guidance and Counselling Cell, ${C.counselling}. Tele-MANAS 14416, free, any hour. Emergency 112. Anti-ragging helpline 1800-180-5522.</p></div></section>`;
+}
+
+/* ---- routing and events ---- */
+let cur = "";
+function render(top) {
+  hush();
+  const h = location.hash.slice(1) || "home", m = /^stop-(\d+)$/.exec(h), n = m && isOpen(+m[1]) ? +m[1] : 0;
+  document.documentElement.lang = S.lang ? "ta" : "en";
+  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "together" ? together() : h === "about" ? about() : home();
+  cur = n;
+  $("#nav").innerHTML = [["home", T.home], ["tickets", T.pass], ["together", T.tog], ["about", T.about]].map(([k, t]) => `<a href="#${k}" ${h === k ? 'aria-current="page"' : ""}>${L(t)}</a>`).join("");
+  [0, 1, 2].forEach(i => $("#lang-" + i).setAttribute("aria-pressed", S.lang === i));
+  $("#ask").innerHTML = `<b>${L(T.ask)}</b>${GUIDE}`; $("#ask").setAttribute("aria-label", L(T.ask));
+  $("#foot").innerHTML = `<div class="in"><p>${C.faculty}, ${C.college}</p><p>Influenced by the UHV-I course of UHV Foundation and AICTE. ${C.tamilReviewed ? "" : L(T.draft)}</p></div>`;
+  document.querySelectorAll("[data-listen]").forEach(b => b.textContent = L(T.listen));
+  const t = $("[data-note]"); if (t) { t.value = st(n).note; noteHelp(t); }
+  if (n && STOPS[n].toy === "pot") drawPot(STOPS[n], st(n));
+  if (top) scrollTo(0, 0);
+}
+const noteHelp = t => { $("#nh").innerHTML = HELP_RE.test(t.value) ? helpBox() : ""; };
+const upd = () => { save(); const f = document.activeElement, sel = f && f.dataset && Object.entries(f.dataset).map(([k, v]) => `[data-${k}="${v}"]`).join(""); render(); if (sel) { const e = $("#main " + sel); if (e) e.focus({ preventScroll: true }); } };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset, s = cur ? st(cur) : null, has = k => k in d;
+  if (b.id.startsWith("lang-")) { S.lang = +b.id.slice(5); save(); return render(); }
+  if (b.id === "ask") return openCoach();
+  if (has("listen")) return speak((b.closest(".card,.in").querySelector("[data-read]") || {}).innerText || "", b);
+  if (has("me")) { S[d.me][d.i] = +d.v; clearTimeout(sync.t); sync.t = setTimeout(sync, 8000); return upd(); }
+  if (has("leave")) { if (!b.armed) { b.armed = true; b.textContent = L(T.leaveQ); return; } S = { lang: S.lang, stops: {}, pre: [], post: [] }; save(); toast("✓"); return render(); }
+  if (!s) return;
+  if (has("step")) { s.step = +d.step; save(); render(); const p = $(".steps"); p.scrollIntoView({ block: "center" }); p.children[s.step].focus({ preventScroll: true }); }
+  else if (has("choice")) { s.choice = +d.choice; upd(); }
+  else if (has("pile")) { s.sort.push(+d.pile); upd(); }
+  else if (has("again")) { s.sort = []; upd(); }
+  else if (has("peel")) { const i = +d.peel; s.peel = s.peel.includes(i) ? s.peel.filter(x => x !== i) : [...s.peel, i]; upd(); }
+  else if (has("road")) { s.road[+d.road] = +d.v; upd(); }
+  else if (has("fade")) { s.fade = s.fade || {}; s.fade[d.fade] = +d.v; upd(); }
+  else if (has("need")) { (s.needs = s.needs || []).push(+d.need); upd(); }
+  else if (has("needagain")) { s.needs = []; upd(); }
+  else if (has("wish")) { s.radio = { w: +d.wish, h: [] }; upd(); }
+  else if (has("tune")) { s.radio.k = +d.tune; if (!s.radio.h.includes(+d.tune)) s.radio.h.push(+d.tune); upd(); }
+  else if (has("loud")) { s.radio.l = +d.loud; upd(); }
+  else if (has("shut")) { s.shut = s.road[1]; s.road[1] = null; upd(); }
+  else if (has("q")) { s.first = s.first || []; if (s.first[+d.q] == null) s.first[+d.q] = +d.v; s.check[+d.q] = +d.v; upd(); }
+  else if (has("act")) { s.act = +d.act; upd(); }
+  else if (has("punch")) { s.punched = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }); upd(); toast(L(T.done)); sync(); }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if ("pot" in t.dataset) { st(cur).pot[+t.dataset.pot] = +t.value; save(); drawPot(STOPS[cur], st(cur)); }
+  if ("note" in t.dataset) { st(cur).note = t.value; save(); noteHelp(t); }
+});
+addEventListener("hashchange", () => render(true));
+
+/* ---- class register: sends only what joinS lists ---- */
+function pending() {
+  const sent = S.sent || [], out = [];
+  OPEN.forEach(n => { const s = st(n), f = s.first || s.check; if (s.punched && !sent.includes("stop" + n)) out.push({ key: "stop" + n, k: "stop", n, max: STOPS[n].check.length, score: STOPS[n].check.filter((q, i) => f[i] === q[2]).length }); });
+  ["pre", "post"].forEach(k => { const v = [0, 1, 2, 3, 4].map(i => S[k][i]); if (v.every(Boolean) && !(k === "pre" ? sent.some(x => x.startsWith("pre")) : sent.includes(k + v.join("")))) out.push({ key: k + v.join(""), k, v }); });
+  return out;
+}
+async function post(me, items) {
+  if (!C.endpoint) return "off";
+  try {
+    const r = await fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ reg: me.reg, code: me.code, lang: S.lang, items: items.map(({ key, ...x }) => x) }) });
+    const j = await r.json(); return j.ok ? "" : T.err[j.error] ? j.error : "net";
+  } catch (e) { return "net"; }
+}
+async function sync() {
+  if (!S.me || sync.busy) return;
+  const items = pending(); if (!items.length) return;
+  sync.busy = true; const me = S.me, e = await post(me, items); sync.busy = false;
+  if (S.me !== me) return;
+  if (!e) S.sent = (S.sent || []).concat(items.map(i => i.key));
+  S.err = e === "net" ? "" : e; save();
+  if (location.hash === "#tickets" && !$("#main").contains(document.activeElement)) render();
+}
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "jf") return;
+  e.preventDefault();
+  const me = { reg: $("#jr").value.replace(/\s/g, ""), code: $("#jc").value.trim() }, m = $("#je"), b = e.target.querySelector("button");
+  if (!/^\d{12}$/.test(me.reg)) { m.textContent = L(T.err.reg); return $("#jr").focus(); }
+  if (!me.code) { m.textContent = L(T.err.code); return $("#jc").focus(); }
+  m.textContent = L(T.wait); b.disabled = true;
+  const items = pending(), er = await post(me, items); b.disabled = false;
+  if (er) { m.textContent = L(T.err[er]); return; }
+  S.me = me; S.err = ""; S.sent = items.map(i => i.key); save(); render(); $("#join").scrollIntoView();
+});
+addEventListener("online", sync);
+
+/* ---- coach ---- */
+function openCoach() {
+  hush();
+  const D = $("#coach"), chips = COACH.map((c, i) => `<button data-c="${i}">${L(c.q)}</button>`).join("");
+  D.innerHTML = `<div class="chead">${GUIDE}<h3>${L(T.ask)}</h3><button data-x>${L(T.close)}</button></div><div class="log" aria-live="polite"><p>${L(T.hi)}</p></div><div class="chips">${chips}</div><form class="row"><input type="text" id="cq" autocomplete="off" aria-label="${L(T.type)}" placeholder="${L(T.type)}"><button class="go">${L(T.send)}</button></form>`;
+  const log = D.querySelector(".log"), add = (t, c) => { const p = document.createElement("p"); if (c) p.className = c; p.textContent = t; log.append(p); p.scrollIntoView({ block: "nearest" }); };
+  const reply = t => { add(t); if (t === L(HELP)) return; D.classList.add("talking"); clearTimeout(openCoach.t); openCoach.t = setTimeout(() => D.classList.remove("talking"), Math.min(5000, t.length * 25)); };
+  D.onclick = e => { const b = e.target.closest("button"); if (e.target === D || (b && "x" in b.dataset)) return D.close(); if (b && b.dataset.c) { const c = COACH[b.dataset.c]; add(L(c.q), "me"); reply(L(c.a)); } };
+  D.querySelector("form").onsubmit = e => {
+    e.preventDefault(); const i = $("#cq"), q = i.value.trim(); if (!q) return; i.value = ""; add(q, "me");
+    if (HELP_RE.test(q)) return reply(L(HELP));
+    const c = [...COACH].reverse().find(c => c.re.test(q)); reply(L(c ? c.a : COACH_NO));
+  };
+  D.showModal();
+}
+if (window.speechSynthesis) speechSynthesis.getVoices();
+render();
+sync();
+}
