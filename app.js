@@ -107,7 +107,7 @@ const toys = {
   fade: (d, s) => {
     const F = d.fade, v = s.fade || {}, get = (i, w) => v[i + "" + w], all = F.items.every((_, i) => get(i, 0) != null && get(i, 1) != null), y = l => 170 - l * 66, xs = i => 8 * (i - 1.5);
     return `<div class="cols"><div class="ladder">${F.items.map((t, i) => `<div style="border-color:${LC[i]}"><b>${L(t)}</b>${[0, 1].map(w => `<div class="lv"><span>${L(F.when[w])}</span>${F.level.map((l, j) => `<button data-fade="${i}${w}" data-v="${j}" aria-pressed="${get(i, w) === j}">${L(l)}</button>`).join("")}</div>`).join("")}</div>`).join("")}</div>
-<svg class="slope" viewBox="0 0 320 215" role="img" aria-label="${F.items.map((t, i) => get(i, 0) != null && get(i, 1) != null ? L(t) + ": " + L(F.level[get(i, 0)]) + " → " + L(F.level[get(i, 1)]) : "").filter(Boolean).join(". ")}">${F.level.map((l, j) => `<path d="M70 ${y(j)}H290" stroke="var(--line)"/><text x="62" y="${y(j) + 5}" text-anchor="end">${L(l)}</text>`).join("")}<text x="90" y="205" text-anchor="middle">${L(F.when[0])}</text><text x="262" y="205" text-anchor="middle">${L(F.when[1])}</text>${F.items.map((_, i) => { const a = get(i, 0), b = get(i, 1); return (a != null && b != null ? `<path d="M90 ${y(a) + xs(i)}L262 ${y(b) + xs(i)}" stroke="${LC[i]}" stroke-width="5"/>` : "") + [[a, 90], [b, 262]].map(([l, x]) => l == null ? "" : `<circle cx="${x}" cy="${y(l) + xs(i)}" r="7" fill="${LC[i]}"/>`).join(""); }).join("")}</svg></div>${all ? say(L(F.end)) : ""}`;
+<svg class="slope" viewBox="0 0 320 215" aria-hidden="true" aria-label="${F.items.map((t, i) => get(i, 0) != null && get(i, 1) != null ? L(t) + ": " + L(F.level[get(i, 0)]) + " → " + L(F.level[get(i, 1)]) : "").filter(Boolean).join(". ")}">${F.level.map((l, j) => `<path d="M70 ${y(j)}H290" stroke="var(--line)"/><text x="62" y="${y(j) + 5}" text-anchor="end">${L(l)}</text>`).join("")}<text x="90" y="205" text-anchor="middle">${L(F.when[0])}</text><text x="262" y="205" text-anchor="middle">${L(F.when[1])}</text>${F.items.map((_, i) => { const a = get(i, 0), b = get(i, 1); return (a != null && b != null ? `<path d="M90 ${y(a) + xs(i)}L262 ${y(b) + xs(i)}" stroke="${LC[i]}" stroke-width="5"/>` : "") + [[a, 90], [b, 262]].map(([l, x]) => l == null ? "" : `<circle cx="${x}" cy="${y(l) + xs(i)}" r="7" fill="${LC[i]}"/>`).join(""); }).join("")}</svg></div>${all ? say(L(F.end)) : ""}`;
   },
   needs: (d, s) => {
     const N = d.needs, v = s.needs || [], i = v.length, last = i ? N.items[i - 1] : null, rep = last ? `<p class="why"><b>${L(last[0])}.</b> ${L(N.say[last[1]])}</p>` : "";
@@ -393,3 +393,6 @@ if (window.speechSynthesis) speechSynthesis.getVoices();
 render();
 sync();
 }
+
+/* Keeps a copy on the phone, so that the site opens without a network after the first visit. */
+if ("serviceWorker" in navigator && /github\.io$|^127\.0\.0\.1$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
