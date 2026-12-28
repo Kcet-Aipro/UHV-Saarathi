@@ -17,6 +17,7 @@ Your students' records go only to your own Sheet. Never put a class code or a st
 - `colleges.js`: one entry per college. `config.js`: stops, self-check, videos, guides.
 - `stop1.js` to `stop15.js`: one file per stop. Every student text is `[English, Tamil, Thanglish]`. `kural` holds the verse and its meaning.
 - `world.js`: the village drawing. `agent.js`: words for missions, suggestions and "Talk to a person".
+- `topics.js`: Saarathi's further topics and replies.
 - `cast.js`, `saarathi.js`: characters and Saarathi's scripted replies. `app.js`, `style.css`, `index.html`: the site.
 - `sw.js`: keeps an offline copy on the phone. Add any new file to its list.
 - `Code.gs`: the tracking Sheet's script. The site itself does not use it.
