@@ -9,6 +9,8 @@ window.UHV = {
   opens: ["2027-01-18", "2027-01-25", "2027-02-01", "2027-02-08", "2027-02-15", "2027-02-22", "2027-03-01"],
   endpoint: "https://script.google.com/macros/s/AKfycbzFkYIRNCuxL7e_ZrIRtfA_JyDLdjixiCqLJVLiofuu9ah5fcj7OUYxHXfSPE37u3vxbg/exec",
   counselling: "04142 285 601",  // Guidance and Counselling Cell
+  guide: "saarathi",             // saarathi, kayal or maran
+  helper: "kayal",               // second guide for Look inside and Live it: kayal, maran or "" for none
   stops: [
     { g: 0, t: ["Who is beside me?", "என் அருகில் யார்?", "என் பக்கத்துல யார்?"] },
     { g: 0, t: ["Where am I really going?", "நான் உண்மையில் எங்கே செல்கிறேன்?", "நான் உண்மையா எங்க போறேன்?"] },

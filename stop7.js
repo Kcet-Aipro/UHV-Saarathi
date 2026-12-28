@@ -3,6 +3,7 @@
 STOPS[7] = {
   taReviewed: false,
   aim: ["The bus is serviced every night. Who services yours?", "பேருந்துக்குத் தினமும் பராமரிப்பு உண்டு. உங்கள் வண்டிக்கு?", "Bus-க்கு தினமும் service இருக்கு. உங்க வண்டிக்கு?"],
+  kural: { n: 948, v: ["நோய்நாடி நோய்முதல் நாடி அதுதணிக்கும்", "வாய்நாடி வாய்ப்பச் செயல்."], m: ["Find the illness, find its cause, find what will ease it, and then act well.", "நோயை அறிந்து, அதன் காரணத்தை அறிந்து, தணிக்கும் வழியை அறிந்து, பொருத்தமாகச் செயல்பட வேண்டும்.", "நோய் என்னன்னு பார்த்து, காரணம் என்னன்னு பார்த்து, சரியாக்குற வழியைப் பார்த்து, சரியா செய்யணும்."] },
   story: [
     ["", ["Nila scrolls until two in the morning, then catches the early bus. For weeks.", "நிலா அதிகாலை இரண்டு மணி வரை கைபேசியில் உருட்டுகிறாள், பிறகு காலைப் பேருந்தைப் பிடிக்கிறாள். பல வாரங்களாக.", "Nila காலைல ரெண்டு மணி வரைக்கும் scroll பண்ணுவா, அப்புறம் early bus பிடிப்பா. பல weeks-ஆ."]],
     ["", ["In the workshop her eyes close for one second. Kavin pulls her hand back from the hot job.", "பணிமனையில் ஒரு விநாடி அவள் கண்கள் மூடுகின்றன. சூடான உலோகத்திலிருந்து அவள் கையைக் கவின் இழுக்கிறான்.", "Workshop-ல ஒரு second அவ கண்ணு மூடுது. சூடான job-ல இருந்து அவ கையை Kavin இழுக்கிறான்."]],

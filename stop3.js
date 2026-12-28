@@ -1,6 +1,7 @@
 /* Stop 3. Original story and activities. Influence: UHV-I Session 3 (right understanding, relationship, physical facility). */
 STOPS[3] = {
   aim: ["A pot needs three stones. What does a life need?", "பானைக்கு மூன்று கற்கள் வேண்டும். வாழ்வுக்கு என்ன வேண்டும்?", "பானைக்கு மூணு கல் வேணும். Life-க்கு என்ன வேணும்?"],
+  kural: { n: 45, v: ["அன்பும் அறனும் உடைத்தாயின் இல்வாழ்க்கை", "பண்பும் பயனும் அது."], m: ["When a home has love and right conduct, that itself is its quality and its reward.", "அன்பும் அறமும் உள்ள இல்லத்துக்கு, அதுவே பண்பு, அதுவே பயன்.", "அன்பும் அறமும் இருக்கிற வீட்டுக்கு, அதுவே பண்பு, அதுவே பயன்."] },
   story: [
     ["", ["Meena's brother works overtime for months. At last a big television comes home. The whole street comes to see it.", "மீனாவின் அண்ணன் பல மாதங்கள் கூடுதல் நேரம் உழைக்கிறான். கடைசியில் ஒரு பெரிய தொலைக்காட்சி வீட்டுக்கு வருகிறது. தெருவே பார்க்க வருகிறது.", "Meena-வோட அண்ணன் பல மாசம் overtime பண்ணான். கடைசியா ஒரு பெரிய TV வீட்டுக்கு வந்துச்சு. தெருவே பார்க்க வந்துச்சு."]],
     ["m", ["The first week, we all sat together. It was like a festival.", "முதல் வாரம் எல்லோரும் சேர்ந்து அமர்ந்தோம். திருவிழா போல இருந்தது.", "First week எல்லாரும் சேர்ந்து உட்கார்ந்தோம். திருவிழா மாதிரி இருந்துச்சு."]],

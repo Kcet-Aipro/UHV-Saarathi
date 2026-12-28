@@ -1,6 +1,7 @@
 /* Stop 1. Original story and activities. Influence: UHV-I Session 1 (introductions, the need to relate). */
 STOPS[1] = {
   aim: ["Meet the person behind the label.", "அடையாளத்தின் பின்னால் இருக்கும் மனிதரைச் சந்திப்போம்.", "Label-க்கு பின்னாடி இருக்கிற மனுஷரை meet பண்ணுவோம்."],
+  kural: { n: 423, v: ["எப்பொருள் யார்யார்வாய்க் கேட்பினும் அப்பொருள்", "மெய்ப்பொருள் காண்ப தறிவு."], m: ["Whoever says it, wisdom is to find the truth in it for yourself.", "யார் சொன்னாலும், அதன் உண்மையை நாமே கண்டறிவதே அறிவு.", "யார் சொன்னாலும், அதுல இருக்கிற உண்மையை நாமே கண்டுபிடிக்கிறதுதான் அறிவு."] },
   story: [
     ["", ["Three weeks on the same college bus. Kavin sits next to Nila every day. She wears earphones. He looks out of the window.", "மூன்று வாரங்களாக ஒரே கல்லூரிப் பேருந்து. கவின் தினமும் நிலாவின் அருகில் அமர்கிறான். அவள் காதில் இயர்போன். அவன் ஜன்னலுக்கு வெளியே பார்க்கிறான்.", "மூணு வாரமா அதே college bus. Kavin தினமும் Nila பக்கத்துல உட்காருவான். அவ காதுல earphone. அவன் window வெளிய பார்ப்பான்."]],
     ["k", ["City girl. English medium. She won't talk to someone like me.", "நகரத்துப் பெண். ஆங்கில வழிக் கல்வி. என்னைப் போன்றவரிடம் பேசமாட்டாள்.", "City பொண்ணு. English medium. என்னை மாதிரி ஆள்கிட்ட பேச மாட்டா."]],

@@ -16,3 +16,5 @@ Tracking: paste Code.gs into a Google Sheet (Extensions > Apps Script), deploy i
 
 Pacing: set `pace: true` in `config.js` before the pilot, so that each stop opens on its date in `opens`. Raise "Open stops" in the Sheet as stops open.
 Tamil: when a stop is approved, delete its `taReviewed: false` line.
+
+Each stop file has a `kural` line: number, the two lines of the verse, and the meaning in three languages.

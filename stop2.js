@@ -1,6 +1,7 @@
 /* Stop 2. Original story and activities. Influence: UHV-I Session 2 (aspirations, concerns, basic aspiration and steps). */
 STOPS[2] = {
   aim: ["Know the town before you choose the road.", "சாலையைத் தேர்ந்தெடுக்கும் முன், சேரும் ஊரை அறிவோம்.", "Road-ஐ choose பண்றதுக்கு முன்னாடி, போற ஊரை தெரிஞ்சுக்குவோம்."],
+  kural: { n: 596, v: ["உள்ளுவ தெல்லாம் உயர்வுள்ளல் மற்றது", "தள்ளினுந் தள்ளாமை நீர்த்து."], m: ["Let every aim be a high one. Even if it does not come true, holding it is not a failure.", "எண்ணுவதெல்லாம் உயர்வாகவே இருக்கட்டும். அது கைகூடாவிட்டாலும், அப்படி எண்ணியது தோல்வி அல்ல.", "நினைக்கிறதெல்லாம் உயர்வா இருக்கட்டும். அது நடக்கலன்னாலும், அப்படி நினைச்சது தோல்வி இல்ல."] },
   story: [
     ["", ["Arul wanted Computer Science in Chennai. He got Mechanical, near home. For a month he has not opened a single book.", "அருள் சென்னையில் கணினி அறிவியல் படிக்க விரும்பினான். கிடைத்தது வீட்டுக்கு அருகில் இயந்திரவியல். ஒரு மாதமாக அவன் ஒரு புத்தகத்தைக்கூடத் திறக்கவில்லை.", "Arul-க்கு Chennai-ல Computer Science வேணும். கிடைச்சது வீட்டுக்கு பக்கத்துல Mechanical. ஒரு மாசமா ஒரு book-ஐ கூட திறக்கல."]],
     ["a", ["My road is closed. What is the use of studying now?", "என் பாதை அடைந்துவிட்டது. இனி படித்து என்ன பயன்?", "என் road close ஆயிடுச்சு. இனிமே படிச்சு என்ன use?"]],

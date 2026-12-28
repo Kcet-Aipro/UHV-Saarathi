@@ -11,6 +11,9 @@ const T = {
   sub: ["Fifteen short stops on living well with yourself, your people and nature. Saarathi drives beside you. You decide what is true.", "உங்களுடனும், மனிதருடனும், இயற்கையுடனும் நன்றாக வாழ்வது பற்றிய பதினைந்து சிறு நிறுத்தங்கள். சாரதி உடன் வருவார். எது உண்மை என்று முடிவு செய்வது நீங்கள்.", "உங்களோடயும், மனுஷங்களோடயும், nature-ஓடயும் நல்லா வாழ்றது பத்தி 15 சின்ன stops. Saarathi கூட வருவார். எது உண்மைன்னு decide பண்றது நீங்க."],
   board: ["To: My own answer", "செல்லுமிடம்: என் பதில்", "To: என் answer"], start: ["Get on the bus", "பேருந்தில் ஏறுங்கள்", "Bus-ல ஏறுங்க"], cont: ["Continue: stop", "தொடர்க: நிறுத்தம்", "Continue: stop"],
   route: ["The route: fifteen stops", "பயணப் பாதை: பதினைந்து நிறுத்தங்கள்", "Route: 15 stops"], soon: ["Opens later", "பின்னர் திறக்கும்", "அப்புறம் open ஆகும்"], from: ["Opens on", "திறக்கும் நாள்", "Open ஆகும்:"], taDraft: ["", "இந்த நிறுத்தத்தின் தமிழ் உரை ஆசிரியர் மறுஆய்வில் உள்ளது.", "இந்த stop-ஓட Thanglish ஆசிரியர் review-ல இருக்கு."],
+  kural: ["Kural of the stop", "இந்த நிறுத்தத்தின் குறள்", "இந்த stop-ஓட குறள்"], kno: ["Thirukkural", "திருக்குறள்", "திருக்குறள்"],
+  crew: ["Your crew", "உங்களுடன் பயணிப்பவர்கள்", "உங்க crew"], crewS: ["Drives the bus and tells the stories. He asks more than he answers.", "பேருந்தை ஓட்டி, கதைகள் சொல்வார். பதில்களைவிடக் கேள்விகளே அதிகம்.", "Bus ஓட்டுவார், கதை சொல்வார். Answers-ஐ விட questions தான் அதிகம்."], crewK: ["The conductor, and the first in her family to finish college. She sits with you when you look inside and when you try things out.", "நடத்துநர், தன் குடும்பத்தின் முதல் பட்டதாரி. உள்ளே பார்க்கும்போதும் முயன்று பார்க்கும்போதும் உடன் இருப்பார்.", "Conductor, அவங்க family-ல first graduate. உள்ள பார்க்கும்போதும், try பண்ணும்போதும் உங்ககூட இருப்பாங்க."],
+  kIn: ["No right or wrong here. Go with your first honest feeling. Your answers stay on this phone.", "இங்கே சரி, தவறு இல்லை. முதலில் தோன்றும் உண்மையான உணர்வைப் பின்பற்றுங்கள். உங்கள் பதில்கள் இந்தக் கைபேசியிலேயே இருக்கும்.", "இங்க right, wrong இல்ல. First தோணுற honest feeling-ஐ follow பண்ணுங்க. உங்க answers இந்த phone-லயே இருக்கும்."],
   open: ["Open now", "இப்போது திறந்துள்ளது", "இப்போ open"],
   how: ["What happens at a stop", "ஒரு நிறுத்தத்தில் என்ன நடக்கும்", "ஒரு stop-ல என்ன நடக்கும்"],
   steps: [["Story", "கதை", "கதை"], ["Look inside", "உள்ளே பார்", "உள்ள பாரு"], ["The idea", "கருத்து", "Idea"], ["Check", "சரிபார்", "Check"], ["Live it", "வாழ்ந்து பார்", "வாழ்ந்து பாரு"]],
@@ -34,7 +37,7 @@ const T = {
   joined: ["Joined as", "இணைந்த பதிவு எண்:", "Joined:"], synced: ["Everything is sent.", "அனைத்தும் அனுப்பப்பட்டது.", "எல்லாம் sent."], unsent: ["Waiting to send. It will go when you are online.", "அனுப்பக் காத்திருக்கிறது. இணையம் வந்ததும் செல்லும்.", "Send ஆக wait பண்ணுது. Online வந்ததும் போகும்."], leave: ["Sign out and clear this phone", "வெளியேறி, இந்தக் கைபேசியில் உள்ளதை அழி", "Sign out பண்ணி இந்த phone-ஐ clear பண்ணு"], leaveQ: ["Tap again to clear your tickets, scores and notes from this phone.", "சீட்டுகள், மதிப்பெண்கள், குறிப்புகளை அழிக்க மீண்டும் தொடுங்கள்.", "Tickets, scores, notes clear ஆக மறுபடி tap பண்ணுங்க."],
   err: { reg: ["This register number is not in the class list. Check the 12 digits, or ask your teacher.", "இந்தப் பதிவு எண் வகுப்புப் பட்டியலில் இல்லை. 12 இலக்கங்களைச் சரிபாருங்கள், அல்லது ஆசிரியரைக் கேளுங்கள்.", "இந்த register number class list-ல இல்ல. 12 digits check பண்ணுங்க, இல்லன்னா teacher-ஐ கேளுங்க."], code: ["The class code does not match. Ask your teacher.", "வகுப்புக் குறியீடு பொருந்தவில்லை. ஆசிரியரைக் கேளுங்கள்.", "Class code match ஆகல. Teacher-ஐ கேளுங்க."], net: ["Could not reach the class register. Check your internet and try again.", "வகுப்புப் பதிவேட்டை அடைய முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.", "Class register-ஐ reach பண்ண முடியல. Internet check பண்ணி மறுபடி try பண்ணுங்க."], off: ["Preview: the class register is not connected yet.", "முன்னோட்டம்: வகுப்புப் பதிவேடு இன்னும் இணைக்கப்படவில்லை.", "Preview: class register இன்னும் connect ஆகல."] },
   ask: ["Talk to Saarathi", "சாரதியிடம் பேசுங்கள்", "Saarathi-கிட்ட பேசுங்க"], hi: ["Vanakkam. What is on your mind? Pick one, or type a few words. Nothing you type here is saved or sent.", "வணக்கம். மனதில் என்ன? ஒன்றைத் தேர்ந்தெடுங்கள், அல்லது சில சொற்கள் எழுதுங்கள். இங்கே எழுதுவது சேமிக்கப்படாது, அனுப்பப்படாது.", "வணக்கம். மனசுல என்ன? ஒண்ணு choose பண்ணுங்க, இல்லன்னா type பண்ணுங்க. இங்க type பண்றது save ஆகாது, யாருக்கும் போகாது."], send: ["Send", "அனுப்பு", "Send"], close: ["Close", "மூடு", "Close"], type: ["Type here", "இங்கே எழுதுங்கள்", "இங்க type பண்ணுங்க"],
-  draft: ["", "தமிழ் உரை ஆசிரியர் மறுஆய்வில் உள்ளது.", "Thanglish உரை ஆசிரியர் review-ல இருக்கு."], novoice: ["No English voice was found on this phone.", "இந்தக் கைபேசியில் தமிழ்க் குரல் இல்லை. Settings, Text-to-speech பகுதியில் தமிழைச் சேர்க்கலாம்.", "இந்த phone-ல தமிழ் voice இல்ல. Settings, Text-to-speech-ல தமிழ் add பண்ணலாம்."],
+  draft: ["", "தமிழ் உரை ஆசிரியர் மறுஆய்வில் உள்ளது.", "Thanglish உரை ஆசிரியர் review-ல இருக்கு."], notamil: "No Tamil voice was found on this phone. You can add Tamil under Settings, Text-to-speech.", novoice: ["No English voice was found on this phone.", "இந்தக் கைபேசியில் தமிழ்க் குரல் இல்லை. Settings, Text-to-speech பகுதியில் தமிழைச் சேர்க்கலாம்.", "இந்த phone-ல தமிழ் voice இல்ல. Settings, Text-to-speech-ல தமிழ் add பண்ணலாம்."],
   arrive: ["You reached:", "நீங்கள் சேர்ந்த இடம்:", "நீங்க reach ஆன இடம்:"], arriveQ: ["Ask \"and what for?\" once more. Is there anything beyond this? If not, this may be your town, and the rows above it are your roads.", "\"அதுவும் எதற்காக?\" என்று இன்னொரு முறை கேளுங்கள். இதற்கு அப்பால் ஏதாவது உள்ளதா? இல்லை என்றால், இதுவே உங்கள் ஊராக இருக்கலாம். மேலே உள்ளவை உங்கள் சாலைகள்.", "\"அதுவும் எதுக்கு?\"-ன்னு இன்னொரு தடவை கேளுங்க. இதுக்கு மேல ஏதாவது இருக்கா? இல்லன்னா, இதுவே உங்க ஊரா இருக்கலாம். மேல இருக்கிறது உங்க roads."], closeR: ["Close my road", "என் சாலையை மூடு", "என் road-ஐ close பண்ணு"], closed: ["Road closed: ", "சாலை மூடியது: ", "Road closed: "], closedQ: ["Your town has not moved. Pick another road in the second row.", "உங்கள் ஊர் நகரவில்லை. இரண்டாம் வரிசையில் வேறு சாலையைத் தேர்ந்தெடுங்கள்.", "உங்க ஊர் நகரல. ரெண்டாவது row-ல வேற road choose பண்ணுங்க."],
   potMsg: { ok: ["The pot sits level this week. What did you do that kept it so?", "இந்த வாரம் பானை சமமாக உள்ளது. அப்படி வைக்க என்ன செய்தீர்கள்?", "இந்த week பானை level-ஆ இருக்கு. அப்படி வைக்க என்ன பண்ணீங்க?"], low: ["This stone is lower than the others: ", "இந்தக் கல் மற்றவற்றைவிடத் தாழ்ந்துள்ளது: ", "இந்த கல்லு மத்ததைவிட low-வா இருக்கு: "], lowQ: ["What is one small thing that would raise it?", "அதை உயர்த்தும் ஒரு சிறு செயல் என்ன?", "அதை உயர்த்த ஒரு சின்ன விஷயம் என்ன?"] }
 };
@@ -49,18 +52,18 @@ const OPEN = Object.keys(STOPS).map(Number).filter(isOpen);
 let talkBtn = null;
 const hush = () => { if (window.speechSynthesis) speechSynthesis.cancel(); document.body.classList.remove("talking"); if (talkBtn) talkBtn.textContent = L(T.listen); talkBtn = null; };
 const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 4200); };
-function speak(text, btn) {
+function speak(text, btn, ta) {
   if (talkBtn === btn) return hush();
   hush();
-  const want = S.lang ? "ta" : "en", vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  const want = S.lang || ta ? "ta" : "en", vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
   const v = vs.find(v => v.lang.replace("_", "-").toLowerCase() === want + "-in") || vs.find(v => v.lang.toLowerCase().startsWith(want));
-  if (!window.speechSynthesis || (vs.length && !v)) return toast(L(T.novoice));
+  if (!window.speechSynthesis || (vs.length && !v)) return toast(want === "ta" && !S.lang ? T.notamil : L(T.novoice));
   const u = new SpeechSynthesisUtterance(text); u.lang = want + "-IN"; u.rate = .9; if (v) u.voice = v;
   u.onend = u.onerror = () => { if (talkBtn === btn) hush(); };
   talkBtn = btn; btn.textContent = L(T.stop); document.body.classList.add("talking"); speechSynthesis.speak(u);
 }
 const listen = '<button class="listen" data-listen></button>';
-const say = (h, who) => `<div class="say">${who || GUIDE}<p>${h}</p></div>`;
+const say = (h, who) => `<div class="say">${who || GUIDE}<p>${who && C.helper ? `<b class="who">${L(CAST[C.helper].name)}</b>` : ""}${h}</p></div>`;
 const helpBox = () => `<p class="help" role="alert">${L(HELP)}</p>`;
 
 /* ---- pages ---- */
@@ -69,6 +72,7 @@ function home() {
   return `<section class="hero"><div class="in"><h1>${L(T.hero)}</h1><p>${L(T.sub)}</p><div class="row"><a class="btn go" href="#stop-${nxt}">${any ? L(T.cont) + " " + nxt : L(T.start)}</a><a class="btn" href="#tickets">${L(T.meT)}</a></div></div>${scene(L(T.board))}</section>
 <section class="band"><div class="in"><h2>${L(T.route)}</h2><p class="key">${C.groups.map((g, i) => `<b style="--c:${COL[i]}">${L(g)}</b>`).join("")}</p>
 <ol class="route">${C.stops.map((s, i) => { const n = i + 1, o = isOpen(n); return `<li class="${o ? "open" : ""}" style="--c:${COL[s.g]}"><i>${n}</i>${o ? `<a href="#stop-${n}">${L(s.t)}</a>` : L(s.t)}<small>${o ? (st(n).punched ? L(T.got) : L(T.open)) : STOPS[n] && C.pace ? L(T.from) + " " + day(C.opens[i]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : L(T.soon)}</small></li>`; }).join("")}</ol></div></section>
+${C.helper ? `<section class="band soft"><div class="in"><h2>${L(T.crew)}</h2><div class="crew">${[[C.guide, T.crewS], [C.helper, T.crewK]].map(([w, t]) => `<div>${CAST[w].svg}<div><h3>${L(CAST[w].name)}</h3><p>${L(t)}</p></div></div>`).join("")}</div></div></section>` : ""}
 <section class="band sea"><div class="in"><h2>${L(T.how)}</h2><div class="cols" style="margin-top:20px">${T.hs.map((h, i) => `<div><h3>${L(h)}</h3><p>${L(T.hd[i])}</p></div>`).join("")}</div><p><b>${L(T.priv)}</b></p></div></section>`;
 }
 const doneList = n => { const s = st(n), d = STOPS[n]; return [s.choice != null, s.sort.length >= d.sort.length, true, s.check.length >= d.check.length && d.check.every((q, i) => s.check[i] === q[2]), s.act != null]; };
@@ -76,13 +80,14 @@ function stop(n) {
   const d = STOPS[n], s = st(n), ok = doneList(n), k = s.step;
   const body = [story, inside, idea, check, live][k](n, d, s);
   return `<section class="stophead"><div class="band"><div class="in"><div style="padding-bottom:26px"><h1>${n}. ${L(C.stops[n - 1].t)}</h1><p>${L(d.aim)}</p></div><div class="fig">${GUIDE}</div></div></div></section>
+${k === 0 ? `<section class="kural"><div class="in"><div><h2>${L(T.kural)}</h2><blockquote lang="ta" data-kural>${d.kural.v.join("<br>")}</blockquote><button class="listen" data-listenk></button></div><p>${L(d.kural.m)}<span>${L(T.kno)} ${d.kural.n}</span></p></div></section>` : ""}
 <section class="band"><div class="in">${S.lang && d.taReviewed === false ? `<p class="small">${L(T.taDraft)}</p>` : ""}<div class="steps scroll">${T.steps.map((t, i) => `<button data-step="${i}" aria-pressed="${i === k}" class="${ok[i] && (i !== 2 || k > 2 || s.punched) ? "ok" : ""}">${L(t)}</button>`).join("")}</div>${body}${k < 4 ? `<div class="row"><button class="go" data-step="${k + 1}">${L(T.next)}: ${L(T.steps[k + 1])}</button></div>` : ""}</div></section>`;
 }
 const story = (n, d, s) => `<div data-read>${d.story.map(([w, t]) => w ? `<div class="talk">${head(w)}<div><b>${L(NM[w])}</b>${L(t)}</div></div>` : `<p class="narr">${L(t)}</p>`).join("")}</div>${listen}
 <h2 style="margin-top:30px">${L(d.ask)}</h2><div class="stack3">${d.choices.map((c, i) => `<button data-choice="${i}" aria-pressed="${s.choice === i}">${L(c[0])}</button>`).join("")}</div>${s.choice != null ? say(L(d.choices[s.choice][1])) : ""}`;
 const inside = (n, d, s) => {
   const i = s.sort.length;
-  if (i < d.sort.length) return `<h2>${L(T.sortq)}</h2><p class="small">${i + 1} / ${d.sort.length}. ${L(T.priv)}</p><div class="card"><p data-read>${L(d.sort[i])}</p><div class="stack3">${T.piles.map((p, j) => `<button data-pile="${j}">${L(p)}</button>`).join("")}</div>${listen}</div>`;
+  if (i < d.sort.length) return `${i ? "" : say(L(T.kIn), HELPER)}<h2>${L(T.sortq)}</h2><p class="small">${i + 1} / ${d.sort.length}. ${L(T.priv)}</p><div class="card"><p data-read>${L(d.sort[i])}</p><div class="stack3">${T.piles.map((p, j) => `<button data-pile="${j}">${L(p)}</button>`).join("")}</div>${listen}</div>`;
   return `<div class="cols">${T.piles.map((p, j) => `<div><h3>${L(p)}</h3>${d.sort.filter((_, x) => s.sort[x] === j).map(t => `<p>${L(t)}</p>`).join("") || "<p>–</p>"}</div>`).join("")}</div>${say(L(T.sortEnd) + (s.sort.includes(1) ? "<br><br>" + L(T.sortGo) : ""), HELPER)}<button data-again>${L(T.again)}</button>`;
 };
 const idea = (n, d, s) => `<div data-read>${d.idea.map(p => `<p class="narr">${L(p)}</p>`).join("")}</div>${listen}<div class="toy"><h3>${L(d.toyT)}</h3><div id="toy" style="margin-top:14px">${toys[d.toy](d, s)}</div></div><h2>${L(T.words)}</h2><dl>${d.words.map(([e, t, m]) => `<div><dt>${e} <span lang="ta">${t}</span></dt><dd>${L(m)}</dd></div>`).join("")}</dl>`;
@@ -177,7 +182,7 @@ function render(top) {
   [0, 1, 2].forEach(i => $("#lang-" + i).setAttribute("aria-pressed", S.lang === i));
   $("#ask").innerHTML = `<b>${L(T.ask)}</b>${GUIDE}`; $("#ask").setAttribute("aria-label", L(T.ask));
   $("#foot").innerHTML = `<div class="in"><p>${C.faculty}, ${C.college}</p><p>Influenced by the UHV-I course of UHV Foundation and AICTE. ${C.tamilReviewed ? "" : L(T.draft)}</p></div>`;
-  document.querySelectorAll("[data-listen]").forEach(b => b.textContent = L(T.listen));
+  document.querySelectorAll("[data-listen],[data-listenk]").forEach(b => b.textContent = L(T.listen));
   const t = $("[data-note]"); if (t) { t.value = st(n).note; noteHelp(t); }
   if (n && STOPS[n].toy === "pot") drawPot(STOPS[n], st(n));
   if (top) scrollTo(0, 0);
@@ -190,6 +195,7 @@ document.addEventListener("click", e => {
   if (b.id.startsWith("lang-")) { S.lang = +b.id.slice(5); save(); return render(); }
   if (b.id === "ask") return openCoach();
   if (has("listen")) return speak((b.closest(".card,.in").querySelector("[data-read]") || {}).innerText || "", b);
+  if (has("listenk")) return speak($("[data-kural]").innerText, b, true);
   if (has("me")) { S[d.me][d.i] = +d.v; clearTimeout(sync.t); sync.t = setTimeout(sync, 8000); return upd(); }
   if (has("leave")) { if (!b.armed) { b.armed = true; b.textContent = L(T.leaveQ); return; } S = { lang: S.lang, stops: {}, pre: [], post: [] }; save(); toast("✓"); return render(); }
   if (!s) return;

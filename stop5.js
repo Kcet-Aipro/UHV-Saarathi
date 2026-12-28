@@ -2,6 +2,7 @@
 STOPS[5] = {
   taReviewed: false,
   aim: ["Two kinds of hunger. Two kinds of food.", "இரு வகைப் பசி. இரு வகை உணவு.", "ரெண்டு வகை பசி. ரெண்டு வகை சாப்பாடு."],
+  kural: { n: 412, v: ["செவுக்குண வில்லாத போழ்து சிறிது", "வயிற்றுக்கும் ஈயப் படும்."], m: ["When there is nothing for the ear to feed on, a little is given to the stomach too. Two hungers, and listening comes first.", "செவிக்குக் கேள்வி என்னும் உணவு இல்லாதபோது, வயிற்றுக்கும் சிறிது தரப்படும். இரு பசிகள், அதில் கேட்பதற்கே முதலிடம்.", "காதுக்கு கேள்விங்கிற சாப்பாடு இல்லாதப்போ, வயித்துக்கும் கொஞ்சம் குடுக்கப்படும். ரெண்டு பசி, அதுல கேட்கிறதுக்குத்தான் first place."] },
   story: [
     ["", ["Jenifer has to present at the symposium. She borrows money and buys costly shoes.", "ஜெனிபர் கருத்தரங்கில் பேச வேண்டும். கடன் வாங்கி விலை உயர்ந்த காலணி வாங்குகிறாள்.", "Jenifer symposium-ல present பண்ணணும். கடன் வாங்கி costly shoes வாங்குறா."]],
     ["j", ["With these, they will respect me.", "இதைப் போட்டால் என்னை மதிப்பார்கள்.", "இதைப் போட்டா என்னை மதிப்பாங்க."]],
