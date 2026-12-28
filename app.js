@@ -118,6 +118,25 @@ const toys = {
     const R = d.radio, r = s.radio || {}, it = r.w != null ? R.items[r.w] : null, k = r.k;
     return `<div class="row">${R.items.map((x, j) => `<button data-wish="${j}" aria-pressed="${r.w === j}">${L(x[0])}</button>`).join("")}</div>${it ? `<div class="radio"><svg viewBox="0 0 300 66" aria-hidden="true"><path d="M20 44H280" stroke="#ffc629" stroke-width="3"/>${Array.from({ length: 27 }, (_, q) => `<path d="M${20 + q * 10} 44v-${q % 13 ? 9 : 18}" stroke="#ffc629" stroke-width="2"/>`).join("")}<path class="needle" style="transform:translateX(${k == null ? 0 : k * 130}px)" d="M20 8V58" stroke="#d93a2b" stroke-width="5" stroke-linecap="round"/></svg><div class="row">${R.st.map((x, j) => `<button data-tune="${j}" aria-pressed="${k === j}">${L(x)}</button>`).join("")}</div>${k != null ? `<p class="wave">“${L(it[1][k])}”</p>` : ""}</div>${(r.h || []).length > 2 ? `<p><b>${L(R.loud)}</b></p><div class="row">${R.st.map((x, j) => `<button data-loud="${j}" aria-pressed="${r.l === j}">${L(x)}</button>`).join("")}</div>${r.l != null ? say(L(R.end)) : ""}` : ""}` : ""}`;
   },
+  bridge: (d, s) => {
+    const B = d.bridge, v = s.planks || [], i = v.length, last = i ? B.items[i - 1] : null, I = "#1c1436";
+    const man = (x, c, t) => `<circle cx="${x}" cy="62" r="13" fill="#b87545"/><path d="M${x - 18} 116q0-38 18-38t18 38z" fill="${c}"/><text x="${x}" y="40" text-anchor="middle">${L(t)}</text>`;
+    return `<svg class="tsvg" viewBox="0 0 360 180" role="img" aria-label="${i} / ${B.items.length}"><path d="M0 116H86V180H0zM274 116H360V180H274z" fill="#7d6a58"/><path d="M86 166q24-10 47 0t47 0 47 0 47 0V180H86z" fill="#38b0c4"/><path d="M86 90Q180 118 274 90M86 90V116M274 90V116" stroke="#6b3a1a" stroke-width="5" fill="none"/>${B.items.map((_, x) => `<rect x="${88 + x * 47}" y="112" width="43" height="11" rx="3" ${x < i ? 'fill="#c98a45" stroke="#6b3a1a" stroke-width="2"' : 'fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"'}/>`).join("")}${man(42, "#d93a2b", B.me)}${man(318, "#00798c", B.you)}</svg>
+${last ? `<div class="why" role="status"><b>${L(last[0])}</b><br>${L(B.guess[v[i - 1]])}.<br><b>${L(B.other)}</b> ${L(last[1])}</div>` : ""}${i < B.items.length ? `<div class="card" style="margin:14px 0"><p>${L(B.items[i][0])}</p><div class="row">${B.guess.map((g, j) => `<button data-plank="${j}">${L(g)}</button>`).join("")}</div></div>` : say(L(B.end)) + `<button data-plankagain>${L(B.again)}</button>`}`;
+  },
+  signal: (d, s) => {
+    const G = d.signal, r = s.sig || {}, it = r.w != null ? G.items[r.w] : null, q = r.q || [], ok = q.length > 2, on = ok ? 2 : r.b ? 1 : 0;
+    return `<div class="stack3">${G.items.map((x, j) => `<button data-hot="${j}" aria-pressed="${r.w === j}">${L(x[0])}</button>`).join("")}</div>${it ? `<div class="sig"><svg viewBox="0 0 70 190" aria-hidden="true"><path d="M31 160h8v30h-8z" fill="#5b5470"/><rect x="6" y="4" width="58" height="158" rx="16" fill="#1c1436"/>${["#ff5a48", "#ffc629", "#43c26b"].map((c, j) => `<circle cx="35" cy="${32 + j * 51}" r="19" fill="${on === j ? c : "#4a4263"}"/>`).join("")}</svg><div><h4>${L(G.now)}</h4><p class="wave">${L(it[1])}</p><p>${L(G.after)} ${L(it[2])}</p>${r.b ? `<p class="small">${L(G.ask)}</p><div class="stack3">${G.qs.map((x, j) => `<button data-sigq="${j}" aria-pressed="${q.includes(j)}">${L(x)}</button>`).join("")}</div>` : `<button class="go" data-brake>${L(G.brake)}</button>`}${ok ? `<div role="status"><h4>${L(G.then)}</h4><p class="wave">${L(it[3])}</p><p>${L(G.after)} ${L(it[4])}</p></div>` : ""}</div></div>${ok ? say(L(G.end)) : ""}` : ""}`;
+  },
+  lens: (d, s) => {
+    const N = d.lens, r = s.lens || {}, it = r.w != null ? N.items[r.w] : null, k = r.k, z = [1.5, .55, 1, 1][k == null ? 3 : k], man = c => `<circle cy="-66" r="16" fill="#b87545"/><path d="M-24 0q0-48 24-48t24 48z" fill="${c}"/>`;
+    return `<div class="row">${N.items.map((x, j) => `<button data-who="${j}" aria-pressed="${r.w === j}">${L(x[0])}</button>`).join("")}</div>${it ? `<svg class="tsvg" viewBox="0 0 360 170" role="img" aria-label="${L(it[0])}${k == null ? "" : ": " + L(N.st[k])}"><path d="M20 150H340" stroke="var(--line)" stroke-width="3"/><g transform="translate(95 150)">${man("#d93a2b")}</g><text x="95" y="168" text-anchor="middle">${L(N.me)}</text><g transform="translate(250 150)"><g class="grow" style="transform:scale(${z})">${k === 2 ? `<path d="M-42-74h84v60h-84z" fill="#ffc629" stroke="#1c1436" stroke-width="3"/><text y="-38" text-anchor="middle" style="fill:#1c1436;font-weight:800">${L(N.tag)}</text>` : man("#00798c")}</g></g></svg><div class="row">${N.st.map((x, j) => `<button data-glass="${j}" aria-pressed="${k === j}">${L(x)}</button>`).join("")}</div>${k != null ? `<p class="wave" role="status">“${L(it[1][k])}”</p>` : ""}${(r.h || []).length > 3 ? say(L(N.end)) : ""}` : ""}`;
+  },
+  flames: (d, s) => {
+    const F = d.flames, v = s.flames || [], xs = [180, 44, 112, 248, 316], c = v.length + 1;
+    const lamp = (x, on, t) => `<g transform="translate(${x} 112)">${on ? `<circle cy="-26" r="34" fill="#ffc629" opacity=".28"/><path class="flame" d="M0-52q17 22 9 34-9 9-18 0-8-12 9-34z" fill="#ff9d2e"/><path d="M0-36q7 11 3 18-3 4-7 0-3-7 4-18z" fill="#fff1cf"/>` : ""}<path d="M-26-12h52q-6 26-26 26t-26-26z" fill="#c4532e"/><path d="M-3-20h6v10h-6z" fill="#fff"/><text y="36" text-anchor="middle" style="fill:#fff">${t}</text></g>`;
+    return `<svg class="tsvg" viewBox="0 0 360 160" role="img" aria-label="${c} / 5 ${L(F.lit)}"><rect width="360" height="160" rx="16" fill="${mix("#17102e", "#7a4a8c", (c - 1) / 4)}"/>${lamp(xs[0], true, L(F.me))}${F.items.map((_, j) => lamp(xs[j + 1], v.includes(j), j + 1)).join("")}</svg><p class="small"><b>${c} / 5</b> ${L(F.lit)}</p><div class="stack3">${F.items.map((x, j) => `<button data-flame="${j}" aria-pressed="${v.includes(j)}">${j + 1}. ${L(x[0])}</button>`).join("")}</div>${v.length ? `<p class="why" role="status">${L(F.items[v[v.length - 1]][1])}</p>` : ""}${v.length > 3 ? say(L(F.end)) : ""}`;
+  },
   care: (d, s) => rowsHtml(d.rows, s.road) + (d.rows.every((_, i) => s.road[i] != null) ? say(`<b>${L(d.careEnd[0])}</b><br>${d.rows.map((w, i) => L(w[0]) + ": " + L(w[1][s.road[i]])).join("<br>")}<br><br>${L(d.careEnd[1])}`) : ""),
   peel: (d, s) => `<div class="peels">${d.labels.map((l, i) => `<button data-peel="${i}" class="${s.peel.includes(i) ? "off" : ""}">${L(l[s.peel.includes(i) ? 1 : 0])}</button>`).join("")}</div>`,
   road: (d, s) => {
@@ -225,6 +244,14 @@ document.addEventListener("click", e => {
   else if (has("wish")) { s.radio = { w: +d.wish, h: [] }; upd(); }
   else if (has("tune")) { s.radio.k = +d.tune; if (!s.radio.h.includes(+d.tune)) s.radio.h.push(+d.tune); upd(); }
   else if (has("loud")) { s.radio.l = +d.loud; upd(); }
+  else if (has("plank")) { (s.planks = s.planks || []).push(+d.plank); upd(); }
+  else if (has("plankagain")) { s.planks = []; upd(); }
+  else if (has("hot")) { s.sig = { w: +d.hot, q: [] }; upd(); }
+  else if (has("brake")) { s.sig.b = 1; upd(); }
+  else if (has("sigq")) { if (!s.sig.q.includes(+d.sigq)) s.sig.q.push(+d.sigq); upd(); }
+  else if (has("who")) { s.lens = { w: +d.who, h: [] }; upd(); }
+  else if (has("glass")) { s.lens.k = +d.glass; if (!s.lens.h.includes(+d.glass)) s.lens.h.push(+d.glass); upd(); }
+  else if (has("flame")) { s.flames = s.flames || []; if (!s.flames.includes(+d.flame)) s.flames.push(+d.flame); upd(); }
   else if (has("shut")) { s.shut = s.road[1]; s.road[1] = null; upd(); }
   else if (has("q")) { s.first = s.first || []; if (s.first[+d.q] == null) s.first[+d.q] = +d.v; s.check[+d.q] = +d.v; upd(); }
   else if (has("act")) { if (s.act !== +d.act) { s.act = +d.act; s.actAt = Date.now(); s.told = null; } upd(); }

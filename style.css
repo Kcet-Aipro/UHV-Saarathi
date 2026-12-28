@@ -48,6 +48,7 @@ button:disabled{opacity:.5;cursor:default}
 .listen{min-height:44px;padding:8px 14px;font-size:15px;border-width:1px}
 .ladder{display:grid;gap:14px}.ladder>div{border-left:8px solid var(--coral);padding-left:16px}.ladder .row{margin:8px 0 0}
 .toy{background:var(--soft);border-radius:20px;padding:clamp(16px,3vw,28px);margin:24px 0}
+.tsvg{display:block;width:100%;max-width:520px;margin:6px 0 14px}.tsvg text{font:600 13px "Baloo Thambi 2","Nirmala UI",sans-serif;fill:var(--ink)}.grow{transition:transform .5s}.sig{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;margin-top:16px}.sig h4{margin:0 0 4px}.sig .stack3{margin:8px 0 18px}
 .peels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.peels button{min-height:128px;display:block;border-radius:16px}.peels button:not(.off){background:var(--sun);color:var(--night);font:800 22px "Baloo Thambi 2","Nirmala UI";text-align:center}.peels .off{border-style:dashed}
 .pot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;align-items:center}.pot svg{width:100%;max-width:380px;margin:auto;display:block}.pot label{display:block;font-weight:600;margin:10px 0}.pot input{width:100%;height:44px;accent-color:var(--coral);display:block}
 #potg,.stone{transition:transform .5s}

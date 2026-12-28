@@ -1,0 +1,61 @@
+/* Stop 8. Original story and activities. Influence: UHV-I, Trust (intention and competence). */
+STOPS[8] = {
+  taReviewed: true,
+  aim: ["Ask two questions before you stop trusting.", "நம்பிக்கையை விடும் முன் இரண்டு கேள்விகள் கேளுங்கள்.", "நம்பிக்கையை விடுறதுக்கு முன்னாடி ரெண்டு question கேளுங்க."],
+  kural: { n: 510, v: ["தேரான் தெளிவும் தெளிந்தான்கண் ஐயுறவும்", "தீரா இடும்பை தரும்."], m: ["To trust without looking, and to doubt one you have looked at and trusted, both bring endless trouble.", "ஆராயாமல் நம்புவதும், ஆராய்ந்து நம்பியவரைச் சந்தேகிப்பதும் தீராத துன்பம் தரும்.", "பார்க்காம நம்புறதும், பார்த்து நம்பினவங்களை சந்தேகப்படுறதும், ரெண்டுமே தீராத கஷ்டம் தரும்."] },
+  story: [
+    ["", ["It is project day. Imran promised to bring the motor. He has not come, and he has not called.", "இன்று செயல்திட்ட நாள். மோட்டார் கொண்டு வருவதாக இம்ரான் சொல்லியிருந்தான். அவன் வரவில்லை, அழைக்கவும் இல்லை.", "இன்னைக்கு project day. Motor கொண்டு வர்றேன்னு Imran சொல்லியிருந்தான். அவன் வரல, call-உம் பண்ணல."]],
+    ["m", ["He never cared about us. I will never work with him again.", "அவனுக்கு எங்கள் மேல் அக்கறையே இல்லை. இனி அவனுடன் சேர்ந்து வேலை செய்யமாட்டேன்.", "அவனுக்கு எங்க மேல அக்கறையே இல்ல. இனிமே அவன்கூட work பண்ண மாட்டேன்."]],
+    ["s", ["Meena, last month you forgot Nila's birthday. Did you want to hurt her?", "மீனா, சென்ற மாதம் நிலாவின் பிறந்தநாளை மறந்தாய். அவளை வருத்த விரும்பினாயா?", "Meena, போன மாசம் Nila birthday-ஐ மறந்துட்ட. அவளை hurt பண்ணணும்னு நினைச்சியா?"]],
+    ["m", ["No! My brother had fever that day.", "இல்லை! அன்று என் தம்பிக்குக் காய்ச்சல்.", "இல்ல! அன்னைக்கு என் தம்பிக்கு fever."]],
+    ["s", ["So you know your own reason. Do you know Imran's?", "ஆக, உன் காரணம் உனக்குத் தெரியும். இம்ரானின் காரணம் தெரியுமா?", "அப்போ உன் காரணம் உனக்கு தெரியும். Imran-ஓட காரணம் தெரியுமா?"]],
+    ["", ["Meena looks at her phone. She has not called him either.", "மீனா தன் கைபேசியைப் பார்க்கிறாள். அவளும் அவனை அழைக்கவில்லை.", "Meena phone-ஐ பார்க்கிறா. அவளும் அவனுக்கு call பண்ணல."]]
+  ],
+  ask: ["What could Meena do now?", "மீனா இப்போது என்ன செய்யலாம்?", "Meena இப்போ என்ன பண்ணலாம்?"],
+  choices: [
+    [["Remove him from the team", "அவனைக் குழுவிலிருந்து நீக்கலாம்", "அவனை team-ல இருந்து எடுத்துடலாம்"], ["The work does need someone dependable. Is she deciding from what she knows, or from what she guesses?", "வேலைக்கு நம்பகமான ஒருவர் தேவைதான். அவள் தெரிந்ததை வைத்து முடிவு செய்கிறாளா, ஊகித்ததை வைத்தா?", "Work-க்கு dependable-ஆன ஆள் வேணும்தான். தெரிஞ்சதை வச்சு decide பண்றாளா, guess பண்ணதை வச்சா?"]],
+    [["Call him and ask what happened", "அழைத்து, என்ன நடந்தது என்று கேட்கலாம்", "Call பண்ணி, என்ன ஆச்சுன்னு கேட்கலாம்"], ["One question can save a friendship. In what tone would she ask it?", "ஒரு கேள்வி ஒரு நட்பைக் காக்கலாம். அதை எந்தத் தொனியில் கேட்பாள்?", "ஒரு question ஒரு friendship-ஐ காப்பாத்தலாம். எந்த tone-ல கேட்பா?"]],
+    [["Do all the work and say nothing", "எதுவும் சொல்லாமல் எல்லா வேலையையும் தானே செய்யலாம்", "எதுவும் சொல்லாம எல்லா work-உம் அவளே பண்ணலாம்"], ["The project may be saved. What happens to the hurt that nobody hears about?", "செயல்திட்டம் தப்பலாம். யாரும் அறியாத அந்த வருத்தம் என்ன ஆகும்?", "Project தப்பிக்கலாம். யாருக்கும் தெரியாத அந்த hurt என்ன ஆகும்?"]]
+  ],
+  sort: [
+    ["Asking \"What happened?\" before I decide.", "முடிவு செய்யும் முன் \"என்ன நடந்தது?\" என்று கேட்பது.", "Decide பண்றதுக்கு முன்னாடி \"என்ன ஆச்சு?\"-ன்னு கேட்கிறது."],
+    ["Secretly checking a friend's phone.", "நண்பரின் கைபேசியை இரகசியமாகப் பார்ப்பது.", "Friend-ஓட phone-ஐ தெரியாம check பண்றது."],
+    ["Thinking \"they did it on purpose\" at the first mistake.", "முதல் தவற்றிலேயே \"வேண்டுமென்றே செய்தார்கள்\" என்று நினைப்பது.", "First mistake-லயே \"வேணும்னே பண்ணாங்க\"-ன்னு நினைக்கிறது."],
+    ["Saying honestly that I could not keep my promise.", "சொன்ன சொல்லைக் காப்பாற்ற முடியவில்லை என்று உண்மையாகச் சொல்வது.", "Promise-ஐ காப்பாத்த முடியலன்னு honest-ஆ சொல்றது."],
+    ["Lending money I need, because I am shy to say no.", "மறுக்கக் கூச்சப்பட்டு, எனக்குத் தேவையான பணத்தைக் கடனாகக் கொடுப்பது.", "No சொல்ல கூச்சப்பட்டு, எனக்கு தேவையான பணத்தை கடனா குடுக்கிறது."]
+  ],
+  idea: [
+    ["When someone lets me down, two questions are mixed together. Does this person want good for me? That is intention. Is this person able to do it today? That is competence. I judge myself by what I wanted, and others by what they did.", "ஒருவர் என்னை ஏமாற்றமடையச் செய்யும்போது, இரண்டு கேள்விகள் கலந்துவிடுகின்றன. இவர் எனக்கு நல்லதை விரும்புகிறாரா? அது நோக்கம். இன்று இவரால் அதைச் செய்ய முடிகிறதா? அது திறன். என்னை நான் விரும்பியதை வைத்தும், பிறரை அவர்கள் செய்ததை வைத்தும் மதிப்பிடுகிறேன்.", "ஒருத்தர் நம்மை ஏமாத்துற மாதிரி இருக்கும்போது, ரெண்டு questions mix ஆகிடுது. இவங்க எனக்கு நல்லது நினைக்கிறாங்களா? அது intention. இன்னைக்கு இவங்களால அதை செய்ய முடியுதா? அது competence. என்னை நான் நினைச்சதை வச்சு judge பண்றேன், மத்தவங்களை அவங்க செஞ்சதை வச்சு."],
+    ["The UHV proposal: deep inside, each of us wants to be happy and to make others happy. Check it in yourself first. Then trust the intention, see the competence as it is, and plan with it. Trust is not blind. If someone hurts or threatens you, first get to a safe place and tell a person you trust.", "UHV முன்மொழிவு: ஆழ்மனதில், நாம் ஒவ்வொருவரும் மகிழ்ச்சியாக இருக்கவும் பிறரை மகிழ்விக்கவும் விரும்புகிறோம். முதலில் உங்களுள் சோதியுங்கள். பிறகு நோக்கத்தை நம்பி, திறனை உள்ளபடி கண்டு, அதற்கேற்பத் திட்டமிடுங்கள். நம்பிக்கை குருட்டுத்தனமானது அல்ல. யாராவது உங்களைத் துன்புறுத்தினால் அல்லது மிரட்டினால், முதலில் பாதுகாப்பான இடத்துக்குச் சென்று, நம்பும் ஒருவரிடம் சொல்லுங்கள்.", "UHV proposal: உள்ளுக்குள்ள நம்ம எல்லாருமே சந்தோஷமா இருக்கணும், மத்தவங்களையும் சந்தோஷமா வைக்கணும்னு நினைக்கிறோம். First உங்களுக்குள்ள check பண்ணுங்க. அப்புறம் intention-ஐ நம்புங்க, competence-ஐ இருக்கிற மாதிரி பாருங்க, அதுக்கு ஏத்த மாதிரி plan பண்ணுங்க. Trust-ன்னா கண்ணை மூடிட்டு நம்புறது இல்ல. யாராவது hurt பண்ணாலோ மிரட்டினாலோ, first safe-ஆன இடத்துக்கு போங்க, நம்புற ஒருத்தர்கிட்ட சொல்லுங்க."]
+  ],
+  toy: "bridge",
+  toyT: ["Four things happened. Say what you would guess first, then hear the other side. Each one lays a plank.", "நான்கு நிகழ்வுகள். முதலில் உங்கள் ஊகத்தைச் சொல்லுங்கள், பிறகு மறுபக்கத்தைக் கேளுங்கள். ஒவ்வொன்றும் ஒரு பலகையை இடும்.", "நாலு விஷயம் நடந்துச்சு. First உங்க guess சொல்லுங்க, அப்புறம் அடுத்த பக்கத்தை கேளுங்க. ஒவ்வொண்ணும் ஒரு பலகை போடும்."],
+  bridge: {
+    me: ["Me", "நான்", "நான்"], you: ["You", "நீ", "நீ"], again: ["Build it again", "மீண்டும் கட்டு", "மறுபடி கட்டு"], other: ["The other side:", "மறுபக்கம்:", "அடுத்த பக்கம்:"],
+    guess: [["Did not want to", "விரும்பவில்லை", "விரும்பல"], ["Wanted to, could not", "விரும்பினார், முடியவில்லை", "நினைச்சாங்க, முடியல"], ["I do not know yet", "இன்னும் தெரியாது", "இன்னும் தெரியல"]],
+    items: [
+      [["Your friend did not visit when you were ill.", "நீங்கள் நோயுற்றபோது நண்பர் பார்க்க வரவில்லை.", "உங்களுக்கு உடம்பு சரியில்லாதப்போ friend பார்க்க வரல."], ["He came up to your gate, felt shy, and went back.", "வாசல் வரை வந்து, கூச்சப்பட்டுத் திரும்பிவிட்டார்.", "Gate வரைக்கும் வந்து, கூச்சப்பட்டு திரும்பிட்டான்."]],
+      [["Your father shouted about your marks.", "மதிப்பெண்ணுக்காக அப்பா சத்தம் போட்டார்.", "Marks-க்காக அப்பா கத்தினாரு."], ["That night he asked a neighbour how he could help you study.", "அன்றிரவு, உங்கள் படிப்புக்கு எப்படி உதவலாம் என்று அண்டை வீட்டாரிடம் கேட்டார்.", "அன்னைக்கு night, உங்க படிப்புக்கு எப்படி help பண்றதுன்னு பக்கத்து வீட்ல கேட்டாரு."]],
+      [["Your partner saw your message and did not reply.", "உங்கள் செய்தியைப் பார்த்தும் தோழி பதில் தரவில்லை.", "உங்க message-ஐ பார்த்தும் partner reply பண்ணல."], ["There was no big reason. She was lazy that day, and felt bad later.", "பெரிய காரணம் இல்லை. அன்று சோம்பல், பிறகு வருந்தினாள்.", "பெரிய காரணம் இல்ல. அன்னைக்கு சோம்பேறித்தனம், அப்புறம் வருத்தப்பட்டா."]],
+      [["A senior laughed at your question.", "உங்கள் கேள்வியைக் கேட்டு ஒரு மூத்த மாணவர் சிரித்தார்.", "உங்க question-ஐ கேட்டு ஒரு senior சிரிச்சாரு."], ["We never found out why. Not every other side reaches us. You can ask him, or take a friend along and ask.", "ஏன் என்று தெரியவே இல்லை. எல்லா மறுபக்கமும் நம்மை அடைவதில்லை. அவரிடமே கேட்கலாம், அல்லது ஒரு நண்பருடன் சென்று கேட்கலாம்.", "ஏன்னு தெரியவே இல்ல. எல்லா அடுத்த பக்கமும் நமக்கு தெரியாது. அவர்கிட்டயே கேட்கலாம், இல்ல ஒரு friend-ஐ கூட்டிட்டு போய் கேட்கலாம்."]]
+    ],
+    end: ["The bridge stands. When I fail, I tell you what I meant. When you fail, I look at what you did. What if I asked about both?", "பாலம் நிற்கிறது. நான் தவறினால், என் நோக்கத்தைச் சொல்கிறேன். நீ தவறினால், உன் செயலைப் பார்க்கிறேன். இரண்டையும் கேட்டால் என்ன?", "பாலம் நிக்குது. நான் தப்பு பண்ணா, என் intention-ஐ சொல்றேன். நீ தப்பு பண்ணா, உன் செயலைப் பார்க்கிறேன். ரெண்டையும் கேட்டா என்ன?"]
+  },
+  words: [
+    ["Trust", "நம்பிக்கை", ["Being sure that the other wants my happiness.", "மற்றவர் என் மகிழ்ச்சியை விரும்புகிறார் என்ற உறுதி.", "மத்தவர் என் சந்தோஷத்தை விரும்புறார்ங்கிற உறுதி."]],
+    ["Intention", "நோக்கம்", ["What a person truly wants, deep inside.", "ஒருவர் ஆழ்மனதில் உண்மையில் விரும்புவது.", "ஒருத்தர் உள்ளுக்குள்ள உண்மையா விரும்புறது."]],
+    ["Competence", "திறன்", ["What a person is able to do today. It can grow.", "ஒருவரால் இன்று செய்ய முடிவது. அது வளரக்கூடியது.", "ஒருத்தரால இன்னைக்கு செய்ய முடியுறது. அது வளரும்."]]
+  ],
+  check: [
+    [["A friend forgets to bring your book. What do you know for sure?", "நண்பர் உங்கள் புத்தகத்தைக் கொண்டுவர மறந்தார். உறுதியாக உங்களுக்குத் தெரிந்தது எது?", "Friend உங்க book-ஐ கொண்டு வர மறந்துட்டாரு. Sure-ஆ தெரிஞ்சது எது?"], [["He does not respect me", "அவர் என்னை மதிக்கவில்லை", "அவர் என்னை மதிக்கல"], ["He did not bring it today", "அவர் இன்று கொண்டுவரவில்லை", "அவர் இன்னைக்கு கொண்டு வரல"], ["He planned to trouble me", "எனக்குத் தொல்லை தரத் திட்டமிட்டார்", "எனக்கு தொல்லை தர plan பண்ணாரு"]], 1, ["The act is seen. The intention is only guessed, until you ask.", "செயல் தெரிகிறது. கேட்கும் வரை, நோக்கம் வெறும் ஊகமே.", "செயல் தெரியுது. கேட்கிற வரைக்கும் intention வெறும் guess தான்."]],
+    [["A cousin means well but always returns money late. What fits this stop?", "உறவினர் நல்லவர், ஆனால் பணத்தை எப்போதும் தாமதமாகத் திருப்புவார். இந்த நிறுத்தத்துக்குப் பொருந்துவது எது?", "Cousin நல்லவர், ஆனா பணத்தை எப்பவும் late-ஆ தான் திருப்புவாரு. இந்த stop-க்கு எது பொருந்தும்?"], [["Lend my fee money. Trust means never asking", "கட்டணப் பணத்தைக் கொடுப்பது. நம்பிக்கை என்றால் கேட்கக் கூடாது", "Fees பணத்தை குடுக்கிறது. Trust-ன்னா கேட்கவே கூடாது"], ["Stop talking to him", "அவருடன் பேச்சை நிறுத்துவது", "அவர்கூட பேசுறதை நிறுத்துறது"], ["Stay warm, and lend only what I can manage without", "அன்பாக இருந்து, இல்லாமல் சமாளிக்கக்கூடிய அளவே கொடுப்பது", "அன்பா இருந்துட்டு, இல்லாம manage பண்ண முடியுற அளவு மட்டும் குடுக்கிறது"]], 2, ["Trust the intention. Plan with the competence.", "நோக்கத்தை நம்புங்கள். திறனுக்கேற்பத் திட்டமிடுங்கள்.", "Intention-ஐ நம்புங்க. Competence-க்கு ஏத்த மாதிரி plan பண்ணுங்க."]]
+  ],
+  dos: [
+    ["Ask one person \"What happened that day?\" and only listen.", "ஒருவரிடம் \"அன்று என்ன நடந்தது?\" என்று கேட்டு, கேட்க மட்டும் செய்யுங்கள்.", "ஒருத்தர்கிட்ட \"அன்னைக்கு என்ன ஆச்சு?\"-ன்னு கேட்டு, listen மட்டும் பண்ணுங்க."],
+    ["Keep one small promise this week, exactly on time.", "இந்த வாரம் ஒரு சிறு வாக்குறுதியைச் சரியான நேரத்தில் நிறைவேற்றுங்கள்.", "இந்த week ஒரு சின்ன promise-ஐ correct time-ல keep பண்ணுங்க."],
+    ["Tell one person at home about a time you could not do what you meant to.", "நினைத்ததைச் செய்ய முடியாத ஒரு நேரத்தைப் பற்றி வீட்டில் ஒருவரிடம் சொல்லுங்கள்.", "நினைச்சதை செய்ய முடியாத ஒரு time பத்தி வீட்ல ஒருத்தர்கிட்ட சொல்லுங்க."]
+  ],
+  circle: ["Tell us about a time you guessed someone's reason, and the guess was wrong.", "ஒருவரின் காரணத்தை ஊகித்து, அது தவறாக இருந்த ஒரு நேரத்தைச் சொல்லுங்கள்.", "ஒருத்தரோட காரணத்தை guess பண்ணி, அது தப்பா போன ஒரு time-ஐ சொல்லுங்க."],
+  videos: [{ t: "UHV-I: Fulfilment in Relationship, Trust", by: "UHV Foundation, student programme, 2025", u: "https://www.youtube.com/watch?v=PBObu2PKE_o", d: ["Watch any 10 minutes. Note the difference between intention and competence.", "ஏதேனும் 10 நிமிடங்கள் பாருங்கள். நோக்கத்துக்கும் திறனுக்கும் உள்ள வேறுபாட்டைக் குறியுங்கள்.", "ஏதாவது 10 நிமிஷம் பாருங்க. Intention-க்கும் competence-க்கும் உள்ள difference-ஐ note பண்ணுங்க."] }],
+  credit: "UHV-I, Fulfilment in Relationship: Trust"
+};
