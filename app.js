@@ -95,15 +95,35 @@ const doneList = n => { const s = st(n), d = STOPS[n]; return [s.choice != null,
 function stop(n) {
   const d = STOPS[n], s = st(n), ok = doneList(n), k = s.step;
   const body = [story, inside, idea, check, live][k](n, d, s);
-  return `<section class="stophead"><div class="band"><div class="in"><div style="padding-bottom:26px"><h1>${n}. ${L(C.stops[n - 1].t)}</h1><p>${L(d.aim)}</p></div><div class="fig">${GUIDE}</div></div></div></section>
-${k === 0 ? `<section class="kural"><div class="in"><div><h2>${L(T.kural)}</h2><blockquote lang="ta" data-kural>${d.kural.v.join("<br>")}</blockquote><button class="listen" data-listenk></button></div><p>${L(d.kural.m)}<span>${L(T.kno)} ${d.kural.n}</span></p></div></section>` : ""}
-<section class="band"><div class="in">${S.lang && d.taReviewed === false ? `<p class="small">${L(T.taDraft)}</p>` : ""}<div class="steps scroll">${T.steps.map((t, i) => `<button data-step="${i}" aria-pressed="${i === k}" class="${ok[i] && (i !== 2 || k > 2 || s.punched) ? "ok" : ""}">${L(t)}</button>`).join("")}</div>${body}${k < 4 ? `<div class="row"><button class="go" data-step="${k + 1}">${L(T.next)}: ${L(T.steps[k + 1])}</button></div>` : ""}</div></section>`;
+  const kural = `<section class="kural ${d.then ? "in2" : ""}"><div class="in"><div><h2>${L(T.kural)}</h2><blockquote lang="ta" data-kural>${d.kural.v.join("<br>")}</blockquote><button class="listen" data-listenk></button></div><p>${L(d.kural.m)}<span>${L(T.kno)} ${d.kural.n}</span></p></div></section>`;
+  return `<section class="stophead ${d.then ? "slim" : ""}"><div class="band"><div class="in"><div style="padding-bottom:26px"><h1>${n}. ${L(C.stops[n - 1].t)}</h1><p>${L(d.aim)}</p></div><div class="fig">${GUIDE}</div></div></div></section>
+${k === 0 && !d.then ? kural : ""}
+<section class="band"><div class="in">${S.lang && d.taReviewed === false ? `<p class="small">${L(T.taDraft)}</p>` : ""}<div class="steps scroll">${T.steps.map((t, i) => `<button data-step="${i}" aria-pressed="${i === k}" class="${ok[i] && (i !== 2 || k > 2 || s.punched) ? "ok" : ""}">${L(t)}</button>`).join("")}</div>${body}${k === 2 && d.then ? kural : ""}${k < 4 && !(k === 0 && d.then && s.choice == null) ? `<div class="row"><button class="go" data-step="${k + 1}">${L(T.next)}: ${L(T.steps[k + 1])}</button></div>` : ""}</div></section>`;
 }
-const story = (n, d, s) => `<div data-read>${d.story.map(([w, t]) => w ? `<div class="talk">${head(w)}<div><b>${L(NM[w])}</b>${L(t)}</div></div>` : `<p class="narr">${L(t)}</p>`).join("")}</div>${listen}
+/* Stops with "then" use the newer way: the story opens at once and goes on tap by tap, and each choice has a next scene. */
+const bubble = ([w, t]) => w ? `<div class="talk">${head(w)}<div><b>${L(NM[w])}</b>${L(t)}</div></div>` : `<p class="narr">${L(t)}</p>`;
+const tapStory = (n, d, s) => {
+  const all = d.story.length, x = s.choice != null || s.punched ? all : Math.min(all, s.line || 1);
+  return `<div data-read class="tale" aria-live="polite">${d.story.slice(0, x).map(bubble).join("")}</div>
+${x < all ? `<div class="row tap"><button class="go" data-more="1">${L(JT.more)}</button><span class="dots" aria-hidden="true">${d.story.map((_, i) => `<i class="${i < x ? "on" : ""}"></i>`).join("")}</span></div><div class="row"><button data-more="all">${L(JT.all)}</button>${listen}</div>`
+    : `${listen}<h2 style="margin-top:26px">${L(d.ask)}</h2><div class="stack3">${d.choices.map((c, i) => `<button data-choice="${i}" aria-pressed="${s.choice === i}">${L(c[0])}</button>`).join("")}</div>${s.choice != null ? `<div class="next" role="status"><h3>${L(JT.then)}</h3>${d.then[s.choice].map(bubble).join("")}</div>${say(L(d.choices[s.choice][1]))}` : ""}`}`;
+};
+const mineBox = (d, s) => `<h2>${L(JT.mine)}</h2><div class="life"><p class="narr">${L(d.mine.s)}</p><p><b>${L(d.mine.q)}</b></p><div class="stack3">${d.mine.o.map((o, i) => `<button data-mine="${i}" aria-pressed="${s.mine === i}">${L(o[0])}</button>`).join("")}</div>${s.mine != null ? `<div role="status">${say(L(d.mine.o[s.mine][1]))}</div>` : ""}</div><h2 style="margin-top:30px">${L(JT.act)}</h2>`;
+/* ---- Crossroads ---- */
+const crossOf = (g, w) => (((S.cross = S.cross || {})[g] = S.cross[g] || {})[w] = S.cross[g][w] || []);
+const crossLv = (g, w) => { const v = crossOf(g, w), q = CROSS[g][w].q; return q.every((x, i) => v[i] === x[2]) ? 2 : v[0] === q[0][2] ? 1 : 0; };
+const crossBox = (g, w) => {
+  const X1 = CROSS[g][w], v = crossOf(g, w), i = v.length, end = i >= X1.q.length;
+  const top = `<h2>${L(JT.cross)} <span class="small">${L(w === "a" ? JT.before : JT.after)}</span></h2>`;
+  if (end) return `<div class="cross">${top}${say(L(JT.lv[crossLv(g, w)]))}${X1.q.map((x, k) => `<h3>${L(x[0])}</h3><p>${v[k] === x[2] ? "✓ " : ""}${L(x[1][v[k]])}</p><p class="why">${v[k] === x[2] ? "" : `<b>${L(JT.seen)}:</b> ${L(x[1][x[2]])}<br>`}${L(x[3])}</p>`).join("")}<p><b>${L(JT.tried)}: ${[1, 2, 3, 4].filter(n => st(n).told === 0 || st(n).told === 1).length}</b></p></div>`;
+  return `<div class="cross">${top}${i ? "" : `<p class="small">${L(JT.hint)}</p>`}<p class="narr" data-read>${L(X1.s)}</p><p class="small">${i + 1} / ${X1.q.length}</p><h3>${L(X1.q[i][0])}</h3><div class="stack3">${X1.q[i][1].map((o, j) => `<button data-cross="${g}${w}" data-v="${j}">${L(o)}</button>`).join("")}</div></div>`;
+};
+const story = (n, d, s) => d.then ? tapStory(n, d, s) : `<div data-read>${d.story.map(([w, t]) => w ? `<div class="talk">${head(w)}<div><b>${L(NM[w])}</b>${L(t)}</div></div>` : `<p class="narr">${L(t)}</p>`).join("")}</div>${listen}
 <h2 style="margin-top:30px">${L(d.ask)}</h2><div class="stack3">${d.choices.map((c, i) => `<button data-choice="${i}" aria-pressed="${s.choice === i}">${L(c[0])}</button>`).join("")}</div>${s.choice != null ? say(L(d.choices[s.choice][1])) : ""}`;
 const inside = (n, d, s) => {
   const i = s.sort.length;
-  if (i < d.sort.length) return `${i ? "" : say(L(T.kIn), HELPER)}<h2>${L(T.sortq)}</h2><p class="small">${i + 1} / ${d.sort.length}. ${L(T.priv)}</p><div class="card"><p data-read>${L(d.sort[i])}</p><div class="stack3">${T.piles.map((p, j) => `<button data-pile="${j}">${L(p)}</button>`).join("")}</div>${listen}</div>`;
+  if (n === 1 && d.then && crossOf(1, "a").length < 3 && !i) return crossBox(1, "a");
+  if (i < d.sort.length) return `${i ? "" : (n === 1 && d.then ? `<p class="why" role="status">${L(JT.kept)}</p>` : "") + say(L(T.kIn), HELPER)}<h2>${L(T.sortq)}</h2><p class="small">${i + 1} / ${d.sort.length}. ${L(T.priv)}</p><div class="card"><p data-read>${L(d.sort[i])}</p><div class="stack3">${T.piles.map((p, j) => `<button data-pile="${j}">${L(p)}</button>`).join("")}</div>${listen}</div>`;
   return `<div class="cols">${T.piles.map((p, j) => `<div><h3>${L(p)}</h3>${d.sort.filter((_, x) => s.sort[x] === j).map(t => `<p>${L(t)}</p>`).join("") || "<p>–</p>"}</div>`).join("")}</div>${say(L(T.sortEnd) + (s.sort.includes(1) ? "<br><br>" + L(T.sortGo) : ""), HELPER)}<button data-again>${L(T.again)}</button>`;
 };
 const idea = (n, d, s) => `<div data-read>${d.idea.map(p => `<p class="narr">${L(p)}</p>`).join("")}</div>${listen}<div class="toy"><h3>${L(d.toyT)}</h3><div id="toy" style="margin-top:14px">${toys[d.toy](d, s)}</div></div><h2>${L(T.words)}</h2><dl>${d.words.map(([e, t, m]) => `<div><dt>${e} <span lang="ta">${t}</span></dt><dd>${L(m)}</dd></div>`).join("")}</dl>`;
@@ -183,7 +203,7 @@ function drawPot(d, s) {
 const check = (n, d, s) => `<h2>${L(T.checkT)}</h2>${d.check.map((q, i) => `<div style="margin:22px 0"><h3>${L(q[0])}</h3><div class="stack3">${q[1].map((o, j) => `<button data-q="${i}" data-v="${j}" aria-pressed="${s.check[i] === j}">${L(o)}</button>`).join("")}</div>${s.check[i] != null ? `<p class="why">${s.check[i] === q[2] ? L(T.yes) + " " + L(q[3]) : L(T.tryA)}</p>` : ""}</div>`).join("")}`;
 const live = (n, d, s) => {
   const ok = doneList(n), miss = ok.map((o, i) => o ? "" : L(T.steps[i])).filter(Boolean);
-  return `<h2>${L(T.doT)}</h2><div class="stack3">${d.dos.map((x, i) => `<button data-act="${i}" aria-pressed="${s.act === i}">${L(x)}</button>`).join("")}</div>${s.act != null ? `<p class="why">${L(X.tellLater)} <a href="#missions">${L(X.quests)}</a></p>` : ""}
+  return `${d.mine ? mineBox(d, s) : `<h2>${L(T.doT)}</h2>`}<div class="stack3">${d.dos.map((x, i) => `<button data-act="${i}" aria-pressed="${s.act === i}">${L(x)}</button>`).join("")}</div>${s.act != null ? `<p class="why">${L(X.tellLater)} <a href="#missions">${L(X.quests)}</a></p>` : ""}
 <h2 style="margin-top:30px"><label for="note-${n}">${L(T.noteT)}</label></h2><p class="small">${L(T.priv)}</p><textarea id="note-${n}" rows="4" data-note placeholder="${L(T.noteP)}"></textarea><div id="nh"></div>
 ${say(`<b>${L(T.circT)}.</b> ${L(d.circle)}`, HELPER)}
 <div class="row">${s.punched && C.askFurther === "all" ? `<a class="btn" href="#further" data-fn="${n}">${L(FU.t)}</a>` : ""}${s.punched ? `<b>${L(T.done)}</b>` : `<button class="go" data-punch ${miss.length ? "disabled" : ""}>${L(T.punch)}</button>`}${isOpen(n + 1) ? `<a class="btn" href="#stop-${n + 1}">${L(T.nexts)} ${S.lang === 1 ? "" : n + 1}</a>` : `<a class="btn" href="#tickets">${L(T.passT)}</a>`}</div>${miss.length ? `<p class="small">${L(T.need)} ${miss.join(", ")}</p>` : ""}
@@ -200,7 +220,7 @@ ${S.err === "code" ? `<form id="cf" novalidate><p><label for="jc">${L(T.newC)}</
 function tickets() {
   const sc = (k, t) => `<div><h3>${L(t)}</h3>${C.selfCheck.map((q, i) => `<div class="scale"><div>${L(q)}</div><div class="row">${[1, 2, 3, 4, 5].map(v => `<button data-me="${k}" data-i="${i}" data-v="${v}" aria-pressed="${S[k][i] === v}">${v}</button>`).join("")}</div></div>`).join("")}</div>`;
   return `<section class="band soft"><div class="in"><h1>${L(T.passT)}</h1><p>${L(T.passS)}</p><div class="tix">${OPEN.map(n => { const y = st(n).punched; return `<a href="#stop-${n}" style="text-decoration:none" class="tik ${y ? "yes" : "no"}"><b>${n}. ${L(C.stops[n - 1].t)}</b>${y ? L(T.got) + ", " + y : L(T.notyet)}</a>`; }).join("")}</div></div></section>
-<section class="band"><div class="in"><h2>${L(T.meT)}</h2><p>${L(T.meS)} ${L(T.selfP)}</p><div class="cols">${sc("pre", T.pre)}${sc("post", T.post)}</div></div></section><section class="band sea" id="join"><div class="in">${joinBox()}</div></section>`;
+<section class="band"><div class="in"><h2>${L(T.meT)}</h2><p>${L(T.meS)} ${L(T.selfP)}</p><div class="cols">${sc("pre", T.pre)}${sc("post", T.post)}</div></div></section><section class="band soft"><div class="in">${crossOf(1, "b").length || window.UHV_PREVIEW || [1, 2, 3, 4].every(n => st(n).punched) ? crossBox(1, "b") : `<h2>${L(JT.cross)}</h2><p>${L(JT.wait)}</p>`}</div></section><section class="band sea" id="join"><div class="in">${joinBox()}</div></section>`;
 }
 const tbl = (h, rows) => `<table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ` data-l="${h[i]}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 function together() {
@@ -265,7 +285,10 @@ document.addEventListener("click", e => {
   if (has("listenk")) return speak($("[data-kural]").innerText, b, true);
   if (has("me")) { S[d.me][d.i] = +d.v; clearTimeout(sync.t); sync.t = setTimeout(sync, 8000); return upd(); }
   if (has("leave")) { if (!b.armed) { b.armed = true; b.textContent = L(T.leaveQ); return; } S = { lang: S.lang, college: S.college, stops: {}, pre: [], post: [] }; save(); toast("✓"); return render(); }
+  if (has("cross")) { const v = crossOf(d.cross[0], d.cross[1]); if (v.length < 3) v.push(+d.v); save(); render(); const c = $(".cross h3") || $("#main [role=status]"); if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); c.scrollIntoView({ block: "center" }); } return; }
   if (!s) return;
+  if (has("more")) { s.line = d.more === "all" ? 99 : (s.line || 1) + 1; upd(); const t = $(".tale").lastElementChild, m = $("[data-more]"); t.classList.add("pop"); (m || t).scrollIntoView({ block: m ? "end" : "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); if (!m) { const q = $("[data-choice]"); if (q) q.focus({ preventScroll: true }); } return; }
+  if (has("mine")) { s.mine = +d.mine; return upd(); }
   if (has("step")) { s.step = +d.step; save(); render(); const p = $(".steps"); p.scrollIntoView({ block: "center" }); p.children[s.step].focus({ preventScroll: true }); }
   else if (has("choice")) { s.choice = +d.choice; upd(); }
   else if (has("pile")) { s.sort.push(+d.pile); upd(); }
