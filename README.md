@@ -5,7 +5,7 @@ A free, self-paced journey in Universal Human Values: 15 stops, all open. Englis
 ## For another college
 
 1. Create a blank Google Sheet, open Extensions > Apps Script, paste `Code.gs`, save, and run `setup` once.
-2. In the Sheet, fill `Settings` (class code) and `Roster` (register numbers). The register number must have 12 digits.
+2. In the Sheet, fill `Settings` (college code, branches, college name) and `Classes` (class name, strength, and Yes where first-year students have no register number yet). UHV menu > Make codes for new classes gives each class its code. Learners then join by themselves with that code and their 12-digit register number. `Roster` is optional.
 3. Deploy > New deployment > Web app: run as yourself, access for Anyone. Copy the web address.
 4. Send three things to the site owner: college name, counsellor's phone number, web address. They become one entry in `colleges.js`.
 5. Share the site link with your code at the end, for example `?c=kcet`.

@@ -39,10 +39,17 @@ const T = {
   passT: ["My tickets", "என் பயணச்சீட்டுகள்", "என் tickets"], passS: ["One ticket for each stop you explore. No marks, no ranks.", "ஆராயும் ஒவ்வொரு நிறுத்தத்துக்கும் ஒரு சீட்டு. மதிப்பெண் இல்லை, தரவரிசை இல்லை.", "Explore பண்ற ஒவ்வொரு stop-க்கும் ஒரு ticket. Marks இல்ல, rank இல்ல."], got: ["Explored", "ஆராய்ந்தேன்", "Explored"], notyet: ["Waiting for you", "உங்களுக்காகக் காத்திருக்கிறது", "உங்களுக்காக waiting"],
   meT: ["Where am I now?", "நான் இப்போது எங்கே?", "நான் இப்போ எங்க?"], meS: ["Answer once before you begin and once at the end. 1 means rarely, 5 means almost always.", "தொடங்கும் முன் ஒரு முறையும், முடிவில் ஒரு முறையும் பதிலளியுங்கள். 1 என்றால் அரிதாக, 5 என்றால் பெரும்பாலும்.", "Start-க்கு முன்னாடி ஒரு தடவை, end-ல ஒரு தடவை answer பண்ணுங்க. 1-ன்னா rare, 5-ன்னா mostly."], pre: ["Before I begin", "தொடங்கும் முன்", "Start-க்கு முன்னாடி"], post: ["At the end", "முடிவில்", "End-ல"],
   selfP: ["If you join your class below, your teacher receives these scores. Your first set of start scores is the one that counts.", "கீழே வகுப்பில் இணைந்தால், இந்த மதிப்பெண்கள் ஆசிரியருக்குச் செல்லும். தொடக்கத்தில் நீங்கள் முதலில் தரும் பதில்களே கணக்கில் கொள்ளப்படும்.", "கீழ class-ல join பண்ணா, இந்த scores teacher-க்கு போகும். Start-ல first குடுக்கிற answers தான் count ஆகும்."],
-  joinT: ["Join my class", "என் வகுப்பில் இணைய", "என் class-ல join"], joinS: ["Your teacher will see: your register number, stops completed, first-try check scores, your self-check scores and your language. Your teacher will not see your story choices, sorting, notes or chat with Saarathi. Joining is your choice.", "ஆசிரியர் பார்ப்பது: உங்கள் பதிவு எண், முடித்த நிறுத்தங்கள், முதல் முயற்சி மதிப்பெண், சுய மதிப்பீடு, மொழி. ஆசிரியர் பார்க்காதது: கதையில் உங்கள் தேர்வு, பிரித்த பதில்கள், குறிப்புகள், சாரதியுடன் பேசியது. இணைவது உங்கள் விருப்பம்.", "Teacher பார்க்கிறது: உங்க register number, முடிச்ச stops, first-try check score, self-check scores, language. Teacher பார்க்காதது: கதைல உங்க choice, sorting, notes, Saarathi chat. Join பண்றது உங்க விருப்பம்."],
-  regL: ["Register number (12 digits)", "பதிவு எண் (12 இலக்கங்கள்)", "Register number (12 digits)"], codeL: ["Class code from your teacher", "ஆசிரியர் தந்த வகுப்புக் குறியீடு", "Teacher குடுத்த class code"], joinB: ["Join", "இணை", "Join"], wait: ["Checking...", "சரிபார்க்கிறது...", "Check ஆகுது..."],
+  joinT: ["Join my class", "என் வகுப்பில் இணைய", "என் class-ல join"], joinS: ["Your teacher will see: your register number, class, stops completed, first-try check scores, your self-check scores and your language. Your teacher will not see your story choices, sorting, notes or chat with Saarathi. Joining is your choice.", "ஆசிரியர் பார்ப்பது: உங்கள் பதிவு எண், வகுப்பு, முடித்த நிறுத்தங்கள், முதல் முயற்சி மதிப்பெண், சுய மதிப்பீடு, மொழி. ஆசிரியர் பார்க்காதது: கதையில் உங்கள் தேர்வு, பிரித்த பதில்கள், குறிப்புகள், சாரதியுடன் பேசியது. இணைவது உங்கள் விருப்பம்.", "Teacher பார்க்கிறது: உங்க register number, class, முடிச்ச stops, first-try check score, self-check scores, language. Teacher பார்க்காதது: கதைல உங்க choice, sorting, notes, Saarathi chat. Join பண்றது உங்க விருப்பம்."],
+  regL: ["Your number", "உங்கள் எண்", "உங்க number"],
+  regH: ["Type your 12-digit register number. First-year students who do not have it yet can type the number on their Plus Two mark sheet: for the Tamil Nadu board, the 10-digit Permanent Register Number; for other boards, the exam roll number.", "உங்கள் 12 இலக்கப் பதிவு எண்ணை எழுதுங்கள். அது இன்னும் வராத முதலாமாண்டு மாணவர்கள், பிளஸ் டூ மதிப்பெண் சான்றிதழில் உள்ள எண்ணை எழுதலாம்: தமிழ்நாடு வாரியம் என்றால் 10 இலக்க நிரந்தரப் பதிவு எண்; மற்ற வாரியங்கள் என்றால் தேர்வு எண்.", "உங்க 12 digit register number-ஐ type பண்ணுங்க. அது இன்னும் வராத first year students, Plus Two mark sheet-ல இருக்கற number-ஐ type பண்ணலாம்: Tamil Nadu board-னா 10 digit Permanent Register Number; மத்த boards-னா exam roll number."],
+  regP: ["Your school number is not saved in your teacher's Sheet. Only its last 4 digits are shown there. It stays on this phone until you link your register number.", "உங்கள் பள்ளி எண் ஆசிரியரின் Sheet-இல் சேமிக்கப்படாது. அங்கு கடைசி 4 இலக்கங்கள் மட்டும் தெரியும். பதிவு எண்ணை இணைக்கும் வரை அது இந்தக் கைபேசியில் இருக்கும்.", "உங்க school number teacher-ஓட Sheet-ல save ஆகாது. அங்க last 4 digits மட்டும் தெரியும். Register number-ஐ link பண்ற வரைக்கும் அது இந்த phone-ல இருக்கும்."],
+  isYou: ["Is this you?", "இது நீங்கள்தானா?", "இது நீங்களா?"], yesMe: ["Yes, this is me", "ஆம், நான்தான்", "ஆமா, நான்தான்"], noMe: ["No, change it", "இல்லை, மாற்றுகிறேன்", "இல்ல, மாத்துறேன்"],
+  yearW: ["Year of joining", "சேர்ந்த ஆண்டு", "Join பண்ண year"], brW: ["Branch", "துறை", "Branch"], rollW: ["Last three digits", "கடைசி மூன்று இலக்கங்கள்", "Last 3 digits"], clsW: ["Class", "வகுப்பு", "Class"], endW: ["School number ending", "பள்ளி எண்ணின் கடைசி இலக்கங்கள்", "School number-ஓட last digits"],
+  linkT: ["Has your register number arrived?", "உங்கள் பதிவு எண் வந்துவிட்டதா?", "உங்க register number வந்துடுச்சா?"], linkS: ["Type it here once. Everything you have finished will move to it.", "அதை இங்கே ஒருமுறை எழுதுங்கள். நீங்கள் முடித்த அனைத்தும் அதற்கு மாறும்.", "அதை இங்க ஒரு தடவை type பண்ணுங்க. நீங்க முடிச்சது எல்லாம் அதுக்கு மாறிடும்."], linkL: ["Register number (12 digits)", "பதிவு எண் (12 இலக்கங்கள்)", "Register number (12 digits)"], linkB: ["Link", "இணை", "Link"], linked: ["Your register number is linked.", "உங்கள் பதிவு எண் இணைக்கப்பட்டது.", "உங்க register number link ஆச்சு."],
+  newC: ["New class code", "புதிய வகுப்புக் குறியீடு", "புது class code"], saveB: ["Save", "சேமி", "Save"],
+  codeL: ["Class code from your teacher", "ஆசிரியர் தந்த வகுப்புக் குறியீடு", "Teacher குடுத்த class code"], joinB: ["Join", "இணை", "Join"], wait: ["Checking...", "சரிபார்க்கிறது...", "Check ஆகுது..."],
   joined: ["Joined as", "இணைந்த பதிவு எண்:", "Joined:"], synced: ["Everything is sent.", "அனைத்தும் அனுப்பப்பட்டது.", "எல்லாம் sent."], unsent: ["Waiting to send. It will go when you are online.", "அனுப்பக் காத்திருக்கிறது. இணையம் வந்ததும் செல்லும்.", "Send ஆக wait பண்ணுது. Online வந்ததும் போகும்."], leave: ["Sign out and clear this phone", "வெளியேறி, இந்தக் கைபேசியில் உள்ளதை அழி", "Sign out பண்ணி இந்த phone-ஐ clear பண்ணு"], leaveQ: ["Tap again to clear your tickets, scores and notes from this phone.", "சீட்டுகள், மதிப்பெண்கள், குறிப்புகளை அழிக்க மீண்டும் தொடுங்கள்.", "Tickets, scores, notes clear ஆக மறுபடி tap பண்ணுங்க."],
-  err: { reg: ["This register number is not in the class list. Check the 12 digits, or ask your teacher.", "இந்தப் பதிவு எண் வகுப்புப் பட்டியலில் இல்லை. 12 இலக்கங்களைச் சரிபாருங்கள், அல்லது ஆசிரியரைக் கேளுங்கள்.", "இந்த register number class list-ல இல்ல. 12 digits check பண்ணுங்க, இல்லன்னா teacher-ஐ கேளுங்க."], code: ["The class code does not match. Ask your teacher.", "வகுப்புக் குறியீடு பொருந்தவில்லை. ஆசிரியரைக் கேளுங்கள்.", "Class code match ஆகல. Teacher-ஐ கேளுங்க."], net: ["Could not reach the class register. Check your internet and try again.", "வகுப்புப் பதிவேட்டை அடைய முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.", "Class register-ஐ reach பண்ண முடியல. Internet check பண்ணி மறுபடி try பண்ணுங்க."], off: ["Preview: the class register is not connected yet.", "முன்னோட்டம்: வகுப்புப் பதிவேடு இன்னும் இணைக்கப்படவில்லை.", "Preview: class register இன்னும் connect ஆகல."] },
+  err: { reg: ["This does not look like a register number of this college. Check the digits, or ask your teacher.", "இது இந்தக் கல்லூரியின் பதிவு எண் போலத் தெரியவில்லை. இலக்கங்களைச் சரிபாருங்கள், அல்லது ஆசிரியரைக் கேளுங்கள்.", "இது இந்த college-ஓட register number மாதிரி இல்ல. Digits-ஐ check பண்ணுங்க, இல்லன்னா teacher-ஐ கேளுங்க."], temp: ["This class needs the 12-digit register number.", "இந்த வகுப்புக்கு 12 இலக்கப் பதிவு எண் தேவை.", "இந்த class-க்கு 12 digit register number வேணும்."], taken: ["This register number has already joined, or another one is linked to you. Check the digits. If it is yours, tell your teacher.", "இந்தப் பதிவு எண் ஏற்கெனவே இணைந்துள்ளது, அல்லது உங்களுக்கு வேறோர் எண் இணைக்கப்பட்டுள்ளது. இலக்கங்களைச் சரிபாருங்கள். இது உங்களுடையது என்றால் ஆசிரியரிடம் சொல்லுங்கள்.", "இந்த register number ஏற்கெனவே join ஆகிருக்கு, இல்லன்னா உங்களுக்கு வேற number link ஆகிருக்கு. Digits-ஐ check பண்ணுங்க. இது உங்களுடையதுனா teacher-கிட்ட சொல்லுங்க."], busy: ["Many people are joining now. Please try again in a minute.", "இப்போது பலர் இணைகிறார்கள். ஒரு நிமிடம் கழித்து மீண்டும் முயலுங்கள்.", "இப்போ நிறைய பேர் join பண்றாங்க. ஒரு நிமிஷம் கழிச்சு மறுபடி try பண்ணுங்க."], code: ["The class code does not match. Ask your teacher.", "வகுப்புக் குறியீடு பொருந்தவில்லை. ஆசிரியரைக் கேளுங்கள்.", "Class code match ஆகல. Teacher-ஐ கேளுங்க."], net: ["Could not reach the class register. Check your internet and try again.", "வகுப்புப் பதிவேட்டை அடைய முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.", "Class register-ஐ reach பண்ண முடியல. Internet check பண்ணி மறுபடி try பண்ணுங்க."], off: ["Preview: the class register is not connected yet.", "முன்னோட்டம்: வகுப்புப் பதிவேடு இன்னும் இணைக்கப்படவில்லை.", "Preview: class register இன்னும் connect ஆகல."] },
   ask: ["Talk to Saarathi", "சாரதியிடம் பேசுங்கள்", "Saarathi-கிட்ட பேசுங்க"], hi: ["Vanakkam. What is on your mind? Pick one, or type a few words. Nothing you type here is saved or sent.", "வணக்கம். மனதில் என்ன? ஒன்றைத் தேர்ந்தெடுங்கள், அல்லது சில சொற்கள் எழுதுங்கள். இங்கே எழுதுவது சேமிக்கப்படாது, அனுப்பப்படாது.", "வணக்கம். மனசுல என்ன? ஒண்ணு choose பண்ணுங்க, இல்லன்னா type பண்ணுங்க. இங்க type பண்றது save ஆகாது, யாருக்கும் போகாது."], send: ["Send", "அனுப்பு", "Send"], close: ["Close", "மூடு", "Close"], type: ["Type here", "இங்கே எழுதுங்கள்", "இங்க type பண்ணுங்க"],
   draft: ["", "தமிழ் உரை ஆசிரியர் மறுஆய்வில் உள்ளது.", "Thanglish உரை ஆசிரியர் review-ல இருக்கு."], notamil: "No Tamil voice was found on this phone. You can add Tamil under Settings, Text-to-speech.", novoice: ["No English voice was found on this phone.", "இந்தக் கைபேசியில் தமிழ்க் குரல் இல்லை. Settings, Text-to-speech பகுதியில் தமிழைச் சேர்க்கலாம்.", "இந்த phone-ல தமிழ் voice இல்ல. Settings, Text-to-speech-ல தமிழ் add பண்ணலாம்."],
   arrive: ["You reached:", "நீங்கள் சேர்ந்த இடம்:", "நீங்க reach ஆன இடம்:"], arriveQ: ["Ask \"and what for?\" once more. Is there anything beyond this? If not, this may be your town, and the rows above it are your roads.", "\"அதுவும் எதற்காக?\" என்று இன்னொரு முறை கேளுங்கள். இதற்கு அப்பால் ஏதாவது உள்ளதா? இல்லை என்றால், இதுவே உங்கள் ஊராக இருக்கலாம். மேலே உள்ளவை உங்கள் சாலைகள்.", "\"அதுவும் எதுக்கு?\"-ன்னு இன்னொரு தடவை கேளுங்க. இதுக்கு மேல ஏதாவது இருக்கா? இல்லன்னா, இதுவே உங்க ஊரா இருக்கலாம். மேல இருக்கிறது உங்க roads."], closeR: ["Close my road", "என் சாலையை மூடு", "என் road-ஐ close பண்ணு"], closed: ["Road closed: ", "சாலை மூடியது: ", "Road closed: "], closedQ: ["Your town has not moved. Pick another road in the second row.", "உங்கள் ஊர் நகரவில்லை. இரண்டாம் வரிசையில் வேறு சாலையைத் தேர்ந்தெடுங்கள்.", "உங்க ஊர் நகரல. ரெண்டாவது row-ல வேற road choose பண்ணுங்க."],
@@ -183,8 +190,13 @@ ${say(`<b>${L(T.circT)}.</b> ${L(d.circle)}`, HELPER)}
 <h2 style="margin-top:34px">${L(T.vidT)}</h2><p class="small">${L(T.vidN)}</p><ul class="vids">${d.videos.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener"><b>${v.t}</b></a><br><span class="small">${v.by}</span><p>${L(v.d)}</p></li>`).join("")}</ul>
 <p class="small">Story and activities are original. Influence: ${d.credit}, UHV Foundation and AICTE (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>).</p>`;
 };
-const joinBox = () => S.me ? `<h2>${L(T.joinT)}</h2><p><b>${L(T.joined)} ${S.me.reg}</b><br>${S.err ? L(T.err[S.err]) : pending().length ? L(T.unsent) : L(T.synced)}</p><p class="small">${L(T.joinS)}</p><button data-leave>${L(T.leave)}</button>`
-  : `<h2>${L(T.joinT)}</h2>${colPick()}${!col() ? "" : !col().endpoint ? `<p>${L(X.colReg)}</p>` : `<p>${L(T.joinS)}</p><form id="jf" novalidate><p><label for="jr">${L(T.regL)}</label><input type="text" id="jr" inputmode="numeric" autocomplete="off" maxlength="14"></p><p><label for="jc">${L(T.codeL)}</label><input type="text" id="jc" autocomplete="off" maxlength="30"></p><div class="row"><button class="go">${L(T.joinB)}</button></div><p id="je" role="alert"></p></form>`}`;
+const school = () => S.me && S.me.reg.length < 12;
+const numBox = (id, t, len) => `<p><label for="${id}">${L(t)}</label><input type="text" id="${id}" inputmode="numeric" autocomplete="off" maxlength="${len}"></p>`;
+const joinBox = () => S.me ? `<h2>${L(T.joinT)}</h2><p><b>${school() ? `${L(T.endW)} ${S.me.reg.slice(-4)}` : `${L(T.joined)} ${S.me.reg}`}</b><br>${S.err ? L(T.err[S.err]) : pending().length ? L(T.unsent) : L(T.synced)}</p>
+${S.err === "code" ? `<form id="cf" novalidate><p><label for="jc">${L(T.newC)}</label><input type="text" id="jc" autocomplete="off" maxlength="30"></p><div class="row"><button class="go">${L(T.saveB)}</button></div><p id="je" role="alert"></p></form>`
+    : school() ? `<h3>${L(T.linkT)}</h3><p>${L(T.linkS)}</p><form id="lf" novalidate>${numBox("jr", T.linkL, 16)}<div class="row"><button class="go">${L(T.linkB)}</button></div><div id="je" role="alert"></div></form>` : ""}
+<p class="small">${L(T.joinS)}</p>${school() ? `<p class="small">${L(T.regP)}</p>` : ""}<button data-leave>${L(T.leave)}</button>`
+  : `<h2>${L(T.joinT)}</h2>${colPick()}${!col() ? "" : !col().endpoint ? `<p>${L(X.colReg)}</p>` : `<p>${L(T.joinS)}</p><form id="jf" novalidate><p><label for="jc">${L(T.codeL)}</label><input type="text" id="jc" autocomplete="off" maxlength="30"></p>${numBox("jr", T.regL, 16)}<p class="small">${L(T.regH)} ${L(T.regP)}</p><div class="row"><button class="go">${L(T.joinB)}</button></div><div id="je" role="alert"></div></form>`}`;
 function tickets() {
   const sc = (k, t) => `<div><h3>${L(t)}</h3>${C.selfCheck.map((q, i) => `<div class="scale"><div>${L(q)}</div><div class="row">${[1, 2, 3, 4, 5].map(v => `<button data-me="${k}" data-i="${i}" data-v="${v}" aria-pressed="${S[k][i] === v}">${v}</button>`).join("")}</div></div>`).join("")}</div>`;
   return `<section class="band soft"><div class="in"><h1>${L(T.passT)}</h1><p>${L(T.passS)}</p><div class="tix">${OPEN.map(n => { const y = st(n).punched; return `<a href="#stop-${n}" style="text-decoration:none" class="tik ${y ? "yes" : "no"}"><b>${n}. ${L(C.stops[n - 1].t)}</b>${y ? L(T.got) + ", " + y : L(T.notyet)}</a>`; }).join("")}</div></div></section>
@@ -212,7 +224,7 @@ function about() {
 <section class="band"><div class="in"><h2>Objectives and outcomes</h2>${tbl(["Objective", "The learner can", "Stops", "Evidence"], [["Explore oneself", "Tell natural acceptance from outside influence", "1 to 4", "Sorting activity, start and end self-check"], ["Harmony in myself", "Separate the needs of self and body, and plan for health", "5 to 7", "Weekly practice"], ["Harmony in the family", "Respond instead of reacting, with trust and respect", "8 to 11", "Role-play choices"], ["Society and nature", "State a personal role and act on it once", "12 to 15", "Action plan, self-evaluation"]])}
 <p class="small">Outcomes are drafted for this course by the faculty team.</p></div></section>
 <section class="band sea"><div class="in"><h2>Credits</h2><p>The stories, activities, drawings and wording on this site are original. The sequence of topics and the central proposals are influenced by the UHV-I material prepared by NC-UHV, AICTE with UHV Foundation (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>), and by "A Foundation Course in Human Values and Professional Ethics" and its Teachers' Manual. This is not an official UHV Foundation or AICTE site.</p>
-<h2 style="margin-top:26px">Bring this to your college</h2><p>Anyone may learn here without joining. A college can add its own name, counsellor number and tracking sheet, so its students' records stay with that college. The steps are in the README of the site's GitHub repository.</p><h2 style="margin-top:26px">Is Saarathi an AI?</h2><p>Saarathi works on your phone with fixed rules and replies written beforehand. He remembers your journey only in this browser, and he sends nothing to any AI service.</p><h2 style="margin-top:26px">Privacy and help</h2><p>Your story choices, sorting answers and notes are stored only in this browser and are never sent. If you join your class, your teacher receives your register number, stops completed, first-try check scores, self-check scores and language. On a shared phone, sign out from My tickets to clear everything.</p><p>Need to talk to someone? Tele-MANAS 14416, free, any hour. Emergency 112. Anti-ragging helpline 1800-180-5522.</p></div></section>`;
+<h2 style="margin-top:26px">Bring this to your college</h2><p>Anyone may learn here without joining. A college can add its own name, counsellor number and tracking sheet, so its students' records stay with that college. The steps are in the README of the site's GitHub repository.</p><h2 style="margin-top:26px">Is Saarathi an AI?</h2><p>Saarathi works on your phone with fixed rules and replies written beforehand. He remembers your journey only in this browser, and he sends nothing to any AI service.</p><h2 style="margin-top:26px">Privacy and help</h2><p>Your story choices, sorting answers and notes are stored only in this browser and are never sent. If you join your class, your teacher receives your register number, class, stops completed, first-try check scores, self-check scores and language. On a shared phone, sign out from My tickets to clear everything.</p><p>Need to talk to someone? Tele-MANAS 14416, free, any hour. Emergency 112. Anti-ragging helpline 1800-180-5522.</p></div></section>`;
 }
 
 /* ---- routing and events ---- */
@@ -302,32 +314,59 @@ function pending() {
   ["pre", "post"].forEach(k => { const v = [0, 1, 2, 3, 4].map(i => S[k][i]); if (v.every(Boolean) && !(k === "pre" ? sent.some(x => x.startsWith("pre")) : sent.includes(k + v.join("")))) out.push({ key: k + v.join(""), k, v }); });
   return out;
 }
-async function post(me, items) {
-  const url = col() && col().endpoint; if (!url) return "off";
+const nap = ms => new Promise(r => setTimeout(r, ms));
+async function ask1(me, more) {
+  const url = col() && col().endpoint; if (!url) return { error: "net" };
   try {
-    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ reg: me.reg, code: me.code, lang: S.lang, items: items.map(({ key, ...x }) => x) }) });
-    const j = await r.json(); return j.ok ? "" : T.err[j.error] ? j.error : "net";
-  } catch (e) { return "net"; }
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ reg: me.reg, code: me.code, lang: S.lang, ...more }) });
+    const j = await r.json(); return j.ok ? j : { error: T.err[j.error] ? j.error : "net" };
+  } catch (e) { return { error: "net" }; }
 }
+/* A whole class may press the button together, so a refused call waits a little (a different time on each phone) and tries again. */
+async function post(me, more, tries = 1) {
+  for (let i = 1; ; i++) {
+    const j = await ask1(me, more);
+    if (!["busy", "net"].includes(j.error) || i >= tries || navigator.onLine === false) return j;
+    await nap(1500 * i + Math.random() * 3500);
+  }
+}
+const bare = items => ({ items: items.map(({ key, ...x }) => x) });
 async function sync() {
   if (!S.me || sync.busy) return;
   const items = pending(); if (!items.length) return;
-  sync.busy = true; const me = S.me, e = await post(me, items); sync.busy = false;
+  sync.busy = true; const me = S.me, e = (await post(me, bare(items), 3)).error || ""; sync.busy = false;
   if (S.me !== me) return;
   if (!e) S.sent = (S.sent || []).concat(items.map(i => i.key));
-  S.err = e === "net" ? "" : e; save();
+  S.err = e === "net" || e === "busy" ? "" : e; save();
   if (location.hash === "#tickets" && !$("#main").contains(document.activeElement)) render();
 }
+/* Join and link work in two steps: the number is read back first, and saved only after "Yes, this is me". */
 document.addEventListener("submit", async e => {
-  if (e.target.id !== "jf") return;
+  const f = e.target, id = f.id; if (!["jf", "lf", "cf"].includes(id)) return;
   e.preventDefault();
-  const me = { reg: $("#jr").value.replace(/\s/g, ""), code: $("#jc").value.trim() }, m = $("#je"), b = e.target.querySelector("button");
-  if (!/^\d{12}$/.test(me.reg)) { m.textContent = L(T.err.reg); return $("#jr").focus(); }
-  if (!me.code) { m.textContent = L(T.err.code); return $("#jc").focus(); }
-  m.textContent = L(T.wait); b.disabled = true;
-  const items = pending(), er = await post(me, items); b.disabled = false;
-  if (er) { m.textContent = L(T.err[er]); return; }
-  S.me = me; S.err = ""; S.sent = items.map(i => i.key); save(); render(); $("#join").scrollIntoView();
+  const m = $("#je"), say = (t, x) => { m.textContent = L(t); if (x) x.focus(); }, b = f.querySelector("button.go"), num = $("#jr") ? $("#jr").value.replace(/[\s-]/g, "") : "";
+  if (b.hidden) return;
+  const wait = async p => { m.textContent = L(T.wait); f.querySelectorAll("button,input").forEach(x => x.disabled = true); const j = await p; f.querySelectorAll("button,input").forEach(x => x.disabled = false); return j; };
+  const done = (me, items, t) => { S.me = me; S.err = ""; S.sent = [...new Set((id === "jf" ? [] : S.sent || []).concat(items.map(i => i.key)))]; save(); render(); $("#join").scrollIntoView(); if (t) toast(L(t)); };
+  if (id !== "lf" && !$("#jc").value.trim()) return say(T.err.code, $("#jc"));
+  if (id === "cf") {
+    const me = { ...S.me, code: $("#jc").value.trim() }, items = pending(), j = await wait(post(me, bare(items), 3));
+    return j.error ? say(T.err[j.error]) : done(me, items);
+  }
+  if (!(id === "lf" ? /^\d{12}$/ : /^(\d{6,10}|\d{12})$/).test(num)) return say(T.err.reg, $("#jr"));
+  const me = id === "lf" ? S.me : { reg: num, code: $("#jc").value.trim() }, more = id === "lf" ? { link: num } : {};
+  const c = await wait(post(me, { check: true, ...more }, 3));
+  if (c.error) return say(T.err[c.error]);
+  const esc = v => String(v).replace(/[&<>"]/g, x => `&#${x.charCodeAt(0)};`), row = (t, v) => v ? `<li>${L(t)}: <b>${esc(v)}</b></li>` : "";
+  m.innerHTML = `<div class="you"><h3 tabindex="-1">${L(T.isYou)}</h3><ul>${row(T.clsW, c.cls)}${num.length < 12 ? row(T.endW, num.slice(-4)) : row(T.yearW, c.year) + row(T.brW, c.branch) + row(T.rollW, num.slice(-3))}</ul><div class="row"><button type="button" class="go" data-yes>${L(T.yesMe)}</button><button type="button" data-no>${L(T.noMe)}</button></div></div>`;
+  const lock = v => { b.hidden = v; f.querySelectorAll("input").forEach(x => x.readOnly = v); };
+  lock(true); m.querySelector("h3").focus();
+  m.querySelector("[data-no]").onclick = () => { m.textContent = ""; lock(false); $("#jr").focus(); };
+  m.querySelector("[data-yes]").onclick = async () => {
+    const items = pending(), j = await wait(post(me, { ...more, ...bare(items) }, 3));
+    lock(false); if (j.error) return say(T.err[j.error]);
+    done(id === "lf" ? { reg: num, code: me.code } : me, items, id === "lf" ? T.linked : null);
+  };
 });
 addEventListener("online", sync);
 
