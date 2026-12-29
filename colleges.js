@@ -6,6 +6,6 @@ window.COLLEGES = {
   kcet: {
     name: ["KCET, Cuddalore", "KCET, கடலூர்", "KCET, Cuddalore"],
     counselling: "04142 285 601",
-    endpoint: "https://script.google.com/macros/s/AKfycbzFkYIRNCuxL7e_ZrIRtfA_JyDLdjixiCqLJVLiofuu9ah5fcj7OUYxHXfSPE37u3vxbg/exec"
+    endpoint: "https://script.google.com/macros/s/AKfycbyseNG0E5o4WLG_bQaC8NoMNneIaPx8Q1gZrWsLVDj_MnA6a1ISoqaABv85uYef8kcnJA/exec"
   }
 };
