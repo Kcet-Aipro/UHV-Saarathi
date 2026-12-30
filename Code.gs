@@ -2,7 +2,8 @@
    Paste into Extensions > Apps Script of a blank Google Sheet, save, then run "setup" once.
    Explorers join by themselves with their class code (Classes sheet) and register number. Nobody types a list.
    First-year students without a register number join with their school final number and link the two later.
-   Stored: register number, class, stops completed, first-try check score, self-check scores, language.
+   Stored: register number, class, stops completed, first-try check score, self-check scores, the step reached at
+   Crossroads (0 to 2), the stops where a small action was tried, language.
    Never stored: the school final number (only a scrambled key and its last 4 digits), story choices, sorting answers,
    notes, or anything typed to Saarathi. */
 
@@ -14,9 +15,11 @@ const SET = [
   ['Branches', '103 Civil, 104 CSE, 105 EEE, 106 ECE, 114 Mechanical, 205 IT, 243 AI & DS', 'Digits 7 to 9 of the register number. A number with another branch is refused. Leave empty to accept any branch.'],
   ['Class code', '', 'Older way: one code for everyone, only for numbers typed in Roster. Leave empty when you use the Classes sheet.'],
   ['Open stops', 15, 'How many stops are open on the site now'],
+  ['Target (%)', 60, 'Share of joined students who should reach "applied" in each objective'],
   ['Cohort', '', 'Printed on the report'],
   ['Teacher', '', 'Printed on the report'],
   ['College', '', 'Printed on the report']];
+const OBJ = [['Explore oneself', 1, 4], ['Harmony in myself', 5, 7], ['Harmony in the family', 8, 11], ['Society and nature', 12, 15]];
 const SELF = ['I can tell what I truly accept from what others push on me', 'I know what I want my studies to lead to',
   'When I am upset, I pause before I speak', 'I listen to people until they finish', 'I did one useful thing for others or nature this week'];
 const MIN_GROUP = 5;   // averages of the self-check appear only when at least this many students did both
@@ -115,7 +118,7 @@ function classFor_(code, set) {
   return c === norm_(set['Class code']) ? { name: '', list: true } : null;
 }
 
-function doGet() { return out_({ ok: true, service: 'UHV tracking', version: 2 }); }
+function doGet() { return out_({ ok: true, service: 'UHV tracking', version: 3 }); }
 
 function doPost(e) {
   let p;
@@ -150,12 +153,19 @@ function doPost(e) {
     }
     const had = reg_(x[4]) ? reg_(x[4]).split(' ') : [], add = [], who = reg_(x[0]);
     if (isNew) add.push([now, who, 'join', '', '', '', '', '', '', '', '', lang]);
-    (Array.isArray(p.items) ? p.items.slice(0, 20) : []).forEach(function (i) {
+    (Array.isArray(p.items) ? p.items.slice(0, 60) : []).forEach(function (i) {
       if (!i) return;
       if (i.k === 'stop') {
         const n = Number(i.n), max = Number(i.max), sc = Number(i.score);
         const ok = n % 1 === 0 && n >= 1 && n <= 15 && max % 1 === 0 && max >= 1 && max <= 10 && sc % 1 === 0 && sc >= 0 && sc <= max;
         if (ok && had.indexOf('s' + n) < 0) { had.push('s' + n); add.push([now, who, 'stop', n, sc, max, '', '', '', '', '', lang]); }
+      } else if (i.k === 'cross') {
+        const o = Number(i.g), lv = Number(i.level), tag = 'c' + o + i.w;
+        const ok = [1, 2, 3, 4].indexOf(o) >= 0 && (i.w === 'a' || i.w === 'b') && [0, 1, 2].indexOf(lv) >= 0;
+        if (ok && !had.some(function (h) { return h.indexOf(tag) === 0; })) { had.push(tag + lv); add.push([now, who, 'objective ' + o + (i.w === 'a' ? ' before' : ' after'), '', lv, 2, '', '', '', '', '', lang]); }
+      } else if (i.k === 'tried') {
+        const n = Number(i.n);
+        if (n % 1 === 0 && n >= 1 && n <= 15 && had.indexOf('t' + n) < 0) { had.push('t' + n); add.push([now, who, 'tried', n, '', '', '', '', '', '', '', lang]); }
       } else if (i.k === 'pre' || i.k === 'post') {
         const v = Array.isArray(i.v) ? i.v.map(Number) : [], mine = had.filter(function (h) { return h.indexOf(i.k + ':') === 0; });
         const ok = v.length === 5 && v.every(function (y) { return y % 1 === 0 && y >= 1 && y <= 5; }), tag = i.k + ':' + v.join('');
@@ -174,7 +184,7 @@ function doPost(e) {
 function compute_(classes, explorers, roster, log, circles, open, br) {
   const seen = {}, st = [], named = {};
   const make = function (id, shown, name, group, joined) {
-    const s = { reg: shown, name: name, group: group, branch: /^\d{12}$/.test(id) ? br[id.slice(6, 9)] || 'Other' : AWAITED, joined: joined, stops: {}, pre: null, post: null, last: '', lang: '' };
+    const s = { reg: shown, name: name, group: group, branch: /^\d{12}$/.test(id) ? br[id.slice(6, 9)] || 'Other' : AWAITED, joined: joined, stops: {}, cross: {}, tried: {}, pre: null, post: null, last: '', lang: '' };
     seen[id] = s; st.push(s); return s;
   };
   roster.forEach(function (r) { named[reg_(r[0])] = r; });
@@ -188,6 +198,9 @@ function compute_(classes, explorers, roster, log, circles, open, br) {
     const s = seen[reg_(r[1])]; if (!s) return;
     s.joined = true; s.last = r[0]; s.lang = r[11];
     if (r[2] === 'stop' && !s.stops[r[3]]) s.stops[r[3]] = { score: Number(r[4]), max: Number(r[5]) };
+    const o = String(r[2]).match(/^objective (\d) (before|after)$/), ck = o && o[1] + o[2];
+    if (o && s.cross[ck] == null) s.cross[ck] = Number(r[4]);
+    if (r[2] === 'tried') s.tried[r[3]] = true;
     if (r[2] === 'pre' && !s.pre) s.pre = r.slice(6, 11).map(Number);
     if (r[2] === 'post') s.post = r.slice(6, 11).map(Number);
   });
@@ -223,8 +236,18 @@ function compute_(classes, explorers, roster, log, circles, open, br) {
   batch.forEach(function (b) { if (size[b.b] && b.joined > size[b.b]) warn.push(b.b + ' has ' + b.joined + ' joined for a strength of ' + size[b.b] + '. Look for wrong numbers in Explorers.'); });
   const wait = st.filter(function (s) { return s.branch === AWAITED; }).length;
   if (wait) warn.push(wait + ' first-year student(s) have not yet linked a register number.');
+  /* Share is out of all who joined, so silence never looks like success. Before and after compare the same students. */
+  const inn = st.filter(function (s) { return s.joined; });
+  const obj = OBJ.map(function (o, i) {
+    const lv = function (w, min) { return function (s) { return s.cross[i + 1 + w] >= min; }; }, k = i + 1;
+    const af = inn.filter(lv('after', 0)), two = af.filter(lv('before', 0)), few = af.length > 0 && af.length < MIN_GROUP;
+    const share = inn.length ? af.filter(lv('after', 2)).length / inn.length : 0;
+    return { name: k + '. ' + o[0], n: af.length, few: few, un: af.filter(lv('after', 1)).length, ap: af.filter(lv('after', 2)).length, share: share,
+      tried: inn.filter(function (s) { for (let n = o[1]; n <= o[2]; n++) if (s.tried[n]) return true; return false; }).length,
+      two: two.length, b: two.filter(lv('before', 2)).length, a: two.filter(lv('after', 2)).length };
+  });
   const c = circles.filter(function (r) { return r[1]; });
-  return { st: st, warn: warn, roll: roll, joined: st.filter(function (s) { return s.joined; }).length, up: st.filter(function (s) { return s.done === open; }).length,
+  return { st: st, obj: obj, warn: warn, roll: roll, joined: st.filter(function (s) { return s.joined; }).length, up: st.filter(function (s) { return s.done === open; }).length,
     pre: st.filter(function (s) { return s.pre; }).length, post: st.filter(function (s) { return s.post; }).length, both: pairs.length, shown: both.length > 0, stops: stops, self: self, branch: branch, batch: batch,
     circles: { n: c.length, min: c.reduce(function (a, r) { return a + (Number(r[3]) || 0); }, 0), present: mean(c.filter(function (r) { return r[4] !== ''; }).map(function (r) { return Number(r[4]) || 0; })) } };
 }
@@ -269,22 +292,24 @@ function refresh() {
   const self = { title: 'Self-check, start and end (students who did both: ' + d.both + '; scale 1 to 5)' + (d.shown ? '' : ' - averages appear from ' + MIN_GROUP + ' students'), key: 'self', head: ['Statement', 'Start', 'End', 'Change'], fmt: ['@', '0.0', '0.0', '+0.0;-0.0;0.0'], rows: d.self.map(function (s) { return [s.q, nz_(s.pre), nz_(s.post), nz_(s.change)]; }) };
   const circ = { title: 'Class circles', head: ['Circles held', 'Minutes in all', 'Average present'], fmt: ['0', '0', '0.0'], rows: [[d.circles.n, d.circles.min, nz_(d.circles.present)]] };
 
-  const db = put_('Dashboard', [{ title: 'UHV with Saarathi: dashboard', big: true, rows: [['Refreshed ' + stamp]] }, warn, people, stops, batch, branch, self, circ]);
+  const goal = Math.min(100, Math.max(1, Number(set['Target (%)']) || 60)) / 100;
+  const obj = { title: 'Objectives: Crossroads after the stops, target ' + Math.round(goal * 100) + '% of joined students at "applied"', head: ['Objective', 'Answered', 'Understood', 'Applied', 'Applied, share of joined', 'Target', 'Tried a small action'], fmt: ['@', '@', '@', '@', '@', '@', '0'],
+    rows: d.obj.map(function (o) { const f = function (v) { return o.few ? 'fewer than ' + MIN_GROUP : String(v); };
+      return [o.name, String(o.n), f(o.un), f(o.ap), !o.n || o.few ? '' : Math.round(o.share * 100) + '%', !o.n ? 'No answers yet' : o.few ? 'Too early' : o.share >= goal ? 'Reached' : 'Not yet', o.tried]; }) };
+  const move = { title: 'Before and after: the same students, number at "applied"', head: ['Objective', 'Answered both', 'Before', 'After'], fmt: ['@', '0', '@', '@'],
+    rows: d.obj.map(function (o) { const ok = o.two >= MIN_GROUP; return [o.name, o.two, ok ? String(o.b) : '', ok ? String(o.a) : '']; }) };
+  const db = put_('Dashboard', [{ title: 'UHV with Saarathi: dashboard', big: true, rows: [['Refreshed ' + stamp]] }, warn, people, obj, move, stops, batch, branch, self, circ]);
   const chart = function (key, cols, title, row) {
     const a = db.at[key];
-    db.s.insertChart(db.s.newChart().asColumnChart().addRange(db.s.getRange(a.row, 1, a.n + 1, cols)).setNumHeaders(1).setPosition(row, 7, 0, 0).setOption('title', title).setOption('width', 620).setOption('height', 300).setOption('colors', ['#d93a2b', '#00798c']).setOption('vAxis', { minValue: 0 }).build());
+    db.s.insertChart(db.s.newChart().asColumnChart().addRange(db.s.getRange(a.row, 1, a.n + 1, cols)).setNumHeaders(1).setPosition(row, 9, 0, 0).setOption('title', title).setOption('width', 620).setOption('height', 300).setOption('colors', ['#d93a2b', '#00798c']).setOption('vAxis', { minValue: 0 }).build());
   };
   chart('stops', 2, 'Students who completed each stop', 2);
   if (d.shown) chart('self', 3, 'Self-check, start and end', 18);
 
-  const obj = [['Explore oneself', 1, 4], ['Harmony in myself', 5, 7], ['Harmony in the family', 8, 11], ['Society and nature', 12, 15]].map(function (o) {
-    const x = d.stops.filter(function (s) { return s.n >= o[1] && s.n <= o[2]; });
-    return [o[0], 'Stops ' + o[1] + ' to ' + o[2], x.length ? x.length + ' of ' + (o[2] - o[1] + 1) + ' open' : 'Not open yet', x.length ? x.reduce(function (a, s) { return a + s.pct; }, 0) / x.length : ''];
-  });
   const rp = put_('Report', [
     { title: 'Universal Human Values: participation report', big: true, rows: [[String(set.College || '')], [String(set.Cohort || '')], ['Prepared for: ' + String(set.Teacher || '')], ['Data as on ' + stamp]] },
-    people, { title: 'Objectives', head: ['Objective', 'Stops', 'Status', 'Average completion'], fmt: ['@', '@', '@', '0%'], rows: obj }, stops, batch, branch, circ, self,
-    { title: 'How to read this', rows: [['Completion shows participation. It does not measure a student\'s values.'], ['The self-check is the student\'s own view. A lower end score can mean more honest self-observation.'], ['No individual student is named in this report.']] }]);
+    people, obj, move, stops, batch, branch, circ, self,
+    { title: 'How to read this', rows: [['"Understood": the student can tell outside pressure from their own view in a new situation. "Applied": they also choose a question and a reason that are their own.'], ['"Tried a small action" is what students themselves report.'], ['These show understanding and reported practice. They do not measure a student\'s values, and a change cannot be credited to the site alone.'], ['The self-check is the student\'s own view. A lower end score can mean more honest self-observation.'], ['No individual student is named in this report.']] }]);
   rp.s.setHiddenGridlines(true);
   [db.s, rp.s].forEach(function (s) { s.setColumnWidth(1, 430); });
 }
