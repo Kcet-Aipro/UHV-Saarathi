@@ -6,6 +6,7 @@ window.UHV = {
   college: "Krishnasamy College of Engineering & Technology, Cuddalore",
   tamilReviewed: true,           // All text up to Stop 15 was approved on 28 Dec 2026. A later stop under review sets taReviewed: false.
   pace: false,                   // self-paced: every finished stop is open. A college that wants fixed dates sets true and fills opens.
+  site: "https://kcet-aipro.github.io/UHV-Saarathi/",   // used in the links of the mentor page (#mentor)
   askFurther: "teachers",        // page #further: "teachers" = by link only, "all" = also after each finished stop, "" = off
   opens: [],                     // optional, for example ["2027-07-05", "2027-07-12"]
   guide: "saarathi",             // saarathi, kayal or maran

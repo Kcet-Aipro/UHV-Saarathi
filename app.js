@@ -250,14 +250,15 @@ function about() {
 }
 
 /* ---- routing and events ---- */
-window.APP = { L, C, S, $, OPEN, openPerson }; // what further.js needs
+window.APP = { L, C, S, $, OPEN, openPerson }; // what further.js and mentor.js need
 let cur = "";
 function render(top) {
   hush();
   const h = location.hash.slice(1) || "home", m = /^stop-(\d+)$/.exec(h), n = m && isOpen(+m[1]) ? +m[1] : 0;
   document.documentElement.lang = S.lang ? "ta" : "en";
-  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : h === "further" && C.askFurther ? further() : home();
+  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : h === "further" && C.askFurther ? further() : h === "mentor" ? mentor() : home();
   if (h === "further") furtherFill();
+  if (h === "mentor") mentorFill();
   cur = n;
   $("#nav").innerHTML = [["home", T.home], ["missions", X.quests], ["tickets", T.pass], ["together", T.tog], ["about", T.about]].map(([k, t]) => `<a href="#${k}" ${h === k ? 'aria-current="page"' : ""}>${L(t)}</a>`).join("");
   [0, 1, 2].forEach(i => $("#lang-" + i).setAttribute("aria-pressed", S.lang === i));

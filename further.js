@@ -45,6 +45,10 @@ function further() {
 <h2 style="margin-top:28px"><label for="fu-o">${APP.L(FU.out)}</label></h2><textarea id="fu-o" rows="12" readonly></textarea><div class="row"><button class="go" data-fc>${APP.L(FU.copy)}</button></div><p id="fu-m" role="status"></p>
 <p><b>${APP.L(FU.open)}</b></p><div class="row">${app("ChatGPT", "https://chatgpt.com/")}${app("Gemini", "https://gemini.google.com/app")}${app("Claude (18+)", "https://claude.ai/new")}</div><p class="small">${APP.L(FU.age)}</p></div></section>`;
 }
+function copyText(o, say) {
+  const old = () => { o.focus(); o.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (x) { } say(ok); };
+  navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(o.value).then(() => say(true), old) : old();
+}
 const furtherFill = () => { const o = APP.$("#fu-o"); if (o) { o.value = furtherPrompt(); APP.$("#fu-m").textContent = ""; } };
 document.addEventListener("change", e => { if (e.target.id === "fu-n") { FS.n = +e.target.value; furtherFill(); } });
 document.addEventListener("click", e => {
@@ -53,8 +57,6 @@ document.addEventListener("click", e => {
   if ("fk" in b.dataset) { FS.k = +b.dataset.fk; document.querySelectorAll("[data-fk]").forEach(x => x.setAttribute("aria-pressed", x === b)); furtherFill(); }
   else if ("fp" in b.dataset) APP.openPerson();
   else if ("fc" in b.dataset) {
-    const o = APP.$("#fu-o"), say = ok => { APP.$("#fu-m").textContent = APP.L(ok ? FU.ok : FU.no); };
-    const old = () => { o.focus(); o.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (x) { } say(ok); };
-    navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(o.value).then(() => say(true), old) : old();
+    copyText(APP.$("#fu-o"), ok => { APP.$("#fu-m").textContent = APP.L(ok ? FU.ok : FU.no); });
   }
 });
