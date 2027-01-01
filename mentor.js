@@ -45,9 +45,9 @@ function mentor() {
 <p><b>${L(MP.when)}</b></p><div class="stack3">${MP.k.map((x, i) => `<button data-mk="${i}" aria-pressed="${MS.k === i}">${L(x)}</button>`).join("")}</div>
 <h2 style="margin-top:28px">${L(MP.rt)}</h2><ol class="fur">${MP.r.map(x => `<li>${L(x)}</li>`).join("")}</ol>
 <h2 style="margin-top:28px"><label for="me-o">${L(MP.out)}</label></h2><p class="small">${L(MP.edit)} ${L(MP.lang)}</p><textarea id="me-o" rows="14"></textarea>
-<div class="row"><button class="go" data-mw>${L(MP.wa)}</button><button data-mc>${L(FU.copy)}</button></div><p id="me-m" role="status"></p></div></section>`;
+<div class="row"><button class="go" data-mw>${L(MP.wa)}</button><button data-mc>${L(FU.copy)}</button></div><p id="me-m" role="status"></p></div></section>${circleBox()}`;
 }
-const mentorFill = () => { const o = APP.$("#me-o"); if (o) { o.value = mentorMsg(); APP.$("#me-m").textContent = ""; } };
+const mentorFill = () => { const o = APP.$("#me-o"); if (o) { o.value = mentorMsg(); APP.$("#me-m").textContent = ""; circleFill(); } };
 document.addEventListener("change", e => { if (e.target.id === "me-n") { MS.n = +e.target.value; mentorFill(); } });
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
