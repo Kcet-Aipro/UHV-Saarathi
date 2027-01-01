@@ -16,6 +16,7 @@ const SET = [
   ['Class code', '', 'Older way: one code for everyone, only for numbers typed in Roster. Leave empty when you use the Classes sheet.'],
   ['Open stops', 15, 'How many stops are open on the site now'],
   ['Target (%)', 60, 'Share of joined students who should reach "applied" in each objective'],
+  ['Quiet days', 7, 'Where to help: a student with no activity for this many days counts as paused'],
   ['Cohort', '', 'Printed on the report'],
   ['Teacher', '', 'Printed on the report'],
   ['College', '', 'Printed on the report']];
@@ -181,7 +182,7 @@ function doPost(e) {
 }
 
 /* All the arithmetic is here, with no Sheet calls, so that it can be tested. */
-function compute_(classes, explorers, roster, log, circles, open, br) {
+function compute_(classes, explorers, roster, log, circles, open, br, goal, quiet, now) {
   const seen = {}, st = [], named = {};
   const make = function (id, shown, name, group, joined) {
     const s = { reg: shown, name: name, group: group, branch: /^\d{12}$/.test(id) ? br[id.slice(6, 9)] || 'Other' : AWAITED, joined: joined, stops: {}, cross: {}, tried: {}, pre: null, post: null, last: '', lang: '' };
@@ -246,8 +247,45 @@ function compute_(classes, explorers, roster, log, circles, open, br) {
       tried: inn.filter(function (s) { for (let n = o[1]; n <= o[2]; n++) if (s.tried[n]) return true; return false; }).length,
       two: two.length, b: two.filter(lv('before', 2)).length, a: two.filter(lv('after', 2)).length };
   });
+  /* Where to help: groups of at least MIN_GROUP, never a name or number, and at most three lines a class. */
+  const look = function (x) {
+    const w = [], inx = x.filter(function (s) { return s.joined; }), pc = function (a, b) { return Math.round(a / b * 100) + '%'; };
+    if (inx.length < MIN_GROUP) return null;
+    const gap = {}; let paused = 0;
+    inx.forEach(function (s) {
+      if (s.done === open || now - new Date(s.last) < quiet * 864e5) return;
+      let n = 1; while (s.stops[n]) n++; paused++; gap[n] = (gap[n] || 0) + 1;
+    });
+    if (paused >= MIN_GROUP) {
+      const n = Number(Object.keys(gap).sort(function (a, b) { return gap[b] - gap[a] || a - b; })[0]), many = gap[n] >= MIN_GROUP;
+      w.push([paused + ' students have been quiet for ' + quiet + ' days or more.' + (many ? ' ' + gap[n] + ' of them have not done Stop ' + n + ', ' + STOP_NAMES[n - 1] : ''),
+        many ? 'Hold the 10-minute circle for Stop ' + n + ', or send its message from the mentor page to the whole class group. Do not name who is quiet.' : 'Send a message from the mentor page to the whole class group. Do not name who is quiet.']);
+    }
+    let low = null;
+    OBJ.forEach(function (o, i) {
+      const af = inx.filter(function (s) { return s.cross[i + 1 + 'after'] >= 0; }), ap = af.filter(function (s) { return s.cross[i + 1 + 'after'] === 2; }).length;
+      if (af.length >= MIN_GROUP && ap / af.length < goal && (!low || ap / af.length < low.v)) low = { v: ap / af.length, t: o[0], n: af.length, a: i + 1 };
+    });
+    if (low) w.push([low.a + '. ' + low.t + ': ' + pc(low.v, 1) + ' of the ' + low.n + ' who finished these stops reached "applied"', 'Hold the 15-minute online circle for this objective. The plan is on the mentor page.']);
+    let hard = null;
+    for (let n = 1; n <= open; n++) {
+      const d = inx.filter(function (s) { return s.stops[n]; }), v = mean(d.map(function (s) { return s.stops[n].score / s.stops[n].max; }));
+      if (d.length >= MIN_GROUP && v < .6 && (!hard || v < hard.v)) hard = { v: v, n: n };
+    }
+    if (hard) w.push(['Stop ' + hard.n + ', ' + STOP_NAMES[hard.n - 1] + ': ' + pc(hard.v, 1) + ' right on the first try', 'The idea may not be clear yet. Ask the class to explain it in their own words, with an example from home.']);
+    const did = inx.filter(function (s) { return s.done > 0; }), tr = did.filter(function (s) { return Object.keys(s.tried).length > 0; }).length;
+    if (did.length >= MIN_GROUP && tr / did.length < .3) w.push(['Fewer than 3 in 10 have marked a small action as tried', 'Share one small action of your own, and what happened. Then invite them to try one.']);
+    return w.slice(0, 3);
+  };
+  const help = look(inn), helpClass = [];
+  batch.forEach(function (b) {
+    const w = look(st.filter(function (s) { return String(s.group || 'Not set') === b.b; }));
+    if (!w) helpClass.push([b.b, b.joined ? 'Fewer than ' + MIN_GROUP + ' have joined, so it is too early to say' : 'Nobody has joined yet', 'Show the site once in class for five minutes, with the class code. Joining is optional.']);
+    else if (!w.length) helpClass.push([b.b, 'Going well', 'Thank the class, and go on.']);
+    else w.forEach(function (x, i) { helpClass.push([i ? '' : b.b, x[0], x[1]]); });
+  });
   const c = circles.filter(function (r) { return r[1]; });
-  return { st: st, obj: obj, warn: warn, roll: roll, joined: st.filter(function (s) { return s.joined; }).length, up: st.filter(function (s) { return s.done === open; }).length,
+  return { st: st, help: help, helpClass: helpClass, obj: obj, warn: warn, roll: roll, joined: st.filter(function (s) { return s.joined; }).length, up: st.filter(function (s) { return s.done === open; }).length,
     pre: st.filter(function (s) { return s.pre; }).length, post: st.filter(function (s) { return s.post; }).length, both: pairs.length, shown: both.length > 0, stops: stops, self: self, branch: branch, batch: batch,
     circles: { n: c.length, min: c.reduce(function (a, r) { return a + (Number(r[3]) || 0); }, 0), present: mean(c.filter(function (r) { return r[4] !== ''; }).map(function (r) { return Number(r[4]) || 0; })) } };
 }
@@ -274,7 +312,8 @@ const nz_ = function (v) { return v == null ? '' : v; };
 
 function refresh() {
   const set = settings_(), open = Math.min(15, Math.max(1, Number(set['Open stops']) || 1));
-  const d = compute_(rows_('Classes'), rows_('Explorers'), rows_('Roster'), rows_('Log'), rows_('Circles'), open, branches_(set)), now = new Date();
+  const now = new Date(), goal = Math.min(100, Math.max(1, Number(set['Target (%)']) || 60)) / 100, quiet = Math.max(1, Number(set['Quiet days']) || 7);
+  const d = compute_(rows_('Classes'), rows_('Explorers'), rows_('Roster'), rows_('Log'), rows_('Circles'), open, branches_(set), goal, quiet, now);
   const stamp = Utilities.formatDate(now, 'Asia/Kolkata', 'dd MMM yyyy, HH:mm');
   const pct = function (a) { return d.roll ? a / d.roll : 0; };
   const nums = []; for (let n = 1; n <= open; n++) nums.push(n);
@@ -292,13 +331,18 @@ function refresh() {
   const self = { title: 'Self-check, start and end (students who did both: ' + d.both + '; scale 1 to 5)' + (d.shown ? '' : ' - averages appear from ' + MIN_GROUP + ' students'), key: 'self', head: ['Statement', 'Start', 'End', 'Change'], fmt: ['@', '0.0', '0.0', '+0.0;-0.0;0.0'], rows: d.self.map(function (s) { return [s.q, nz_(s.pre), nz_(s.post), nz_(s.change)]; }) };
   const circ = { title: 'Class circles', head: ['Circles held', 'Minutes in all', 'Average present'], fmt: ['0', '0', '0.0'], rows: [[d.circles.n, d.circles.min, nz_(d.circles.present)]] };
 
-  const goal = Math.min(100, Math.max(1, Number(set['Target (%)']) || 60)) / 100;
   const obj = { title: 'Objectives: Crossroads after the stops, target ' + Math.round(goal * 100) + '% of joined students at "applied"', head: ['Objective', 'Answered', 'Understood', 'Applied', 'Applied, share of joined', 'Target', 'Tried a small action'], fmt: ['@', '@', '@', '@', '@', '@', '0'],
     rows: d.obj.map(function (o) { const f = function (v) { return o.few ? 'fewer than ' + MIN_GROUP : String(v); };
       return [o.name, String(o.n), f(o.un), f(o.ap), !o.n || o.few ? '' : Math.round(o.share * 100) + '%', !o.n ? 'No answers yet' : o.few ? 'Too early' : o.share >= goal ? 'Reached' : 'Not yet', o.tried]; }) };
   const move = { title: 'Before and after: the same students, number at "applied"', head: ['Objective', 'Answered both', 'Before', 'After'], fmt: ['@', '0', '@', '@'],
     rows: d.obj.map(function (o) { const ok = o.two >= MIN_GROUP; return [o.name, o.two, ok ? String(o.b) : '', ok ? String(o.a) : '']; }) };
-  const db = put_('Dashboard', [{ title: 'UHV with Saarathi: dashboard', big: true, rows: [['Refreshed ' + stamp]] }, warn, people, obj, move, stops, batch, branch, self, circ]);
+  const help = { title: 'Where to help (all classes together; each class is in the sheet "Where to help")', head: ['What we see', 'What may help'], fmt: ['@', '@'],
+    rows: !d.help ? [['Too early: fewer than ' + MIN_GROUP + ' students have joined', '']] : d.help.length ? d.help : [['Going well', 'Thank the classes, and go on.']] };
+  const wh = put_('Where to help', [{ title: 'Where to help', big: true, rows: [['Refreshed ' + stamp + '. For planning circles only, and not for marks or for comparing classes.']] },
+    { head: ['Class', 'What we see', 'What may help'], fmt: ['@', '@', '@'], rows: d.helpClass },
+    { rows: [['Mentor page: https://kcet-aipro.github.io/UHV-Saarathi/?c=kcet#mentor']] }]);
+  [170, 430, 560].forEach(function (w, i) { wh.s.setColumnWidth(i + 1, w); });
+  const db = put_('Dashboard', [{ title: 'UHV with Saarathi: dashboard', big: true, rows: [['Refreshed ' + stamp]] }, warn, help, people, obj, move, stops, batch, branch, self, circ]);
   const chart = function (key, cols, title, row) {
     const a = db.at[key];
     db.s.insertChart(db.s.newChart().asColumnChart().addRange(db.s.getRange(a.row, 1, a.n + 1, cols)).setNumHeaders(1).setPosition(row, 9, 0, 0).setOption('title', title).setOption('width', 620).setOption('height', 300).setOption('colors', ['#d93a2b', '#00798c']).setOption('vAxis', { minValue: 0 }).build());
