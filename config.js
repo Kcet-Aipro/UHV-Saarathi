@@ -8,6 +8,7 @@ window.UHV = {
   pace: false,                   // self-paced: every finished stop is open. A college that wants fixed dates sets true and fills opens.
   site: "https://kcet-aipro.github.io/UHV-Saarathi/",   // used in the links of the mentor page (#mentor)
   askFurther: "teachers",        // page #further: "teachers" = by link only, "all" = also after each finished stop, "" = off
+  voices: { en: [], ta: [], th: [] },   // stops with a recorded story, for example th: [1, 2]. Files: voice/stop01-en.m4a, voice/stop01-ta.m4a, voice/stop01.m4a (Thanglish)
   opens: [],                     // optional, for example ["2027-07-05", "2027-07-12"]
   guide: "saarathi",             // saarathi, kayal or maran
   helper: "kayal",               // second guide for Look inside and Live it: kayal, maran or "" for none

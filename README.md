@@ -20,6 +20,7 @@ Your students' records go only to your own Sheet. Never put a class code or a st
 - `topics.js`: Saarathi's further topics and replies.
 - `pages.js`: "Together in class" and "About". `end.js`: Journey's end, the letter and the keepsake.
 - Stops and these pages load only when opened (`file()` in `app.js`).
+- `voice/`: recorded stories. List the stop in `voices` in `config.js`; the phone's own voice reads the rest. Keep each file under 300 KB, and keep a signed consent from every reader outside this repository.
 - `circle.js`: the 15-minute online circle plans, shown on the mentor page.
 - `mentor.js`: the mentor page (`#mentor`, by link only): ready messages for a class group, by stop.
 - `further.js`: the "Ask further" page (`#further`). `askFurther` in `config.js` sets who sees it.

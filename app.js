@@ -67,8 +67,8 @@ const need = n => STOPS[n] ? Promise.resolve(true) : file("stop" + n);
 const USES = { further: ["further"], mentor: ["further", "mentor", "circle"], end: ["further", "end"], together: ["pages"], about: ["pages"] };
 
 /* ---- voice ---- */
-let talkBtn = null;
-const hush = () => { if (window.speechSynthesis) speechSynthesis.cancel(); document.body.classList.remove("talking"); if (talkBtn) talkBtn.textContent = L(T.listen); talkBtn = null; };
+let talkBtn = null, player = null;
+const hush = () => { if (player) { const p = player; player = null; p.pause(); p.removeAttribute("src"); p.load(); } if (window.speechSynthesis) speechSynthesis.cancel(); document.body.classList.remove("talking"); if (talkBtn) talkBtn.textContent = L(T.listen); talkBtn = null; };
 const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 4200); };
 function speak(text, btn, ta) {
   if (talkBtn === btn) return hush();
@@ -81,6 +81,21 @@ function speak(text, btn, ta) {
   talkBtn = btn; btn.textContent = L(T.stop); document.body.classList.add("talking"); speechSynthesis.speak(u);
 }
 const listen = '<button class="listen" data-listen></button>';
+/* A recorded story plays when its stop is listed in config.js. If it cannot load, the phone's own voice reads the text. */
+const clip = n => { const k = S.lang === 1 ? "ta" : S.lang ? "th" : "en"; return ((C.voices || {})[k] || []).includes(n) ? `voice/stop${String(n).padStart(2, "0")}${k === "th" ? "" : "-" + k}.m4a` : ""; };
+const VOX = ["Recorded voices, about 0.3 MB", "பதிவு செய்த குரல்கள், சுமார் 0.3 MB", "Record பண்ண voices, சுமார் 0.3 MB"];
+const storyListen = n => clip(n) ? `<button class="listen" data-listen data-clip="${n}"></button><span class="small vox">${L(VOX)}</span>` : listen;
+function playClip(n) {
+  const find = () => $(`[data-clip="${n}"]`);
+  if (talkBtn && talkBtn === find()) return hush();
+  const s = st(n); if (!s.punched && s.choice == null && (s.line || 1) < STOPS[n].story.length) { s.line = 99; upd(); } // the recording tells the whole story, so show all of it
+  hush();
+  const b = find(), a = player = new Audio(clip(n)), text = $("[data-read]").innerText;
+  const fail = () => { if (player !== a) return; clearTimeout(slow); hush(); speak(text, b); }, slow = setTimeout(fail, 15000);
+  a.onplaying = () => { clearTimeout(slow); if (player === a) { b.textContent = L(T.stop); document.body.classList.add("talking"); } };
+  a.onended = () => { if (player === a) hush(); }; a.onerror = fail;
+  talkBtn = b; b.textContent = L(T.wait); a.play().catch(fail);
+}
 const say = (h, who) => `<div class="say">${who || GUIDE}<p>${who && C.helper ? `<b class="who">${L(CAST[C.helper].name)}</b>` : ""}${h}</p></div>`;
 const helpBox = () => `<p class="help" role="alert">${helpText()}</p><p><button class="go" data-human>${L(X.person)}</button></p>`;
 
@@ -109,8 +124,8 @@ const bubble = ([w, t]) => w ? `<div class="talk">${head(w)}<div><b>${L(NM[w])}<
 const tapStory = (n, d, s) => {
   const all = d.story.length, x = s.choice != null || s.punched ? all : Math.min(all, s.line || 1);
   return `<div data-read class="tale" aria-live="polite">${d.story.slice(0, x).map(bubble).join("")}</div>
-${x < all ? `<div class="row tap"><button class="go" data-more="1">${L(JT.more)}</button><span class="dots" aria-hidden="true">${d.story.map((_, i) => `<i class="${i < x ? "on" : ""}"></i>`).join("")}</span></div><div class="row"><button data-more="all">${L(JT.all)}</button>${listen}</div>`
-    : `${listen}<h2 style="margin-top:26px">${L(d.ask)}</h2><div class="stack3">${d.choices.map((c, i) => `<button data-choice="${i}" aria-pressed="${s.choice === i}">${L(c[0])}</button>`).join("")}</div>${s.choice != null ? `<div class="next" role="status"><h3>${L(JT.then)}</h3>${d.then[s.choice].map(bubble).join("")}</div>${say(L(d.choices[s.choice][1]))}` : ""}`}`;
+${x < all ? `<div class="row tap"><button class="go" data-more="1">${L(JT.more)}</button><span class="dots" aria-hidden="true">${d.story.map((_, i) => `<i class="${i < x ? "on" : ""}"></i>`).join("")}</span></div><div class="row"><button data-more="all">${L(JT.all)}</button>${storyListen(n)}</div>`
+    : `${storyListen(n)}<h2 style="margin-top:26px">${L(d.ask)}</h2><div class="stack3">${d.choices.map((c, i) => `<button data-choice="${i}" aria-pressed="${s.choice === i}">${L(c[0])}</button>`).join("")}</div>${s.choice != null ? `<div class="next" role="status"><h3>${L(JT.then)}</h3>${d.then[s.choice].map(bubble).join("")}</div>${say(L(d.choices[s.choice][1]))}` : ""}`}`;
 };
 const mineBox = (d, s) => `<h2>${L(JT.mine)}</h2><div class="life"><p class="narr">${L(d.mine.s)}</p><p><b>${L(d.mine.q)}</b></p><div class="stack3">${d.mine.o.map((o, i) => `<button data-mine="${i}" aria-pressed="${s.mine === i}">${L(o[0])}</button>`).join("")}</div>${s.mine != null ? `<div role="status">${say(L(d.mine.o[s.mine][1]))}<p class="small">${L(JT.prop)}</p></div>` : ""}${d.mine.note ? `<p class="why">${L(d.mine.note).replace(/\b(112|181|14446)\b/g, '<a href="tel:$1">$1</a>')}</p><p><button data-human>${L(X.person)}</button></p>` : ""}</div><h2 style="margin-top:30px">${L(JT.act)}</h2>`;
 /* ---- Crossroads ---- */
@@ -284,6 +299,7 @@ document.addEventListener("click", e => {
   if (has("mood")) { mood = +d.mood; return render(); }
   if (has("tell")) { const q = st(+d.tell); q.told = +d.v; upd(); return void sync(); }
   if (has("duo")) { st(+d.duo).duo = true; toast(L(X.duoOk)); return upd(); }
+  if (has("clip")) return playClip(+d.clip);
   if (has("listen")) return speak((b.closest(".card,.in").querySelector("[data-read]") || {}).innerText || "", b);
   if (has("listenk")) return speak($("[data-kural]").innerText, b, true);
   if (has("me")) { S[d.me][d.i] = +d.v; clearTimeout(sync.t); sync.t = setTimeout(sync, 8000); return upd(); }
