@@ -2,6 +2,7 @@
    q: [question, options, right answer, why]. Question 1 shows "understood"; all three show "applied".
    Answers stay on the phone. */
 const JT = {
+  endB: ["See my journey", "என் பயணத்தைப் பார்க்க", "என் journey-ஐ பார்க்க"], letter: ["Your letter to yourself is ready to open.", "நீங்கள் உங்களுக்கு எழுதிய கடிதம் திறக்கத் தயார்.", "நீங்க உங்களுக்கு எழுதின letter open பண்ண ready."],
   more: ["Go on", "தொடருங்கள்", "அடுத்து"], all: ["Show the whole story", "முழுக் கதையையும் காட்டு", "முழு கதையையும் காட்டு"], then: ["What happened next", "பிறகு நடந்தது", "அப்புறம் நடந்தது"],
   mine: ["This is my life", "இது என் வாழ்க்கை", "இது என் life"], act: ["Now, one small action", "இப்போது, ஒரு சிறு செயல்", "இப்போ, ஒரு சின்ன action"],
   cross: ["Crossroads", "நாற்சந்தி", "Crossroads"], before: ["Before the journey", "பயணத்துக்கு முன்", "Journey-க்கு முன்னாடி"], after: ["After the journey", "பயணத்துக்குப் பின்", "Journey-க்கு அப்புறம்"],

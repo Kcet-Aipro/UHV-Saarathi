@@ -59,8 +59,12 @@ const NM = { k: ["Kavin", "கவின்", "Kavin"], n: ["Nila", "நிலா
 
 /* ---- which stops are open ---- */
 const day = d => { const [y, m, x] = d.split("-").map(Number); return new Date(y, m - 1, x); };
-const isOpen = n => !!STOPS[n] && (!C.pace || !C.opens[n - 1] || new Date() >= day(C.opens[n - 1]));
-const OPEN = Object.keys(STOPS).map(Number).filter(isOpen);
+const isOpen = n => n >= 1 && n <= C.stops.length && (!C.pace || !C.opens[n - 1] || new Date() >= day(C.opens[n - 1]));
+const OPEN = C.stops.map((_, i) => i + 1).filter(isOpen);
+/* Files that are not needed at once are fetched when a page asks for them. file() gives false when the network fails. */
+const got = {}, file = f => got[f] || (got[f] = new Promise(ok => { const s = document.createElement("script"); s.src = f + ".js"; s.async = false; s.onload = () => ok(true); s.onerror = () => { s.remove(); delete got[f]; ok(false); }; document.head.append(s); }));
+const need = n => STOPS[n] ? Promise.resolve(true) : file("stop" + n);
+const USES = { further: ["further"], mentor: ["further", "mentor", "circle"], end: ["further", "end"], together: ["pages"], about: ["pages"] };
 
 /* ---- voice ---- */
 let talkBtn = null;
@@ -84,10 +88,10 @@ const helpBox = () => `<p class="help" role="alert">${helpText()}</p><p><button 
 function home() {
   const nxt = OPEN.find(n => !st(n).punched) || 1, any = OPEN.some(n => st(n).choice != null);
   return `<section class="hero"><div class="in"><h1>${L(T.hero)}</h1><p>${L(T.sub)}</p><div class="row"><a class="btn go" href="#stop-${nxt}">${any ? L(T.cont) + " " + nxt : L(T.start)}</a><a class="btn" href="#missions">${L(X.quests)}</a></div></div>${scene(L(T.board))}</section>
-${agentCard()}
+${S.letter && S.letter.on && !S.letter.open && S.letter.on <= new Date().toISOString().slice(0, 10) ? `<section class="band sea"><div class="in"><p><b>${L(JT.letter)}</b></p><a class="btn go" href="#end">${L(JT.endB)}</a></div></section>` : ""}${agentCard()}
 <section class="village"><div class="in"><h2>${L(X.world)}</h2><p>${L(X.worldS)}</p><p class="tally"><b>${back().length} / 15</b> ${L(X.back)} <b>${lamps()}</b> ${L(X.lamps)}</p></div><div class="wscroll" tabindex="0">${worldSvg(back(), lamps(), { open: OPEN, label: L(X.world) })}</div><p class="in small">${L(X.swipe)}</p></section>
 <section class="band"><div class="in"><h2>${L(T.route)}</h2><p class="key">${C.groups.map((g, i) => `<b style="--c:${COL[i]}">${L(g)}</b>`).join("")}</p>
-<ol class="route">${C.stops.map((s, i) => { const n = i + 1, o = isOpen(n); return `<li class="${o ? "open" : ""}" style="--c:${COL[s.g]}"><i>${n}</i>${o ? `<a href="#stop-${n}">${L(s.t)}</a>` : L(s.t)}<small>${o ? (st(n).punched ? L(T.got) : L(T.open)) : STOPS[n] && C.pace ? L(T.from) + " " + day(C.opens[i]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : L(T.soon)}</small></li>`; }).join("")}</ol></div></section>
+<ol class="route">${C.stops.map((s, i) => { const n = i + 1, o = isOpen(n); return `<li class="${o ? "open" : ""}" style="--c:${COL[s.g]}"><i>${n}</i>${o ? `<a href="#stop-${n}">${L(s.t)}</a>` : L(s.t)}<small>${o ? (st(n).punched ? L(T.got) : L(T.open)) : C.pace ? L(T.from) + " " + day(C.opens[i]).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : L(T.soon)}</small></li>`; }).join("")}</ol></div></section>
 ${C.helper ? `<section class="band soft"><div class="in"><h2>${L(T.crew)}</h2><div class="crew">${[[C.guide, T.crewS], [C.helper, T.crewK]].map(([w, t]) => `<div>${CAST[w].svg}<div><h3>${L(CAST[w].name)}</h3><p>${L(t)}</p></div></div>`).join("")}</div></div></section>` : ""}
 <section class="band sea"><div class="in"><h2>${L(T.how)}</h2><div class="cols" style="margin-top:20px">${T.hs.map((h, i) => `<div><h3>${L(h)}</h3><p>${L(T.hd[i])}</p></div>`).join("")}</div><p><b>${L(T.priv)}</b></p></div></section>`;
 }
@@ -203,6 +207,7 @@ function drawPot(d, s) {
   $("#potm").innerHTML = say(hi - low <= 2 && low > 3 ? L(T.potMsg.ok) : `<b>${L(T.potMsg.low)}${d.stones.filter((_, i) => s.pot[i] === low).map(L).join(", ")}.</b> ${L(T.potMsg.lowQ)}`);
 }
 const check = (n, d, s) => `<h2>${L(T.checkT)}</h2>${d.check.map((q, i) => `<div style="margin:22px 0"><h3>${L(q[0])}</h3><div class="stack3">${q[1].map((o, j) => `<button data-q="${i}" data-v="${j}" aria-pressed="${s.check[i] === j}">${L(o)}</button>`).join("")}</div>${s.check[i] != null ? `<p class="why">${s.check[i] === q[2] ? L(T.yes) + " " + L(q[3]) : L(T.tryA)}</p>` : ""}</div>`).join("")}`;
+const CRED = ["Story and activities are original. Influence", "கதையும் செயல்பாடுகளும் சொந்தப் படைப்பு. தாக்கம்", "Story, activities எல்லாம் original. Influence"];
 const live = (n, d, s) => {
   const ok = doneList(n), miss = ok.map((o, i) => o ? "" : L(T.steps[i])).filter(Boolean);
   return `${d.mine ? mineBox(d, s) : `<h2>${L(T.doT)}</h2>`}<div class="stack3">${d.dos.map((x, i) => `<button data-act="${i}" aria-pressed="${s.act === i}">${L(x)}</button>`).join("")}</div>${s.act != null ? `<p class="why">${L(X.tellLater)} <a href="#missions">${L(X.quests)}</a></p>` : ""}
@@ -210,7 +215,7 @@ const live = (n, d, s) => {
 ${say(`<b>${L(T.circT)}.</b> ${L(d.circle)}`, HELPER)}
 <div class="row">${s.punched && C.askFurther === "all" ? `<a class="btn" href="#further" data-fn="${n}">${L(FU.t)}</a>` : ""}${s.punched ? `<b>${L(T.done)}</b>` : `<button class="go" data-punch ${miss.length ? "disabled" : ""}>${L(T.punch)}</button>`}${isOpen(n + 1) ? `<a class="btn" href="#stop-${n + 1}">${L(T.nexts)} ${S.lang === 1 ? "" : n + 1}</a>` : `<a class="btn" href="#tickets">${L(T.passT)}</a>`}</div>${miss.length ? `<p class="small">${L(T.need)} ${miss.join(", ")}</p>` : ""}
 ${CROSS[gOf(n)] && s.punched && crossOpen(gOf(n)) ? crossBox(gOf(n), "b") : ""}<h2 style="margin-top:34px">${L(T.vidT)}</h2><p class="small">${L(T.vidN)}</p><ul class="vids">${d.videos.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener"><b>${v.t}</b></a><br><span class="small">${v.by}</span><p>${L(v.d)}</p></li>`).join("")}</ul>
-<p class="small">Story and activities are original. Influence: ${d.credit}, UHV Foundation and AICTE (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>).</p>`;
+<p class="small">${L(CRED)}: ${d.credit}, UHV Foundation, AICTE (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>).</p>`;
 };
 const school = () => S.me && S.me.reg.length < 12;
 const numBox = (id, t, len) => `<p><label for="${id}">${L(t)}</label><input type="text" id="${id}" inputmode="numeric" autocomplete="off" maxlength="${len}"></p>`;
@@ -221,49 +226,43 @@ ${S.err === "code" ? `<form id="cf" novalidate><p><label for="jc">${L(T.newC)}</
   : `<h2>${L(T.joinT)}</h2>${colPick()}${!col() ? "" : !col().endpoint ? `<p>${L(X.colReg)}</p>` : `<p>${L(T.joinS)}</p><form id="jf" novalidate><p><label for="jc">${L(T.codeL)}</label><input type="text" id="jc" autocomplete="off" maxlength="30"></p>${numBox("jr", T.regL, 16)}<p class="small">${L(T.regH)} ${L(T.regP)}</p><div class="row"><button class="go">${L(T.joinB)}</button></div><div id="je" role="alert"></div></form>`}`;
 function tickets() {
   const sc = (k, t) => `<div><h3>${L(t)}</h3>${C.selfCheck.map((q, i) => `<div class="scale"><div>${L(q)}</div><div class="row">${[1, 2, 3, 4, 5].map(v => `<button data-me="${k}" data-i="${i}" data-v="${v}" aria-pressed="${S[k][i] === v}">${v}</button>`).join("")}</div></div>`).join("")}</div>`;
-  return `<section class="band soft"><div class="in"><h1>${L(T.passT)}</h1><p>${L(T.passS)}</p><div class="tix">${OPEN.map(n => { const y = st(n).punched; return `<a href="#stop-${n}" style="text-decoration:none" class="tik ${y ? "yes" : "no"}"><b>${n}. ${L(C.stops[n - 1].t)}</b>${y ? L(T.got) + ", " + y : L(T.notyet)}</a>`; }).join("")}</div></div></section>
+  return `<section class="band soft"><div class="in"><h1>${L(T.passT)}</h1><p>${L(T.passS)}</p><p><a class="btn" href="#end">${L(JT.endB)}</a></p><div class="tix">${OPEN.map(n => { const y = st(n).punched; return `<a href="#stop-${n}" style="text-decoration:none" class="tik ${y ? "yes" : "no"}"><b>${n}. ${L(C.stops[n - 1].t)}</b>${y ? L(T.got) + ", " + y : L(T.notyet)}</a>`; }).join("")}</div></div></section>
 <section class="band"><div class="in"><h2>${L(T.meT)}</h2><p>${L(T.meS)} ${L(T.selfP)}</p><div class="cols">${sc("pre", T.pre)}${sc("post", T.post)}</div></div></section><section class="band soft"><div class="in">${Object.keys(CROSS).map(g => crossOpen(g) ? crossBox(g, "b") : `<div class="cross"><h2>${L(JT.cross)}</h2><p>${L(jt(g, "wait"))}</p></div>`).join("")}</div></section><section class="band sea" id="join"><div class="in">${joinBox()}</div></section>`;
 }
 const tbl = (h, rows) => `<table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ` data-l="${h[i]}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-function together() {
-  return `<section class="band soft"><div class="in"><h1>${L(T.tog)}</h1><p>The site opens the question. The circle is where values are lived. One class of up to 60 sits together, in ten small circles of six. Teachers join as co-explorers, not judges.</p></div></section>
-<section class="band"><div class="in"><h2>Fit it into the time you have</h2><p>The stops never change: every learner explores all of them, about 20 minutes each, at their own pace. Only the time together changes. Pick the row your calendar allows.</p>${tbl(["Time available", "Together", "Total in class"], [
-    ["None", "Learn alone, with one travel partner to talk to after each stop, and one elder at home.", "0"],
-    ["Minimum", "Three meetings: opening circle (45 min) before Stop 1, listening lab (30 min) midway, closing circle (45 min) after the last stop.", "2 hours"],
-    ["Better", "The three meetings, and a 10-minute circle after each stop, led by any class tutor.", "2 hours, and 10 minutes a stop"]])}
-<p>At home, whenever it suits: a 15-minute talk with one elder, using the question at that stop.</p></div></section>
-<section class="band sea"><div class="in"><h2>Opening circle with 60 students</h2>${tbl(["Minutes", "Step"], [["0 to 5", "Welcome. Read the four circle rules aloud."], ["5 to 10", "The teacher and one host show how it is done: one speaks, others listen."], ["10 to 34", "Ten circles of six. Each person has 4 minutes: my name, my place, one thing no label tells."], ["34 to 40", "One line from six of the circles."], ["40 to 45", "The teacher shares one honest line, and names the next stop."]])}
-<h2 style="margin-top:30px">Listening lab</h2>${tbl(["Minutes", "Step"], [["0 to 3", "Explain: no advice, no phone, eyes on the speaker."], ["3 to 11", "Pairs. 3 minutes each, with a quiet minute after each turn."], ["11 to 20", "Circle of six: what did it feel like to be heard?"], ["20 to 27", "Whole class: what stops us from listening?"], ["27 to 30", "Choose one person at home to listen to this week."]])}
-<h2 style="margin-top:30px">Closing circle</h2>${tbl(["Minutes", "Step"], [["0 to 5", "Sit quietly. Look back at your tickets and notes."], ["5 to 29", "Circles of six, 4 minutes each: one thing I noticed in myself, and one promise to myself."], ["29 to 39", "One line from each circle that wishes to share."], ["39 to 45", "The teacher shares their own promise, and thanks the hosts."]])}</div></section>
-<section class="band"><div class="in"><h2>A 10-minute circle</h2><p>Any class tutor can lead this from the card below.</p>${tbl(["Minutes", "Step"], [["0 to 1", "Sit quietly. Recall one moment from the week."], ["1 to 7", "In pairs, answer the stop's circle question, 3 minutes each."], ["7 to 9", "Two volunteers share what they noticed in themselves."], ["9 to 10", "The tutor shares one honest line, and names the next stop."]])}</div></section>
-<section class="band soft"><div class="in"><h2>Circle rules</h2><div class="cols"><p><b>Speak for yourself.</b> Say "I", not "you people".</p><p><b>You may pass.</b> Nobody is forced to share.</p><p><b>Listen to the end.</b> No advice unless asked.</p><p><b>Respect what is shared.</b> Do not repeat it outside. If someone may be in danger, tell the teacher at once.</p></div>
-<h3 style="margin-top:20px">What a student host does</h3><p>Keeps time, gives each person a turn, and calls the teacher if someone is upset. A host does not counsel, judge or note down what others say.</p></div></section>
-<section class="band"><div class="in"><h2>A video for each stop</h2><p class="small">From the UHV Foundation student programme, July and August 2025. Mostly English; parts of 11, 12 and 13 may be in Hindi. They open in YouTube and use mobile data.</p><ol class="vids">${C.videos.map(([v, m], i) => `<li><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"><b>${i + 1}. ${L(C.stops[i].t)}</b></a> <span class="small">(${m})</span></li>`).join("")}</ol>
-<h3 style="margin-top:26px">More</h3><ul class="vids">${C.official.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener"><b>${v.t}</b></a></li>`).join("")}</ul></div></section>`;
-}
-function about() {
-  return `<section class="band soft"><div class="in"><h1>${L(T.about)}</h1><p>A self-paced journey in Universal Human Values for college students and anyone who wishes to explore, about 20 minutes a stop, at your own pace.</p></div></section>
-<section class="band"><div class="in"><h2>Objectives and outcomes</h2>${tbl(["Objective", "The learner can", "Stops", "Evidence"], [["Explore oneself", "Tell natural acceptance from outside influence", "1 to 4", "Crossroads before and after, small actions tried, start and end self-check"], ["Harmony in myself", "Separate the needs of self and body, and plan for health", "5 to 7", "Crossroads before and after, small actions tried, self-check"], ["Harmony in the family", "Respond instead of reacting, with trust and respect", "8 to 11", "Crossroads before and after, small actions tried, self-check"], ["Society and nature", "State a personal role and act on it once", "12 to 15", "Crossroads before and after, small actions tried, self-check"]])}
-<p class="small">Outcomes are drafted for this course by the faculty team.</p></div></section>
-<section class="band sea"><div class="in"><h2>Credits</h2><p>The stories, activities, drawings and wording on this site are original. The sequence of topics and the central proposals are influenced by the UHV-I material prepared by NC-UHV, AICTE with UHV Foundation (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>), and by "A Foundation Course in Human Values and Professional Ethics" and its Teachers' Manual. This is not an official UHV Foundation or AICTE site.</p>
-<h2 style="margin-top:26px">Bring this to your college</h2><p>Anyone may learn here without joining. A college can add its own name, counsellor number and tracking sheet, so its students' records stay with that college. The steps are in the README of the site's GitHub repository.</p><h2 style="margin-top:26px">Is Saarathi an AI?</h2><p>Saarathi works on your phone with fixed rules and replies written beforehand. He remembers your journey only in this browser, and he sends nothing to any AI service.</p><h2 style="margin-top:26px">Privacy and help</h2><p>Your story choices, sorting answers and notes are stored only in this browser and are never sent. If you join your class, your teacher receives your register number, class, stops completed, first-try check scores, self-check scores and language. On a shared phone, sign out from My tickets to clear everything.</p><p>Need to talk to someone? Tele-MANAS 14416, free, any hour. Emergency 112. Anti-ragging helpline 1800-180-5522.</p></div></section>`;
-}
-
 /* ---- routing and events ---- */
-window.APP = { L, C, S, $, OPEN, openPerson }; // what further.js and mentor.js need
+window.APP = { L, C, T, get S() { return S; }, $, OPEN, openPerson, need, tbl, save, crossOf, crossLv, helpBox: () => helpBox() }; // what further.js and mentor.js need
 let cur = "";
-function render(top) {
-  hush();
-  const h = location.hash.slice(1) || "home", m = /^stop-(\d+)$/.exec(h), n = m && isOpen(+m[1]) ? +m[1] : 0;
-  document.documentElement.lang = S.lang ? "ta" : "en";
-  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : h === "further" && C.askFurther ? further() : h === "mentor" ? mentor() : home();
-  if (h === "further") furtherFill();
-  if (h === "mentor") mentorFill();
-  cur = n;
+const have = new Set(), LOADX = ["This page could not be loaded. Check your network and try again.", "இந்தப் பக்கத்தைத் திறக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.", "இந்த page load ஆகல. Network-ஐ check பண்ணி மறுபடி try பண்ணுங்க."], LOADB = ["Try again", "மீண்டும் முயல்க", "மறுபடி try பண்ணு"];
+function chrome(h) {
   $("#nav").innerHTML = [["home", T.home], ["missions", X.quests], ["tickets", T.pass], ["together", T.tog], ["about", T.about]].map(([k, t]) => `<a href="#${k}" ${h === k ? 'aria-current="page"' : ""}>${L(t)}</a>`).join("");
   [0, 1, 2].forEach(i => $("#lang-" + i).setAttribute("aria-pressed", S.lang === i));
   $("#ask").innerHTML = `<b>${L(T.ask)}</b>${GUIDE}`; $("#ask").setAttribute("aria-label", L(T.ask));
   $("#foot").innerHTML = `<div class="in"><p>Created by ${C.faculty}, ${C.college}</p><p>Influenced by the UHV-I course of UHV Foundation and AICTE. ${C.tamilReviewed ? "" : L(T.draft)}</p></div>`;
+  $("#human").textContent = L(X.person);
+}
+function render(top) {
+  hush();
+  { // what this page needs first
+    const h0 = location.hash.slice(1), k = /^stop-(\d+)$/.exec(h0), n0 = k && isOpen(+k[1]) ? +k[1] : 0;
+    const want = n0 && C.askFurther === "all" && !have.has("further") ? ["further"] : n0 === 15 ? OPEN.filter(x => !STOPS[x]).map(x => "stop" + x) : n0 ? (STOPS[n0] ? [] : ["stop" + n0]) : (USES[h0] || []).filter(f => !have.has(f));
+    if (want.length) {
+      chrome(h0); $("#main").innerHTML = `<section class="band"><div class="in"><p role="status">${L(T.wait)}</p></div></section>`; cur = "";
+      return void Promise.all(want.map(file)).then(r => {
+        want.forEach((f, i) => r[i] && have.add(f)); if (location.hash.slice(1) !== h0) return;
+        if (r.every(Boolean)) return render(top);
+        $("#main").innerHTML = `<section class="band"><div class="in"><p role="alert">${L(LOADX)}</p><button class="go" id="again">${L(LOADB)}</button></div></section>`;
+      });
+    }
+  }
+  const h = location.hash.slice(1) || "home", m = /^stop-(\d+)$/.exec(h), n = m && isOpen(+m[1]) ? +m[1] : 0;
+  document.documentElement.lang = S.lang ? "ta" : "en";
+  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : h === "further" && C.askFurther ? further() : h === "mentor" ? mentor() : h === "end" ? endPage() : home();
+  if (h === "further") furtherFill();
+  if (h === "mentor") mentorFill();
+  if (h === "end") endFill();
+  cur = n;
+  chrome(h);
   document.querySelectorAll("[data-listen],[data-listenk]").forEach(b => b.textContent = L(T.listen));
   const t = $("[data-note]"); if (t) { t.value = st(n).note; noteHelp(t); }
   if (n && STOPS[n].toy === "pot") drawPot(STOPS[n], st(n));
@@ -277,6 +276,7 @@ const upd = () => { save(); const f = document.activeElement, sel = f && f.datas
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset, s = cur ? st(cur) : null, has = k => k in d;
+  if (b.id === "again") return render(true);
   if (b.id.startsWith("lang-")) { S.lang = +b.id.slice(5); save(); return render(); }
   if (b.id === "ask" || "coach" in d) return openCoach();
   if (b.id === "human" || has("human")) return openPerson();
@@ -336,7 +336,7 @@ addEventListener("hashchange", () => render(true));
 /* ---- class register: sends only what joinS lists ---- */
 function pending() {
   const sent = S.sent || [], out = [];
-  OPEN.forEach(n => { const s = st(n), f = s.first || s.check; if (s.punched && !sent.includes("stop" + n)) out.push({ key: "stop" + n, k: "stop", n, max: STOPS[n].check.length, score: STOPS[n].check.filter((q, i) => f[i] === q[2]).length }); });
+  OPEN.forEach(n => { const s = st(n), f = s.first || s.check; if (s.punched && STOPS[n] && !sent.includes("stop" + n)) out.push({ key: "stop" + n, k: "stop", n, max: STOPS[n].check.length, score: STOPS[n].check.filter((q, i) => f[i] === q[2]).length }); });
   Object.keys(CROSS).forEach(g => ["a", "b"].forEach(w => { const key = "x" + g + w; if (crossOf(g, w).length >= CROSS[g][w].q.length && !sent.includes(key)) out.push({ key, k: "cross", g: +g, w, level: crossLv(g, w) }); }));
   OPEN.forEach(n => { const t = st(n).told; if ((t === 0 || t === 1) && !sent.includes("t" + n)) out.push({ key: "t" + n, k: "tried", n }); });
   ["pre", "post"].forEach(k => { const v = [0, 1, 2, 3, 4].map(i => S[k][i]); if (v.every(Boolean) && !(k === "pre" ? sent.some(x => x.startsWith("pre")) : sent.includes(k + v.join("")))) out.push({ key: k + v.join(""), k, v }); });
@@ -401,13 +401,13 @@ addEventListener("online", sync);
 /* ---- Saarathi's next-step rules ---- */
 let mood = null;
 function nextStep() {
-  const due = OPEN.find(n => { const s = st(n); return s.act != null && s.told == null && (s.punched || s.actAt) && Date.now() - (s.actAt || 0) > 1728e5; });
+  const due = OPEN.find(n => { const s = st(n); return STOPS[n] && s.act != null && s.told == null && (s.punched || s.actAt) && Date.now() - (s.actAt || 0) > 1728e5; });
   const mid = OPEN.find(n => { const s = st(n); return !s.punched && (s.choice != null || s.sort.length); }), nx = OPEN.find(n => !st(n).punched), full = k => [0, 1, 2, 3, 4].every(i => S[k][i]);
   if (due) return { k: "tell", t: L(X.sTell) + " " + L(STOPS[due].dos[st(due).act]), h: "missions", b: X.lTell };
   if (mid) return { k: "go", t: L(X.sGo) + " " + L(C.stops[mid - 1].t), h: "stop-" + mid, b: X.lGo };
   if (!full("pre") && !back().length) return { k: "pre", t: L(X.sPre), h: "tickets", b: X.lPre, alt: nx };
   if (nx) return { k: "next", t: L(X.sNext) + " " + L(C.stops[nx - 1].t), h: "stop-" + nx, b: X.lNext };
-  return full("post") ? { k: "end", t: L(X.sAll), h: "stop-1", b: X.lNext } : { k: "end", t: L(X.sEnd), h: "tickets", b: X.lPre };
+  return full("post") ? { k: "end", t: L(X.sAll), h: "end", b: JT.endB } : { k: "end", t: L(X.sEnd), h: "tickets", b: X.lPre };
 }
 function agentCard() {
   const a = nextStep(), any = back().length || OPEN.some(n => st(n).choice != null);
@@ -416,7 +416,7 @@ function agentCard() {
 }
 /* ---- missions ---- */
 function missions() {
-  const mine = OPEN.filter(n => st(n).act != null), duo = OPEN.filter(n => X.duos[n]), tag = n => `<span class="small">${L(X.fromStop)} ${n}: ${L(C.stops[n - 1].t)}</span>`;
+  const mine = OPEN.filter(n => st(n).act != null && STOPS[n]), duo = OPEN.filter(n => X.duos[n]), tag = n => `<span class="small">${L(X.fromStop)} ${n}: ${L(C.stops[n - 1].t)}</span>`;
   return `<section class="band soft"><div class="in"><h1>${L(X.quests)}</h1><p>${L(X.questsS)}</p>${S.lang && !C.tamilReviewed ? `<p class="small">${L(X.review)}</p>` : ""}</div></section>
 <section class="band"><div class="in"><h2>${L(X.mine)}</h2>${mine.length ? mine.map(n => { const s = st(n); return `<div class="quest ${s.told != null && s.told < 2 ? "lit" : ""}">${tag(n)}<h3>${L(STOPS[n].dos[s.act])}</h3><p><b>${L(X.how)}</b></p><div class="row">${X.res.map((r, i) => `<button data-tell="${n}" data-v="${i}" aria-pressed="${s.told === i}">${L(r)}</button>`).join("")}</div>${s.told != null ? say(L(X.resA[s.told]), HELPER) + `<label for="saw-${n}"><b>${L(X.saw)}</b></label><p class="small">${L(T.priv)}</p><textarea id="saw-${n}" rows="3" data-saw="${n}"></textarea><div id="sh${n}"></div>` : ""}</div>`; }).join("") : `<p>${L(X.none)}</p>`}</div></section>
 <section class="band sea"><div class="in"><h2>${L(X.duo)}</h2><p>${L(X.duoS)}</p><div class="cols">${duo.map(n => `<div class="quest ${st(n).duo ? "lit" : ""}">${tag(n)}<h3>${L(X.duos[n])}</h3>${st(n).duo ? `<p><b>${L(X.duoOk)}</b></p>` : `<button data-duo="${n}">${L(X.duoGo)}</button>`}</div>`).join("")}</div></div></section>`;
@@ -424,7 +424,7 @@ function missions() {
 /* ---- something returns to the village ---- */
 function wonBox(n) {
   const D = $("#won"), nx = OPEN.find(m => !st(m).punched);
-  D.innerHTML = `<h2 id="wt">${L(X.won)}</h2>${worldSvg(back(), 0, { only: n, pop: n, open: [] })}<h3>${L(WORLD[n - 1].t)}</h3><p>${L(T.done)}</p><div class="row"><button class="go" data-w="home">${L(X.see)}</button>${nx ? `<button data-w="stop-${nx}">${L(T.nexts)} ${S.lang === 1 ? "" : nx}</button>` : ""}<button data-w="">${L(T.close)}</button></div>`;
+  D.innerHTML = `<h2 id="wt">${L(X.won)}</h2>${worldSvg(back(), 0, { only: n, pop: n, open: [] })}<h3>${L(WORLD[n - 1].t)}</h3><p>${L(T.done)}</p><div class="row"><button class="go" data-w="home">${L(X.see)}</button>${n === 15 ? `<button class="go" data-w="end">${L(JT.endB)}</button>` : ""}${nx ? `<button data-w="stop-${nx}">${L(T.nexts)} ${S.lang === 1 ? "" : nx}</button>` : ""}<button data-w="">${L(T.close)}</button></div>`;
   D.onclick = e => { const b = e.target.closest("[data-w]"); if (e.target === D || b) { D.close(); if (b && b.dataset.w) location.hash = b.dataset.w; } };
   D.showModal();
 }
@@ -459,9 +459,14 @@ function openCoach() {
   D.showModal();
 }
 if (window.speechSynthesis) speechSynthesis.getVoices();
-render();
-sync();
+/* The page shows at once. A returning learner's own stops follow, then the next one on a quiet moment. */
+render(true);
+Promise.all(OPEN.filter(n => { const s = S.stops[n]; return !STOPS[n] && s && (s.choice != null || s.act != null || s.punched || (s.sort || []).length); }).map(need)).then(r => {
+  if (r.length && !cur && !/^(further|mentor|together|about)$/.test(location.hash.slice(1)) && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) render();
+  sync();
+  const nx = OPEN.find(n => !st(n).punched && !STOPS[n]); if (nx) setTimeout(need, 2500, nx);
+});
 }
 
 /* Keeps a copy on the phone, so that the site opens without a network after the first visit. */
-if ("serviceWorker" in navigator && /github\.io$|^127\.0\.0\.1$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && /github\.io$|^127\.0\.0\.1$/.test(location.hostname)) addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("sw.js").catch(() => {}), 4000)); // after the first page, so that it does not slow it

@@ -18,6 +18,8 @@ Your students' records go only to your own Sheet. Never put a class code or a st
 - `stop1.js` to `stop15.js`: one file per stop. Every student text is `[English, Tamil, Thanglish]`. `kural` holds the verse and its meaning.
 - `world.js`: the village drawing. `agent.js`: words for missions, suggestions and "Talk to a person".
 - `topics.js`: Saarathi's further topics and replies.
+- `pages.js`: "Together in class" and "About". `end.js`: Journey's end, the letter and the keepsake.
+- Stops and these pages load only when opened (`file()` in `app.js`).
 - `circle.js`: the 15-minute online circle plans, shown on the mentor page.
 - `mentor.js`: the mentor page (`#mentor`, by link only): ready messages for a class group, by stop.
 - `further.js`: the "Ask further" page (`#further`). `askFurther` in `config.js` sets who sees it.

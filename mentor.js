@@ -47,8 +47,8 @@ function mentor() {
 <h2 style="margin-top:28px"><label for="me-o">${L(MP.out)}</label></h2><p class="small">${L(MP.edit)} ${L(MP.lang)}</p><textarea id="me-o" rows="14"></textarea>
 <div class="row"><button class="go" data-mw>${L(MP.wa)}</button><button data-mc>${L(FU.copy)}</button></div><p id="me-m" role="status"></p></div></section>${circleBox()}`;
 }
-const mentorFill = () => { const o = APP.$("#me-o"); if (o) { o.value = mentorMsg(); APP.$("#me-m").textContent = ""; circleFill(); } };
-document.addEventListener("change", e => { if (e.target.id === "me-n") { MS.n = +e.target.value; mentorFill(); } });
+const mentorFill = () => { const o = APP.$("#me-o"); if (o && !STOPS[MS.n]) return void APP.need(MS.n).then(ok => ok && mentorFill()); if (o) { o.value = mentorMsg(); APP.$("#me-m").textContent = ""; circleFill(); } };
+document.addEventListener("change", e => { if (e.target.id === "me-n") { MS.n = +e.target.value; APP.need(MS.n).then(mentorFill); } });
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const o = APP.$("#me-o");

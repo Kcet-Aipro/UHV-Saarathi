@@ -12,7 +12,7 @@ const FU = {
     [["Questions about an invented person", "கற்பனை மனிதர் ஒருவரைப் பற்றிய கேள்விகள்", "ஒரு கற்பனை person பத்தி questions"], "Invent a college student in Tamil Nadu who faces a choice connected with this idea. Tell the story in six short lines. Then ask me three questions about that student, one at a time, and wait for my answer each time. Keep the conversation about the invented student, not about me."],
     [["Fair doubts about this proposal", "இந்த முன்மொழிவு பற்றிய நியாயமான ஐயங்கள்", "இந்த proposal பத்தி நியாயமான doubts"], "What could a thoughtful person doubt in this idea? Give three fair doubts, and for each one the best answer that its supporters might give. Do not decide for me who is right."]
   ],
-  out: ["Your prompt", "உங்கள் கேள்வி", "உங்க prompt"], copy: ["Copy", "நகலெடு", "Copy"], ok: ["Copied. Now open your AI app and paste it.", "நகலெடுக்கப்பட்டது. இப்போது உங்கள் AI செயலியைத் திறந்து ஒட்டுங்கள்.", "Copy ஆச்சு. இப்போ உங்க AI app-ஐ open பண்ணி paste பண்ணுங்க."], no: ["Could not copy. Press and hold the text, then choose Copy.", "நகலெடுக்க முடியவில்லை. உரையை அழுத்திப் பிடித்து, Copy என்பதைத் தேர்ந்தெடுங்கள்.", "Copy ஆகல. Text-ஐ அழுத்திப் பிடிச்சு, Copy choose பண்ணுங்க."],
+  out: ["Your prompt", "உங்கள் கேள்வி", "உங்க prompt"], copy: ["Copy", "நகலெடு", "Copy"], ok: ["Copied. Now open your AI app and paste it.", "நகலெடுக்கப்பட்டது. இப்போது உங்கள் AI செயலியைத் திறந்து ஒட்டுங்கள்.", "Copy ஆச்சு. இப்போ உங்க AI app-ஐ open பண்ணி paste பண்ணுங்க."], copied: ["Copied.", "நகலெடுக்கப்பட்டது.", "Copy ஆச்சு."], no: ["Could not copy. Press and hold the text, then choose Copy.", "நகலெடுக்க முடியவில்லை. உரையை அழுத்திப் பிடித்து, Copy என்பதைத் தேர்ந்தெடுங்கள்.", "Copy ஆகல. Text-ஐ அழுத்திப் பிடிச்சு, Copy choose பண்ணுங்க."],
   open: ["Open an app (new tab, uses mobile data)", "செயலியைத் திறக்க (புதிய பக்கம், மொபைல் டேட்டா செலவாகும்)", "App-ஐ open பண்ண (new tab, mobile data ஆகும்)"],
   age: ["Claude is for people aged 18 or above. Below 18, ChatGPT needs a parent's permission. Each app has its own rules, so check them first.", "Claude 18 வயது நிரம்பியவர்களுக்கு மட்டும். 18 வயதுக்குக் கீழ் உள்ளவர்கள் ChatGPT பயன்படுத்தப் பெற்றோர் அனுமதி வேண்டும். ஒவ்வொரு செயலிக்கும் தனி விதிகள் உண்டு, முதலில் பாருங்கள்.", "Claude 18 வயசு ஆனவங்களுக்கு மட்டும். 18-க்கு கீழ இருந்தா, ChatGPT-க்கு parents permission வேணும். ஒவ்வொரு app-க்கும் தனி rules இருக்கு, first பாருங்க."],
   rt: ["Before you paste", "ஒட்டும் முன்", "Paste பண்றதுக்கு முன்னாடி"],
@@ -49,8 +49,8 @@ function copyText(o, say) {
   const old = () => { o.focus(); o.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (x) { } say(ok); };
   navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(o.value).then(() => say(true), old) : old();
 }
-const furtherFill = () => { const o = APP.$("#fu-o"); if (o) { o.value = furtherPrompt(); APP.$("#fu-m").textContent = ""; } };
-document.addEventListener("change", e => { if (e.target.id === "fu-n") { FS.n = +e.target.value; furtherFill(); } });
+const furtherFill = () => { const o = APP.$("#fu-o"); if (o && !STOPS[FS.n]) return void APP.need(FS.n).then(ok => ok && furtherFill()); if (o) { o.value = furtherPrompt(); APP.$("#fu-m").textContent = ""; } };
+document.addEventListener("change", e => { if (e.target.id === "fu-n") { FS.n = +e.target.value; APP.need(FS.n).then(furtherFill); } });
 document.addEventListener("click", e => {
   const l = e.target.closest("[data-fn]"); if (l) FS.n = +l.dataset.fn;
   const b = e.target.closest("button"); if (!b) return;
