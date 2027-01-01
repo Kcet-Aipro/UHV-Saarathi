@@ -108,23 +108,24 @@ const tapStory = (n, d, s) => {
 ${x < all ? `<div class="row tap"><button class="go" data-more="1">${L(JT.more)}</button><span class="dots" aria-hidden="true">${d.story.map((_, i) => `<i class="${i < x ? "on" : ""}"></i>`).join("")}</span></div><div class="row"><button data-more="all">${L(JT.all)}</button>${listen}</div>`
     : `${listen}<h2 style="margin-top:26px">${L(d.ask)}</h2><div class="stack3">${d.choices.map((c, i) => `<button data-choice="${i}" aria-pressed="${s.choice === i}">${L(c[0])}</button>`).join("")}</div>${s.choice != null ? `<div class="next" role="status"><h3>${L(JT.then)}</h3>${d.then[s.choice].map(bubble).join("")}</div>${say(L(d.choices[s.choice][1]))}` : ""}`}`;
 };
-const mineBox = (d, s) => `<h2>${L(JT.mine)}</h2><div class="life"><p class="narr">${L(d.mine.s)}</p><p><b>${L(d.mine.q)}</b></p><div class="stack3">${d.mine.o.map((o, i) => `<button data-mine="${i}" aria-pressed="${s.mine === i}">${L(o[0])}</button>`).join("")}</div>${s.mine != null ? `<div role="status">${say(L(d.mine.o[s.mine][1]))}</div>` : ""}</div><h2 style="margin-top:30px">${L(JT.act)}</h2>`;
+const mineBox = (d, s) => `<h2>${L(JT.mine)}</h2><div class="life"><p class="narr">${L(d.mine.s)}</p><p><b>${L(d.mine.q)}</b></p><div class="stack3">${d.mine.o.map((o, i) => `<button data-mine="${i}" aria-pressed="${s.mine === i}">${L(o[0])}</button>`).join("")}</div>${s.mine != null ? `<div role="status">${say(L(d.mine.o[s.mine][1]))}<p class="small">${L(JT.prop)}</p></div>` : ""}${d.mine.note ? `<p class="why">${L(d.mine.note).replace(/\b(112|181|14446)\b/g, '<a href="tel:$1">$1</a>')}</p><p><button data-human>${L(X.person)}</button></p>` : ""}</div><h2 style="margin-top:30px">${L(JT.act)}</h2>`;
 /* ---- Crossroads ---- */
 const crossOf = (g, w) => (((S.cross = S.cross || {})[g] = S.cross[g] || {})[w] = S.cross[g][w] || []);
-const crossOpen = () => crossOf(1, "b").length || window.UHV_PREVIEW || [1, 2, 3, 4].every(n => st(n).punched);
+const crossOpen = g => crossOf(g, "b").length || window.UHV_PREVIEW || GROUP[g].every(n => st(n).punched);
 const crossLv = (g, w) => { const v = crossOf(g, w), q = CROSS[g][w].q; return q.every((x, i) => v[i] === x[2]) ? 2 : v[0] === q[0][2] ? 1 : 0; };
 const crossBox = (g, w) => {
   const X1 = CROSS[g][w], v = crossOf(g, w), i = v.length, end = i >= X1.q.length;
   const top = `<h2>${L(JT.cross)} <span class="small">${L(w === "a" ? JT.before : JT.after)}</span></h2>`;
-  if (end) return `<div class="cross">${top}${say(L(JT.lv[crossLv(g, w)]))}${X1.q.map((x, k) => `<h3>${L(x[0])}</h3><p>${v[k] === x[2] ? "✓ " : ""}${L(x[1][v[k]])}</p><p class="why">${v[k] === x[2] ? "" : `<b>${L(JT.seen)}:</b> ${L(x[1][x[2]])}<br>`}${L(x[3])}</p>`).join("")}<p><b>${L(JT.tried)}: ${[1, 2, 3, 4].filter(n => st(n).told === 0 || st(n).told === 1).length}</b></p></div>`;
-  return `<div class="cross">${top}${i ? "" : `<p class="small">${L(JT.hint)}</p>`}<p class="narr" data-read>${L(X1.s)}</p><p class="small">${i + 1} / ${X1.q.length}</p><h3>${L(X1.q[i][0])}</h3><div class="stack3">${X1.q[i][1].map((o, j) => `<button data-cross="${g}${w}" data-v="${j}">${L(o)}</button>`).join("")}</div></div>`;
+  if (end) return `<div class="cross" id="cross-${g}${w}">${top}${say(L(jt(g, "lv")[crossLv(g, w)]))}${X1.q.map((x, k) => `<h3>${L(x[0])}</h3><p>${v[k] === x[2] ? "✓ " : ""}${L(x[1][v[k]])}</p><p class="why">${v[k] === x[2] ? "" : `<b>${L(JT.seen)}:</b> ${L(x[1][x[2]])}<br>`}${L(x[3])}</p>`).join("")}<p><b>${L(jt(g, "tried"))}: ${GROUP[g].filter(n => st(n).told === 0 || st(n).told === 1).length}</b></p></div>`;
+  return `<div class="cross" id="cross-${g}${w}">${top}${i ? "" : `<p class="small">${L(JT.hint)}</p>`}<p class="narr" data-read>${L(X1.s)}</p><p class="small">${i + 1} / ${X1.q.length}</p><h3>${L(X1.q[i][0])}</h3><div class="stack3">${X1.q[i][1].map((o, j) => `<button data-cross="${g}${w}" data-v="${j}">${L(o)}</button>`).join("")}</div></div>`;
 };
 const story = (n, d, s) => d.then ? tapStory(n, d, s) : `<div data-read>${d.story.map(([w, t]) => w ? `<div class="talk">${head(w)}<div><b>${L(NM[w])}</b>${L(t)}</div></div>` : `<p class="narr">${L(t)}</p>`).join("")}</div>${listen}
 <h2 style="margin-top:30px">${L(d.ask)}</h2><div class="stack3">${d.choices.map((c, i) => `<button data-choice="${i}" aria-pressed="${s.choice === i}">${L(c[0])}</button>`).join("")}</div>${s.choice != null ? say(L(d.choices[s.choice][1])) : ""}`;
 const inside = (n, d, s) => {
   const i = s.sort.length;
-  if (n === 1 && d.then && crossOf(1, "a").length < 3 && !i) return crossBox(1, "a");
-  if (i < d.sort.length) return `${i ? "" : (n === 1 && d.then ? `<p class="why" role="status">${L(JT.kept)}</p>` : "") + say(L(T.kIn), HELPER)}<h2>${L(T.sortq)}</h2><p class="small">${i + 1} / ${d.sort.length}. ${L(T.priv)}</p><div class="card"><p data-read>${L(d.sort[i])}</p><div class="stack3">${T.piles.map((p, j) => `<button data-pile="${j}">${L(p)}</button>`).join("")}</div>${listen}</div>`;
+  const g = gOf(n), first = CROSS[g] && GROUP[g][0] === n;
+  if (first && crossOf(g, "a").length < 3 && !i) return crossBox(g, "a");
+  if (i < d.sort.length) return `${i ? "" : (first ? `<p class="why" role="status">${L(jt(g, "kept"))}</p>` : "") + say(L(T.kIn), HELPER)}<h2>${L(T.sortq)}</h2><p class="small">${i + 1} / ${d.sort.length}. ${L(T.priv)}</p><div class="card"><p data-read>${L(d.sort[i])}</p><div class="stack3">${T.piles.map((p, j) => `<button data-pile="${j}">${L(p)}</button>`).join("")}</div>${listen}</div>`;
   return `<div class="cols">${T.piles.map((p, j) => `<div><h3>${L(p)}</h3>${d.sort.filter((_, x) => s.sort[x] === j).map(t => `<p>${L(t)}</p>`).join("") || "<p>–</p>"}</div>`).join("")}</div>${say(L(T.sortEnd) + (s.sort.includes(1) ? "<br><br>" + L(T.sortGo) : ""), HELPER)}<button data-again>${L(T.again)}</button>`;
 };
 const idea = (n, d, s) => `<div data-read>${d.idea.map(p => `<p class="narr">${L(p)}</p>`).join("")}</div>${listen}<div class="toy"><h3>${L(d.toyT)}</h3><div id="toy" style="margin-top:14px">${toys[d.toy](d, s)}</div></div><h2>${L(T.words)}</h2><dl>${d.words.map(([e, t, m]) => `<div><dt>${e} <span lang="ta">${t}</span></dt><dd>${L(m)}</dd></div>`).join("")}</dl>`;
@@ -208,7 +209,7 @@ const live = (n, d, s) => {
 <h2 style="margin-top:30px"><label for="note-${n}">${L(T.noteT)}</label></h2><p class="small">${L(T.priv)}</p><textarea id="note-${n}" rows="4" data-note placeholder="${L(T.noteP)}"></textarea><div id="nh"></div>
 ${say(`<b>${L(T.circT)}.</b> ${L(d.circle)}`, HELPER)}
 <div class="row">${s.punched && C.askFurther === "all" ? `<a class="btn" href="#further" data-fn="${n}">${L(FU.t)}</a>` : ""}${s.punched ? `<b>${L(T.done)}</b>` : `<button class="go" data-punch ${miss.length ? "disabled" : ""}>${L(T.punch)}</button>`}${isOpen(n + 1) ? `<a class="btn" href="#stop-${n + 1}">${L(T.nexts)} ${S.lang === 1 ? "" : n + 1}</a>` : `<a class="btn" href="#tickets">${L(T.passT)}</a>`}</div>${miss.length ? `<p class="small">${L(T.need)} ${miss.join(", ")}</p>` : ""}
-${n < 5 && s.punched && crossOpen() ? crossBox(1, "b") : ""}<h2 style="margin-top:34px">${L(T.vidT)}</h2><p class="small">${L(T.vidN)}</p><ul class="vids">${d.videos.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener"><b>${v.t}</b></a><br><span class="small">${v.by}</span><p>${L(v.d)}</p></li>`).join("")}</ul>
+${CROSS[gOf(n)] && s.punched && crossOpen(gOf(n)) ? crossBox(gOf(n), "b") : ""}<h2 style="margin-top:34px">${L(T.vidT)}</h2><p class="small">${L(T.vidN)}</p><ul class="vids">${d.videos.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener"><b>${v.t}</b></a><br><span class="small">${v.by}</span><p>${L(v.d)}</p></li>`).join("")}</ul>
 <p class="small">Story and activities are original. Influence: ${d.credit}, UHV Foundation and AICTE (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>).</p>`;
 };
 const school = () => S.me && S.me.reg.length < 12;
@@ -221,7 +222,7 @@ ${S.err === "code" ? `<form id="cf" novalidate><p><label for="jc">${L(T.newC)}</
 function tickets() {
   const sc = (k, t) => `<div><h3>${L(t)}</h3>${C.selfCheck.map((q, i) => `<div class="scale"><div>${L(q)}</div><div class="row">${[1, 2, 3, 4, 5].map(v => `<button data-me="${k}" data-i="${i}" data-v="${v}" aria-pressed="${S[k][i] === v}">${v}</button>`).join("")}</div></div>`).join("")}</div>`;
   return `<section class="band soft"><div class="in"><h1>${L(T.passT)}</h1><p>${L(T.passS)}</p><div class="tix">${OPEN.map(n => { const y = st(n).punched; return `<a href="#stop-${n}" style="text-decoration:none" class="tik ${y ? "yes" : "no"}"><b>${n}. ${L(C.stops[n - 1].t)}</b>${y ? L(T.got) + ", " + y : L(T.notyet)}</a>`; }).join("")}</div></div></section>
-<section class="band"><div class="in"><h2>${L(T.meT)}</h2><p>${L(T.meS)} ${L(T.selfP)}</p><div class="cols">${sc("pre", T.pre)}${sc("post", T.post)}</div></div></section><section class="band soft"><div class="in">${crossOpen() ? crossBox(1, "b") : `<h2>${L(JT.cross)}</h2><p>${L(JT.wait)}</p>`}</div></section><section class="band sea" id="join"><div class="in">${joinBox()}</div></section>`;
+<section class="band"><div class="in"><h2>${L(T.meT)}</h2><p>${L(T.meS)} ${L(T.selfP)}</p><div class="cols">${sc("pre", T.pre)}${sc("post", T.post)}</div></div></section><section class="band soft"><div class="in">${Object.keys(CROSS).map(g => crossOpen(g) ? crossBox(g, "b") : `<div class="cross"><h2>${L(JT.cross)}</h2><p>${L(jt(g, "wait"))}</p></div>`).join("")}</div></section><section class="band sea" id="join"><div class="in">${joinBox()}</div></section>`;
 }
 const tbl = (h, rows) => `<table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ` data-l="${h[i]}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 function together() {
@@ -242,21 +243,22 @@ function together() {
 }
 function about() {
   return `<section class="band soft"><div class="in"><h1>${L(T.about)}</h1><p>A self-paced journey in Universal Human Values for college students and anyone who wishes to explore, about 20 minutes a stop, at your own pace.</p></div></section>
-<section class="band"><div class="in"><h2>Objectives and outcomes</h2>${tbl(["Objective", "The learner can", "Stops", "Evidence"], [["Explore oneself", "Tell natural acceptance from outside influence", "1 to 4", "Crossroads before and after, small actions tried, start and end self-check"], ["Harmony in myself", "Separate the needs of self and body, and plan for health", "5 to 7", "Small actions tried, stop checks, self-check"], ["Harmony in the family", "Respond instead of reacting, with trust and respect", "8 to 11", "Small actions tried, stop checks, self-check"], ["Society and nature", "State a personal role and act on it once", "12 to 15", "Small actions tried, stop checks, self-check"]])}
+<section class="band"><div class="in"><h2>Objectives and outcomes</h2>${tbl(["Objective", "The learner can", "Stops", "Evidence"], [["Explore oneself", "Tell natural acceptance from outside influence", "1 to 4", "Crossroads before and after, small actions tried, start and end self-check"], ["Harmony in myself", "Separate the needs of self and body, and plan for health", "5 to 7", "Small actions tried, stop checks, self-check"], ["Harmony in the family", "Respond instead of reacting, with trust and respect", "8 to 11", "Crossroads before and after, small actions tried, self-check"], ["Society and nature", "State a personal role and act on it once", "12 to 15", "Crossroads before and after, small actions tried, self-check"]])}
 <p class="small">Outcomes are drafted for this course by the faculty team.</p></div></section>
 <section class="band sea"><div class="in"><h2>Credits</h2><p>The stories, activities, drawings and wording on this site are original. The sequence of topics and the central proposals are influenced by the UHV-I material prepared by NC-UHV, AICTE with UHV Foundation (<a href="https://uhv.org.in/" target="_blank" rel="noopener">uhv.org.in</a>), and by "A Foundation Course in Human Values and Professional Ethics" and its Teachers' Manual. This is not an official UHV Foundation or AICTE site.</p>
 <h2 style="margin-top:26px">Bring this to your college</h2><p>Anyone may learn here without joining. A college can add its own name, counsellor number and tracking sheet, so its students' records stay with that college. The steps are in the README of the site's GitHub repository.</p><h2 style="margin-top:26px">Is Saarathi an AI?</h2><p>Saarathi works on your phone with fixed rules and replies written beforehand. He remembers your journey only in this browser, and he sends nothing to any AI service.</p><h2 style="margin-top:26px">Privacy and help</h2><p>Your story choices, sorting answers and notes are stored only in this browser and are never sent. If you join your class, your teacher receives your register number, class, stops completed, first-try check scores, self-check scores and language. On a shared phone, sign out from My tickets to clear everything.</p><p>Need to talk to someone? Tele-MANAS 14416, free, any hour. Emergency 112. Anti-ragging helpline 1800-180-5522.</p></div></section>`;
 }
 
 /* ---- routing and events ---- */
-window.APP = { L, C, S, $, OPEN, openPerson }; // what further.js needs
+window.APP = { L, C, S, $, OPEN, openPerson }; // what further.js and mentor.js need
 let cur = "";
 function render(top) {
   hush();
   const h = location.hash.slice(1) || "home", m = /^stop-(\d+)$/.exec(h), n = m && isOpen(+m[1]) ? +m[1] : 0;
   document.documentElement.lang = S.lang ? "ta" : "en";
-  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : h === "further" && C.askFurther ? further() : home();
+  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : h === "further" && C.askFurther ? further() : h === "mentor" ? mentor() : home();
   if (h === "further") furtherFill();
+  if (h === "mentor") mentorFill();
   cur = n;
   $("#nav").innerHTML = [["home", T.home], ["missions", X.quests], ["tickets", T.pass], ["together", T.tog], ["about", T.about]].map(([k, t]) => `<a href="#${k}" ${h === k ? 'aria-current="page"' : ""}>${L(t)}</a>`).join("");
   [0, 1, 2].forEach(i => $("#lang-" + i).setAttribute("aria-pressed", S.lang === i));
@@ -286,7 +288,7 @@ document.addEventListener("click", e => {
   if (has("listenk")) return speak($("[data-kural]").innerText, b, true);
   if (has("me")) { S[d.me][d.i] = +d.v; clearTimeout(sync.t); sync.t = setTimeout(sync, 8000); return upd(); }
   if (has("leave")) { if (!b.armed) { b.armed = true; b.textContent = L(T.leaveQ); return; } S = { lang: S.lang, college: S.college, stops: {}, pre: [], post: [] }; save(); toast("✓"); return render(); }
-  if (has("cross")) { const v = crossOf(d.cross[0], d.cross[1]); if (v.length < 3) v.push(+d.v); save(); if (v.length === 3) sync(); render(); const c = $(".cross h3") || $("#main [role=status]"); if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); c.scrollIntoView({ block: "center" }); } return; }
+  if (has("cross")) { const v = crossOf(d.cross[0], d.cross[1]); if (v.length < 3) v.push(+d.v); save(); if (v.length === 3) sync(); render(); const c = $(`#cross-${d.cross} h3`) || $("#main [role=status]"); if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); c.scrollIntoView({ block: "center" }); } return; }
   if (!s) return;
   if (has("more")) { s.line = d.more === "all" ? 99 : (s.line || 1) + 1; upd(); const t = $(".tale").lastElementChild, m = $("[data-more]"); t.classList.add("pop"); (m || t).scrollIntoView({ block: m ? "end" : "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); if (!m) { const q = $("[data-choice]"); if (q) q.focus({ preventScroll: true }); } return; }
   if (has("mine")) { s.mine = +d.mine; return upd(); }
