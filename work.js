@@ -2,7 +2,7 @@
    Original content created at KCET. All cases are fictional. Everything stays on the phone.
    Every text is [English, Tamil, Thanglish]. To change a case, edit its entry in WB. */
 const WK = {
-  taReviewed: false,
+  taReviewed: true, // approved 2 Jan 2027
   br: ["Choose your branch", "உங்கள் துறையைத் தேர்ந்தெடுங்கள்", "உங்க branch-ஐ choose பண்ணுங்க"],
   fic: ["This case is fictional. No real company or person is meant.", "இது கற்பனை நிகழ்வு. உண்மையான நிறுவனத்தையோ நபரையோ குறிக்கவில்லை.", "இது கற்பனை case. உண்மையான company-யோ ஆளையோ குறிக்கல."],
   first: ["Choose your branch in Mission 1 first.", "முதலில் 1-ஆம் பணியில் உங்கள் துறையைத் தேர்ந்தெடுங்கள்.", "First Mission 1-ல உங்க branch-ஐ choose பண்ணுங்க."], go1: ["Go to Mission 1", "1-ஆம் பணிக்குச் செல்", "Mission 1-க்கு போ"],
