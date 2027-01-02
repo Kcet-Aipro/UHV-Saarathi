@@ -24,6 +24,7 @@ Your students' records go only to your own Sheet. Never put a class code or a st
 - `circle.js`: the 15-minute online circle plans, shown on the mentor page.
 - `mentor.js`: the mentor page (`#mentor`, by link only): ready messages for a class group, by stop.
 - `further.js`: the "Ask further" page (`#further`). `askFurther` in `config.js` sets who sees it.
+- `compass.js`: Inner Compass (`#compass`) and its first phase, Arrive (`#arrive`). `pause.js`: the daily pause (`#pause`). Both stay on the phone and send nothing to the Sheet. When their Tamil is approved, set `taReviewed: true` in each.
 - `cast.js`, `saarathi.js`: characters and Saarathi's scripted replies. `app.js`, `style.css`, `index.html`: the site.
 - `sw.js`: keeps an offline copy on the phone. Add any new file to its list.
 - `Code.gs`: the tracking Sheet's script. The site itself does not use it.
