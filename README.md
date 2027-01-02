@@ -24,7 +24,7 @@ Your students' records go only to your own Sheet. Never put a class code or a st
 - `circle.js`: the 15-minute online circle plans, shown on the mentor page.
 - `mentor.js`: the mentor page (`#mentor`, by link only): ready messages for a class group, by stop.
 - `further.js`: the "Ask further" page (`#further`). `askFurther` in `config.js` sets who sees it.
-- `compass.js`: Inner Compass (`#compass`) and its first phase, Arrive (`#arrive`). `know.js`: its second phase, Know (`#know`). `grow.js`: its third phase, Grow (`#grow`), the 21 days. `pause.js`: the daily pause (`#pause`). All stay on the phone and send nothing to the Sheet.
+- `compass.js`: Inner Compass (`#compass`) and its first phase, Arrive (`#arrive`). `know.js`: its second phase, Know (`#know`). `grow.js`: its third phase, Grow (`#grow`), the 21 days. `work.js`: its fourth phase, Work (`#work`), with one fictional case for each branch in `WB`. `pause.js`: the daily pause (`#pause`). All stay on the phone and send nothing to the Sheet.
 - `cast.js`, `saarathi.js`: characters and Saarathi's scripted replies. `app.js`, `style.css`, `index.html`: the site.
 - `sw.js`: keeps an offline copy on the phone. Add any new file to its list.
 - `Code.gs`: the tracking Sheet's script. The site itself does not use it.
