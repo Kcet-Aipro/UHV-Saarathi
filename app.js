@@ -472,7 +472,8 @@ function openCoach() {
   D.onclick = e => { const b = e.target.closest("button"); if (e.target === D || (b && "x" in b.dataset)) return D.close(); if (b && b.dataset.c) { const c = COACH[b.dataset.c]; add(L(c.q), "me"); reply(L(c.a)); rel(+b.dataset.c); } else if (b && b.dataset.k) { add(b.textContent, "me"); (b.dataset.k === "c" ? circle : memory)(); } };
   D.querySelector("form").onsubmit = e => {
     e.preventDefault(); const i = $("#cq"), q = i.value.trim(); if (!q) return; i.value = ""; add(q, "me");
-    if (HELP_RE.test(q)) return reply(helpText());
+    if (HELP_RE.test(q)) return reply(helpText()); // first: the writer may be the one in danger
+    if (HELP_OTHER.test(q)) { reply(L(HELP_FRIEND)); return acts([person]); }
     const c = [...COACH].reverse().find(c => c.re.test(q)); reply(L(c ? c.a : COACH_NO)); if (c) rel(COACH.indexOf(c)); if (!c || !(c.go || []).includes("p")) acts([person]); // a person is one tap away after every typed message
   };
   D.showModal();
