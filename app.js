@@ -39,7 +39,7 @@ const T = {
   passT: ["My tickets", "என் பயணச்சீட்டுகள்", "என் tickets"], passS: ["One ticket for each stop you explore. No marks, no ranks.", "ஆராயும் ஒவ்வொரு நிறுத்தத்துக்கும் ஒரு சீட்டு. மதிப்பெண் இல்லை, தரவரிசை இல்லை.", "Explore பண்ற ஒவ்வொரு stop-க்கும் ஒரு ticket. Marks இல்ல, rank இல்ல."], got: ["Explored", "ஆராய்ந்தேன்", "Explored"], notyet: ["Waiting for you", "உங்களுக்காகக் காத்திருக்கிறது", "உங்களுக்காக waiting"],
   meT: ["Where am I now?", "நான் இப்போது எங்கே?", "நான் இப்போ எங்க?"], meS: ["Answer once before you begin and once at the end. 1 means rarely, 5 means almost always.", "தொடங்கும் முன் ஒரு முறையும், முடிவில் ஒரு முறையும் பதிலளியுங்கள். 1 என்றால் அரிதாக, 5 என்றால் பெரும்பாலும்.", "Start-க்கு முன்னாடி ஒரு தடவை, end-ல ஒரு தடவை answer பண்ணுங்க. 1-ன்னா rare, 5-ன்னா mostly."], pre: ["Before I begin", "தொடங்கும் முன்", "Start-க்கு முன்னாடி"], post: ["At the end", "முடிவில்", "End-ல"],
   selfP: ["If you join your class below, your teacher receives these scores. Your first set of start scores is the one that counts.", "கீழே வகுப்பில் இணைந்தால், இந்த மதிப்பெண்கள் ஆசிரியருக்குச் செல்லும். தொடக்கத்தில் நீங்கள் முதலில் தரும் பதில்களே கணக்கில் கொள்ளப்படும்.", "கீழ class-ல join பண்ணா, இந்த scores teacher-க்கு போகும். Start-ல first குடுக்கிற answers தான் count ஆகும்."],
-  joinT: ["Join my class", "என் வகுப்பில் இணைய", "என் class-ல join"], joinS: ["Your teacher will see: your register number, class, stops completed, first-try check scores, your self-check scores, the step you reached at Crossroads, at which stops you tried a small action, and your language. Your teacher will not see your Crossroads answers, which actions you chose, your story choices, sorting, notes or chat with Saarathi. Joining is your choice.", "ஆசிரியர் பார்ப்பது: உங்கள் பதிவு எண், வகுப்பு, முடித்த நிறுத்தங்கள், முதல் முயற்சி மதிப்பெண், சுய மதிப்பீடு, நாற்சந்தியில் நீங்கள் எட்டிய படி, எந்த நிறுத்தங்களில் சிறு செயலை முயன்றீர்கள் என்பது, மொழி. ஆசிரியர் பார்க்காதது: நாற்சந்தியில் உங்கள் விடைகள், நீங்கள் தேர்ந்த செயல் எது என்பது, கதையில் உங்கள் தேர்வு, பிரித்த பதில்கள், குறிப்புகள், சாரதியுடன் பேசியது. இணைவது உங்கள் விருப்பம்.", "Teacher பார்க்கிறது: உங்க register number, class, முடிச்ச stops, first-try check score, self-check scores, Crossroads-ல நீங்க reach பண்ண step, எந்த stops-ல சின்ன action try பண்ணீங்கன்னு, language. Teacher பார்க்காதது: Crossroads-ல உங்க answers, நீங்க choose பண்ண action எதுன்னு, கதைல உங்க choice, sorting, notes, Saarathi chat. Join பண்றது உங்க விருப்பம்."],
+  joinT: ["Join my class", "என் வகுப்பில் இணைய", "என் class-ல join"], joinS: ["Your teacher will see: your register number, class, stops completed, first-try check scores, your self-check scores, the step you reached at Crossroads, at which stops you tried a small action, which Inner Compass missions you completed, and your language. Your teacher will not see anything you write or choose in Inner Compass, your Crossroads answers, which actions you chose, your story choices, sorting, notes or chat with Saarathi. Joining is your choice.", "ஆசிரியர் பார்ப்பது: உங்கள் பதிவு எண், வகுப்பு, முடித்த நிறுத்தங்கள், முதல் முயற்சி மதிப்பெண், சுய மதிப்பீடு, நாற்சந்தியில் நீங்கள் எட்டிய படி, எந்த நிறுத்தங்களில் சிறு செயலை முயன்றீர்கள் என்பது, உள் திசைகாட்டியில் முடித்த பணிகள், மொழி. ஆசிரியர் பார்க்காதது: உள் திசைகாட்டியில் நீங்கள் எழுதுவதும் தேர்ந்தெடுப்பதும், நாற்சந்தியில் உங்கள் விடைகள், நீங்கள் தேர்ந்த செயல் எது என்பது, கதையில் உங்கள் தேர்வு, பிரித்த பதில்கள், குறிப்புகள், சாரதியுடன் பேசியது. இணைவது உங்கள் விருப்பம்.", "Teacher பார்க்கிறது: உங்க register number, class, முடிச்ச stops, first-try check score, self-check scores, Crossroads-ல நீங்க reach பண்ண step, எந்த stops-ல சின்ன action try பண்ணீங்கன்னு, Inner Compass-ல முடிச்ச missions, language. Teacher பார்க்காதது: Inner Compass-ல நீங்க எழுதுறதும் choose பண்றதும், Crossroads-ல உங்க answers, நீங்க choose பண்ண action எதுன்னு, கதைல உங்க choice, sorting, notes, Saarathi chat. Join பண்றது உங்க விருப்பம்."],
   regL: ["Your number", "உங்கள் எண்", "உங்க number"],
   regH: ["Type your 12-digit register number. First-year students who do not have it yet can type the number on their Plus Two mark sheet: for the Tamil Nadu board, the 10-digit Permanent Register Number; for other boards, the exam roll number.", "உங்கள் 12 இலக்கப் பதிவு எண்ணை எழுதுங்கள். அது இன்னும் வராத முதலாமாண்டு மாணவர்கள், பிளஸ் டூ மதிப்பெண் சான்றிதழில் உள்ள எண்ணை எழுதலாம்: தமிழ்நாடு வாரியம் என்றால் 10 இலக்க நிரந்தரப் பதிவு எண்; மற்ற வாரியங்கள் என்றால் தேர்வு எண்.", "உங்க 12 digit register number-ஐ type பண்ணுங்க. அது இன்னும் வராத first year students, Plus Two mark sheet-ல இருக்கற number-ஐ type பண்ணலாம்: Tamil Nadu board-னா 10 digit Permanent Register Number; மத்த boards-னா exam roll number."],
   regP: ["Your school number is not saved in your teacher's Sheet. Only its last 4 digits are shown there. It stays on this phone until you link your register number.", "உங்கள் பள்ளி எண் ஆசிரியரின் Sheet-இல் சேமிக்கப்படாது. அங்கு கடைசி 4 இலக்கங்கள் மட்டும் தெரியும். பதிவு எண்ணை இணைக்கும் வரை அது இந்தக் கைபேசியில் இருக்கும்.", "உங்க school number teacher-ஓட Sheet-ல save ஆகாது. அங்க last 4 digits மட்டும் தெரியும். Register number-ஐ link பண்ற வரைக்கும் அது இந்த phone-ல இருக்கும்."],
@@ -293,6 +293,7 @@ const noteHelp = t => { $("#nh").innerHTML = HELP_RE.test(t.value) ? helpBox() :
 const upd = () => { save(); const f = document.activeElement, sel = f && f.dataset && Object.entries(f.dataset).map(([k, v]) => `[data-${k}="${v}"]`).join(""); render(); if (sel) { const e = $("#main " + sel); if (e) e.focus({ preventScroll: true }); } };
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (["cx", "kn", "gr", "wk", "gv"].some(k => b.dataset[k] === "fin")) setTimeout(sync, 400); // a mission was completed
   const d = b.dataset, s = cur ? st(cur) : null, has = k => k in d;
   if (b.id === "again") return render(true);
   if (b.id.startsWith("lang-")) { S.lang = +b.id.slice(5); save(); return render(); }
@@ -358,6 +359,8 @@ function pending() {
   OPEN.forEach(n => { const s = st(n), f = s.first || s.check; if (s.punched && STOPS[n] && !sent.includes("stop" + n)) out.push({ key: "stop" + n, k: "stop", n, max: STOPS[n].check.length, score: STOPS[n].check.filter((q, i) => f[i] === q[2]).length }); });
   Object.keys(CROSS).forEach(g => ["a", "b"].forEach(w => { const key = "x" + g + w; if (crossOf(g, w).length >= CROSS[g][w].q.length && !sent.includes(key)) out.push({ key, k: "cross", g: +g, w, level: crossLv(g, w) }); }));
   OPEN.forEach(n => { const t = st(n).told; if ((t === 0 || t === 1) && !sent.includes("t" + n)) out.push({ key: "t" + n, k: "tried", n }); });
+  /* Inner Compass: only "mission completed". A college whose script is older than version 4 would lose these, so they wait and are tried again the next day. */
+  if (S.cx && S.old !== new Date().toDateString()) ["a", "k", "g", "w", "v"].forEach((c, i) => ((S.cx[c] || {}).done || []).forEach((y, m) => { const key = "p" + (i + 1) + (m + 1); if (y && m < 4 && !sent.includes(key)) out.push({ key, k: "phase", p: i + 1, m: m + 1 }); }));
   ["pre", "post"].forEach(k => { const v = [0, 1, 2, 3, 4].map(i => S[k][i]); if (v.every(Boolean) && !(k === "pre" ? sent.some(x => x.startsWith("pre")) : sent.includes(k + v.join("")))) out.push({ key: k + v.join(""), k, v }); });
   return out;
 }
@@ -377,13 +380,15 @@ async function post(me, more, tries = 1) {
     await nap(1500 * i + Math.random() * 3500);
   }
 }
+/* What may be marked as sent after a good answer j. */
+const gone = (items, j) => { const ok = j.v >= 4 || !items.some(i => i.k === "phase"); S.old = ok ? "" : new Date().toDateString(); return items.filter(i => ok || i.k !== "phase").map(i => i.key); };
 const bare = items => ({ items: items.map(({ key, ...x }) => x) });
 async function sync() {
   if (!S.me || sync.busy) return;
   const items = pending(); if (!items.length) return;
-  sync.busy = true; const me = S.me, e = (await post(me, bare(items), 3)).error || ""; sync.busy = false;
+  sync.busy = true; const me = S.me, j = await post(me, bare(items), 3), e = j.error || ""; sync.busy = false;
   if (S.me !== me) return;
-  if (!e) S.sent = (S.sent || []).concat(items.map(i => i.key));
+  if (!e) S.sent = (S.sent || []).concat(gone(items, j));
   S.err = e === "net" || e === "busy" ? "" : e; save();
   if (location.hash === "#tickets" && !$("#main").contains(document.activeElement)) render();
 }
@@ -394,11 +399,11 @@ document.addEventListener("submit", async e => {
   const m = $("#je"), say = (t, x) => { m.textContent = L(t); if (x) x.focus(); }, b = f.querySelector("button.go"), num = $("#jr") ? $("#jr").value.replace(/[\s-]/g, "") : "";
   if (b.hidden) return;
   const wait = async p => { m.textContent = L(T.wait); f.querySelectorAll("button,input").forEach(x => x.disabled = true); const j = await p; f.querySelectorAll("button,input").forEach(x => x.disabled = false); return j; };
-  const done = (me, items, t) => { S.me = me; S.err = ""; S.sent = [...new Set((id === "jf" ? [] : S.sent || []).concat(items.map(i => i.key)))]; save(); render(); $("#join").scrollIntoView(); if (t) toast(L(t)); };
+  const done = (me, items, t, j) => { S.me = me; S.err = ""; S.sent = [...new Set((id === "jf" ? [] : S.sent || []).concat(gone(items, j)))]; save(); render(); $("#join").scrollIntoView(); if (t) toast(L(t)); };
   if (id !== "lf" && !$("#jc").value.trim()) return say(T.err.code, $("#jc"));
   if (id === "cf") {
     const me = { ...S.me, code: $("#jc").value.trim() }, items = pending(), j = await wait(post(me, bare(items), 3));
-    return j.error ? say(T.err[j.error]) : done(me, items);
+    return j.error ? say(T.err[j.error]) : done(me, items, null, j);
   }
   if (!(id === "lf" ? /^\d{12}$/ : /^(\d{6,10}|\d{12})$/).test(num)) return say(T.err.reg, $("#jr"));
   const me = id === "lf" ? S.me : { reg: num, code: $("#jc").value.trim() }, more = id === "lf" ? { link: num } : {};
@@ -412,7 +417,7 @@ document.addEventListener("submit", async e => {
   m.querySelector("[data-yes]").onclick = async () => {
     const items = pending(), j = await wait(post(me, { ...more, ...bare(items) }, 3));
     lock(false); if (j.error) return say(T.err[j.error]);
-    done(id === "lf" ? { reg: num, code: me.code } : me, items, id === "lf" ? T.linked : null);
+    done(id === "lf" ? { reg: num, code: me.code } : me, items, id === "lf" ? T.linked : null, j);
   };
 });
 addEventListener("online", sync);

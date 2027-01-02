@@ -1,5 +1,5 @@
 /* Inner Compass, phase 4: Work (#work). Needs compass.js and know.js. One ethical case for each branch.
-   Original content created at KCET. All cases are fictional. Everything stays on the phone.
+   Original content created at KCET. All cases are fictional. Answers stay on the phone.
    Every text is [English, Tamil, Thanglish]. To change a case, edit its entry in WB. */
 const WK = {
   taReviewed: true, // approved 2 Jan 2027

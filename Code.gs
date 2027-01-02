@@ -3,9 +3,9 @@
    Explorers join by themselves with their class code (Classes sheet) and register number. Nobody types a list.
    First-year students without a register number join with their school final number and link the two later.
    Stored: register number, class, stops completed, first-try check score, self-check scores, the step reached at
-   Crossroads (0 to 2), the stops where a small action was tried, language.
+   Crossroads (0 to 2), the stops where a small action was tried, the Inner Compass missions completed, language.
    Never stored: the school final number (only a scrambled key and its last 4 digits), story choices, sorting answers,
-   notes, or anything typed to Saarathi. */
+   notes, anything typed to Saarathi, or any answer, habit, letter or case choice in Inner Compass. */
 
 const STOP_NAMES = ['Who is beside me?', 'Where am I really going?', 'What holds life steady?', 'Thrill or happiness?',
   "My needs, my body's needs", 'Whose voice is in my head?', 'Caring for my body', 'Can I trust you?', 'Pause, then answer',
@@ -23,6 +23,14 @@ const SET = [
 const OBJ = [['Explore oneself', 1, 4], ['Harmony in myself', 5, 7], ['Harmony in the family', 8, 11], ['Society and nature', 12, 15]];
 const SELF = ['I can tell what I truly accept from what others push on me', 'I know what I want my studies to lead to',
   'When I am upset, I pause before I speak', 'I listen to people until they finish', 'I did one useful thing for others or nature this week'];
+/* Inner Compass: five phases of four missions. Only "completed" is received, never an answer. */
+const PHASES = [['Arrive', ['Two bags', 'Nobody is watching', 'Who do I go to?', 'Three promises']],
+  ['Know', ['Where I come alive', 'Mirror and window', 'My growing edge', 'My vision card']],
+  ['Grow', ['One seed', 'Know the signal', '21 days', 'Harvest']],
+  ['Work', ['Who stands behind my work?', 'The dilemma', 'Four questions', 'My professional line']],
+  ['Give', ['Who walked beside me?', 'Learning to listen', 'Walk beside one', 'Pass the lamp']]];
+const GROW_DAYS = 28;  // a student waiting for day 21 in Grow is not counted as stopped
+const VERSION = 4;     // the site sends Inner Compass records only to a script that answers with 4 or more
 const MIN_GROUP = 5;   // averages of the self-check appear only when at least this many students did both
 const AWAITED = 'First year, register number awaited';
 const HEAD = {
@@ -119,7 +127,7 @@ function classFor_(code, set) {
   return c === norm_(set['Class code']) ? { name: '', list: true } : null;
 }
 
-function doGet() { return out_({ ok: true, service: 'UHV tracking', version: 3 }); }
+function doGet() { return out_({ ok: true, service: 'UHV tracking', version: VERSION }); }
 
 function doPost(e) {
   let p;
@@ -138,7 +146,7 @@ function doPost(e) {
     if (!/^\d{12}$/.test(reg) || !r) return no('reg');
     group = reg_(r[2]); info = decode_(reg, set, year) || { year: '', branch: '', roll: reg.slice(9) };
   } else if (!(info = decode_(reg, set, year))) return no('reg');
-  if (p.check) return out_({ ok: true, cls: group, year: info && info.year, branch: info && info.branch, roll: info && info.roll });
+  if (p.check) return out_({ ok: true, cls: group, year: info && info.year, branch: info && info.branch, roll: info && info.roll, v: VERSION });
 
   const lang = ['English', 'Tamil', 'Thanglish'][p.lang] || 'English', lock = LockService.getScriptLock();
   try { lock.waitLock(25000); } catch (x) { return no('busy'); }
@@ -154,7 +162,7 @@ function doPost(e) {
     }
     const had = reg_(x[4]) ? reg_(x[4]).split(' ') : [], add = [], who = reg_(x[0]);
     if (isNew) add.push([now, who, 'join', '', '', '', '', '', '', '', '', lang]);
-    (Array.isArray(p.items) ? p.items.slice(0, 60) : []).forEach(function (i) {
+    (Array.isArray(p.items) ? p.items.slice(0, 100) : []).forEach(function (i) {
       if (!i) return;
       if (i.k === 'stop') {
         const n = Number(i.n), max = Number(i.max), sc = Number(i.score);
@@ -167,6 +175,9 @@ function doPost(e) {
       } else if (i.k === 'tried') {
         const n = Number(i.n);
         if (n % 1 === 0 && n >= 1 && n <= 15 && had.indexOf('t' + n) < 0) { had.push('t' + n); add.push([now, who, 'tried', n, '', '', '', '', '', '', '', lang]); }
+      } else if (i.k === 'phase') {
+        const ph = Number(i.p), m = Number(i.m), ok = [1, 2, 3, 4, 5].indexOf(ph) >= 0 && [1, 2, 3, 4].indexOf(m) >= 0, tag = 'p' + ph + m;
+        if (ok && had.indexOf(tag) < 0) { had.push(tag); add.push([now, who, 'Inner Compass: ' + PHASES[ph - 1][0], m, '', '', '', '', '', '', '', lang]); }
       } else if (i.k === 'pre' || i.k === 'post') {
         const v = Array.isArray(i.v) ? i.v.map(Number) : [], mine = had.filter(function (h) { return h.indexOf(i.k + ':') === 0; });
         const ok = v.length === 5 && v.every(function (y) { return y % 1 === 0 && y >= 1 && y <= 5; }), tag = i.k + ':' + v.join('');
@@ -177,7 +188,7 @@ function doPost(e) {
     if (isNew || add.length || link) es.getRange(isNew ? es.getLastRow() + 1 : at + 2, 1, 1, x.length).setValues([x]);
     if (add.length) { const s = ss.getSheetByName('Log'); s.getRange(s.getLastRow() + 1, 1, add.length, HEAD.Log.length).setValues(add); }
     SpreadsheetApp.flush();
-    return out_({ ok: true });
+    return out_({ ok: true, v: VERSION });
   } finally { lock.releaseLock(); }
 }
 
@@ -185,7 +196,7 @@ function doPost(e) {
 function compute_(classes, explorers, roster, log, circles, open, br, goal, quiet, now) {
   const seen = {}, st = [], named = {};
   const make = function (id, shown, name, group, joined) {
-    const s = { reg: shown, name: name, group: group, branch: /^\d{12}$/.test(id) ? br[id.slice(6, 9)] || 'Other' : AWAITED, joined: joined, stops: {}, cross: {}, tried: {}, pre: null, post: null, last: '', lang: '' };
+    const s = { reg: shown, name: name, group: group, branch: /^\d{12}$/.test(id) ? br[id.slice(6, 9)] || 'Other' : AWAITED, joined: joined, stops: {}, cross: {}, tried: {}, comp: {}, compAt: '', pre: null, post: null, last: '', lang: '' };
     seen[id] = s; st.push(s); return s;
   };
   roster.forEach(function (r) { named[reg_(r[0])] = r; });
@@ -202,6 +213,8 @@ function compute_(classes, explorers, roster, log, circles, open, br, goal, quie
     const o = String(r[2]).match(/^objective (\d) (before|after)$/), ck = o && o[1] + o[2];
     if (o && s.cross[ck] == null) s.cross[ck] = Number(r[4]);
     if (r[2] === 'tried') s.tried[r[3]] = true;
+    const ph = String(r[2]).match(/^Inner Compass: (\w+)$/);
+    if (ph) PHASES.forEach(function (x, i) { if (x[0] === ph[1]) { s.comp[(i + 1) + '' + r[3]] = true; s.compAt = r[0]; } });
     if (r[2] === 'pre' && !s.pre) s.pre = r.slice(6, 11).map(Number);
     if (r[2] === 'post') s.post = r.slice(6, 11).map(Number);
   });
@@ -284,8 +297,27 @@ function compute_(classes, explorers, roster, log, circles, open, br, goal, quie
     else if (!w.length) helpClass.push([b.b, 'Going well', 'Thank the class, and go on.']);
     else w.forEach(function (x, i) { helpClass.push([i ? '' : b.b, x[0], x[1]]); });
   });
+  /* Inner Compass. Phases are open to every year, so there is no target and no "behind". */
+  const cnt = function (s, i) { let c = 0; for (let m = 1; m <= 4; m++) if (s.comp[(i + 1) + '' + m]) c++; return c; };
+  const small = function (n) { return n > 0 && n < MIN_GROUP ? 'fewer than ' + MIN_GROUP : n; };
+  const sum = function (x) { return PHASES.map(function (p, i) { return { on: x.filter(function (s) { return cnt(s, i) > 0; }).length, all: x.filter(function (s) { return cnt(s, i) === 4; }).length }; }); };
+  st.forEach(function (s) { s.phases = PHASES.map(function (p, i) { return cnt(s, i); }); });
+  const comp = { any: inn.filter(function (s) { return s.phases.some(Boolean); }).length, every: inn.filter(function (s) { return s.phases.every(function (n) { return n === 4; }); }).length,
+    phases: sum(inn).map(function (v, i) { return [PHASES[i][0], v.on, v.all].concat([1, 2, 3, 4].map(function (m) { return inn.filter(function (s) { return s.comp[(i + 1) + '' + m]; }).length; })); }),
+    branch: branch.map(function (b) { return [b.b].concat(sum(inn.filter(function (s) { return String(s.branch || 'Not set') === b.b; })).map(function (v) { return v.all; })); }),
+    batch: batch.map(function (b) { return [b.b].concat(sum(inn.filter(function (s) { return String(s.group || 'Not set') === b.b; })).map(function (v) { return v.all; })); }), stop: [] };
+  PHASES.forEach(function (p, i) {
+    const at = {};
+    inn.forEach(function (s) {
+      const c = s.phases[i]; if (!c || c === 4) return;
+      let m = 1; while (s.comp[(i + 1) + '' + m]) m++;
+      if (now - new Date(s.compAt) < (i === 2 && m > 2 ? Math.max(quiet, GROW_DAYS) : quiet) * 864e5) return;
+      at[m] = (at[m] || 0) + 1;
+    });
+    Object.keys(at).forEach(function (m) { comp.stop.push([p[0], m + '. ' + p[1][m - 1], String(small(at[m]))]); });
+  });
   const c = circles.filter(function (r) { return r[1]; });
-  return { st: st, help: help, helpClass: helpClass, obj: obj, warn: warn, roll: roll, joined: st.filter(function (s) { return s.joined; }).length, up: st.filter(function (s) { return s.done === open; }).length,
+  return { st: st, help: help, helpClass: helpClass, comp: comp, obj: obj, warn: warn, roll: roll, joined: st.filter(function (s) { return s.joined; }).length, up: st.filter(function (s) { return s.done === open; }).length,
     pre: st.filter(function (s) { return s.pre; }).length, post: st.filter(function (s) { return s.post; }).length, both: pairs.length, shown: both.length > 0, stops: stops, self: self, branch: branch, batch: batch,
     circles: { n: c.length, min: c.reduce(function (a, r) { return a + (Number(r[3]) || 0); }, 0), present: mean(c.filter(function (r) { return r[4] !== ''; }).map(function (r) { return Number(r[4]) || 0; })) } };
 }
@@ -318,9 +350,9 @@ function refresh() {
   const pct = function (a) { return d.roll ? a / d.roll : 0; };
   const nums = []; for (let n = 1; n <= open; n++) nums.push(n);
 
-  const pr = put_('Progress', [{ head: ['Number', 'Name (only from Roster)', 'Branch', 'Class', 'Status', 'Stops done'].concat(nums.map(function (n) { return 'Stop ' + n; }), ['Start self-check', 'End self-check', 'Last activity']),
-    rows: d.st.map(function (s) { return [s.reg, s.name, s.branch, s.group, s.status, s.done].concat(nums.map(function (n) { return s.stops[n] ? 'Done' : ''; }), [s.pre ? 'Done' : '', s.post ? 'Done' : '', s.last]); }),
-    fmt: ['@', '@', '@', '@', '@', '0'].concat(nums.map(function () { return '@'; }), ['@', '@', 'dd mmm yyyy, hh:mm']) }]);
+  const pr = put_('Progress', [{ head: ['Number', 'Name (only from Roster)', 'Branch', 'Class', 'Status', 'Stops done'].concat(nums.map(function (n) { return 'Stop ' + n; }), ['Start self-check', 'End self-check', 'Last activity'], PHASES.map(function (p) { return p[0] + ' (of 4)'; })),
+    rows: d.st.map(function (s) { return [s.reg, s.name, s.branch, s.group, s.status, s.done].concat(nums.map(function (n) { return s.stops[n] ? 'Done' : ''; }), [s.pre ? 'Done' : '', s.post ? 'Done' : '', s.last], s.phases); }),
+    fmt: ['@', '@', '@', '@', '@', '0'].concat(nums.map(function () { return '@'; }), ['@', '@', 'dd mmm yyyy, hh:mm'], PHASES.map(function () { return '0'; })) }]);
   pr.s.setFrozenRows(1);
 
   const people = { head: ['Students', 'Number', 'Share of roll'], fmt: ['@', '0', '0%'], rows: [['On roll', d.roll, d.roll ? 1 : 0], ['Joined the site', d.joined, pct(d.joined)], ['Not joined yet', Math.max(0, d.roll - d.joined), Math.max(0, pct(d.roll - d.joined))], ['Up to date with open stops', d.up, pct(d.up)], ['Start self-check done', d.pre, pct(d.pre)], ['End self-check done', d.post, pct(d.post)]] };
@@ -336,13 +368,18 @@ function refresh() {
       return [o.name, String(o.n), f(o.un), f(o.ap), !o.n || o.few ? '' : Math.round(o.share * 100) + '%', !o.n ? 'No answers yet' : o.few ? 'Too early' : o.share >= goal ? 'Reached' : 'Not yet', o.tried]; }) };
   const move = { title: 'Before and after: the same students, number at "applied"', head: ['Objective', 'Answered both', 'Before', 'After'], fmt: ['@', '0', '@', '@'],
     rows: d.obj.map(function (o) { const ok = o.two >= MIN_GROUP; return [o.name, o.two, ok ? String(o.b) : '', ok ? String(o.a) : '']; }) };
+  const names = PHASES.map(function (p) { return p[0]; }), five = names.map(function () { return '0'; });
+  const c1 = { title: 'Inner Compass: ' + d.comp.any + ' of ' + d.joined + ' joined students have begun, ' + d.comp.every + ' have completed all five phases', head: ['Phase', 'Begun', 'All four missions', 'Mission 1', 'Mission 2', 'Mission 3', 'Mission 4'], fmt: ['@', '0', '0', '0', '0', '0', '0'], rows: d.comp.phases };
+  const c2 = { title: 'Inner Compass by branch: students who completed each phase', head: ['Branch'].concat(names), fmt: ['@'].concat(five), rows: d.comp.branch };
+  const c3 = { title: 'Inner Compass by class: students who completed each phase', head: ['Class'].concat(names), fmt: ['@'].concat(five), rows: d.comp.batch };
+  const c4 = { title: 'Inner Compass: where students have stopped (quiet for ' + quiet + ' days; ' + GROW_DAYS + ' days while waiting for day 21)', head: ['Phase', 'Next mission', 'Students'], fmt: ['@', '@', '@'], rows: d.comp.stop.length ? d.comp.stop : [['Nobody now', '', '']] };
   const help = { title: 'Where to help (all classes together; each class is in the sheet "Where to help")', head: ['What we see', 'What may help'], fmt: ['@', '@'],
     rows: !d.help ? [['Too early: fewer than ' + MIN_GROUP + ' students have joined', '']] : d.help.length ? d.help : [['Going well', 'Thank the classes, and go on.']] };
   const wh = put_('Where to help', [{ title: 'Where to help', big: true, rows: [['Refreshed ' + stamp + '. For planning circles only, and not for marks or for comparing classes.']] },
     { head: ['Class', 'What we see', 'What may help'], fmt: ['@', '@', '@'], rows: d.helpClass },
     { rows: [['Mentor page: https://kcet-aipro.github.io/UHV-Saarathi/?c=kcet#mentor']] }]);
   [170, 430, 560].forEach(function (w, i) { wh.s.setColumnWidth(i + 1, w); });
-  const db = put_('Dashboard', [{ title: 'UHV with Saarathi: dashboard', big: true, rows: [['Refreshed ' + stamp]] }, warn, help, people, obj, move, stops, batch, branch, self, circ]);
+  const db = put_('Dashboard', [{ title: 'UHV with Saarathi: dashboard', big: true, rows: [['Refreshed ' + stamp]] }, warn, help, people, obj, move, stops, batch, branch, self, c1, c4, c3, c2, circ]);
   const chart = function (key, cols, title, row) {
     const a = db.at[key];
     db.s.insertChart(db.s.newChart().asColumnChart().addRange(db.s.getRange(a.row, 1, a.n + 1, cols)).setNumHeaders(1).setPosition(row, 9, 0, 0).setOption('title', title).setOption('width', 620).setOption('height', 300).setOption('colors', ['#d93a2b', '#00798c']).setOption('vAxis', { minValue: 0 }).build());
@@ -352,8 +389,8 @@ function refresh() {
 
   const rp = put_('Report', [
     { title: 'Universal Human Values: participation report', big: true, rows: [[String(set.College || '')], [String(set.Cohort || '')], ['Prepared for: ' + String(set.Teacher || '')], ['Data as on ' + stamp]] },
-    people, obj, move, stops, batch, branch, circ, self,
-    { title: 'How to read this', rows: [['"Understood": the student can tell outside pressure from their own view in a new situation. "Applied": they also choose a question and a reason that are their own.'], ['"Tried a small action" is what students themselves report.'], ['These show understanding and reported practice. They do not measure a student\'s values, and a change cannot be credited to the site alone.'], ['The self-check is the student\'s own view. A lower end score can mean more honest self-observation.'], ['No individual student is named in this report.']] }]);
+    people, obj, move, stops, batch, branch, c1, c3, c2, circ, self,
+    { title: 'How to read this', rows: [['"Understood": the student can tell outside pressure from their own view in a new situation. "Applied": they also choose a question and a reason that are their own.'], ['"Tried a small action" is what students themselves report.'], ['These show understanding and reported practice. They do not measure a student\'s values, and a change cannot be credited to the site alone.'], ['Inner Compass counts only completed missions. What a student wrote or chose is never received. Every phase is optional and open to every year, so a low number is not a failure.'], ['The self-check is the student\'s own view. A lower end score can mean more honest self-observation.'], ['No individual student is named in this report.']] }]);
   rp.s.setHiddenGridlines(true);
   [db.s, rp.s].forEach(function (s) { s.setColumnWidth(1, 430); });
 }

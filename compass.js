@@ -1,5 +1,5 @@
 /* Inner Compass (#compass) and its first phase, Arrive (#arrive). Loaded only when opened. Phase 2 is know.js.
-   Original content created at KCET. Everything here stays on the phone; nothing on these pages is sent to a teacher.
+   Original content created at KCET. Answers stay on the phone. For a student who joined a class, app.js sends only "mission completed".
    Every text is [English, Tamil, Thanglish]. A later phase under review sets taReviewed to false. */
 const CX = {
   taReviewed: true, // approved 2 Jan 2027
@@ -19,7 +19,7 @@ const CX = {
   all: ["All five phases are lit. The compass is yours now. Come back whenever a road is not clear.", "ஐந்து கட்டங்களும் ஒளிர்கின்றன. திசைகாட்டி இனி உங்களுடையது. பாதை தெளிவாக இல்லாதபோது திரும்பி வாருங்கள்.", "அஞ்சு phases-உம் light ஆயிடுச்சு. Compass இனி உங்களோடது. Road clear-ஆ இல்லாதப்போ திரும்பி வாங்க."],
   g21: ["My 21 days", "என் 21 நாட்கள்", "என் 21 நாள்"], gDay: ["Day", "நாள்", "Day"], gGo: ["Water my palm", "என் பனைக்கு நீர் ஊற்று", "என் பனைக்கு தண்ணி ஊத்து"],
   gc: [["Why", "ஏன்", "Why"], ["How", "எப்படி", "How"], ["What", "என்ன", "What"]],
-  priv: ["Everything you do here stays on this phone. Your teacher does not see it.", "இங்கே நீங்கள் செய்வது அனைத்தும் இந்தக் கைபேசியிலேயே இருக்கும். உங்கள் ஆசிரியர் பார்ப்பதில்லை.", "இங்க நீங்க பண்ற எல்லாமே இந்த phone-லயே இருக்கும். உங்க teacher பார்க்க மாட்டாங்க."],
+  priv: ["What you write and choose here stays on this phone. If you have joined a class, your teacher sees only which missions you completed.", "நீங்கள் இங்கே எழுதுவதும் தேர்ந்தெடுப்பதும் இந்தக் கைபேசியிலேயே இருக்கும். வகுப்பில் இணைந்திருந்தால், எந்தப் பணிகளை முடித்தீர்கள் என்பதை மட்டும் ஆசிரியர் பார்ப்பார்.", "நீங்க இங்க எழுதுறதும் choose பண்றதும் இந்த phone-லயே இருக்கும். Class-ல join பண்ணியிருந்தா, எந்த missions முடிச்சீங்கன்னு மட்டும் teacher பார்ப்பாங்க."],
   cred: ["Original content created at KCET, Cuddalore. Influenced by the UHV-I course and by campus well-being programmes that use a daily quiet pause.", "கடலூர் KCET-இல் உருவாக்கப்பட்ட சொந்த உள்ளடக்கம். UHV-I பாடத்திட்டமும், தினசரி அமைதியைப் பயன்படுத்தும் கல்லூரி நலத் திட்டங்களும் இதற்குத் தூண்டுதல்.", "Cuddalore KCET-ல உருவான சொந்த content. UHV-I course-உம், daily pause use பண்ற campus well-being programmes-உம் இதுக்கு inspiration."],
   fin: ["Light this point", "இந்தத் திசையை ஒளிரச் செய்", "இந்த point-ஐ light பண்ணு"], nextM: ["Next mission", "அடுத்த பணி", "Next mission"], need: ["Finish the activity above, and this point can be lit.", "மேலே உள்ள செயலை முடித்தால், இந்தத் திசை ஒளிரும்.", "மேல இருக்கிற activity-ஐ முடிச்சா, இந்த point light ஆகும்."],
   lit: ["points lit", "திசைகள் ஒளிர்கின்றன", "points light ஆச்சு"], again: ["Change my answers", "என் பதில்களை மாற்று", "என் answers-ஐ மாத்து"]

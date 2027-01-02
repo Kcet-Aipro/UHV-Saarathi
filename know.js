@@ -1,5 +1,5 @@
 /* Inner Compass, phase 2: Know (#know). Needs compass.js. Strengths map, one growing edge and a vision card.
-   Original content created at KCET. Everything stays on the phone. Every text is [English, Tamil, Thanglish]. */
+   Original content created at KCET. Answers stay on the phone. Every text is [English, Tamil, Thanglish]. */
 const KN = {
   taReviewed: true, // approved 2 Jan 2027
   own: ["Or write your own", "அல்லது சொந்தமாக எழுதுங்கள்", "இல்ல சொந்தமா எழுதுங்க"],

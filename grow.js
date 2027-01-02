@@ -1,5 +1,5 @@
 /* Inner Compass, phase 3: Grow (#grow). Needs compass.js and know.js. One habit, 21 days, no streaks.
-   Original content created at KCET. Everything stays on the phone. Every text is [English, Tamil, Thanglish].
+   Original content created at KCET. Answers stay on the phone. Every text is [English, Tamil, Thanglish].
    Smoking, alcohol, drugs, food and body weight are never tracked here: those words open a door to a person instead. */
 const GR = {
   taReviewed: true, // approved 2 Jan 2027
