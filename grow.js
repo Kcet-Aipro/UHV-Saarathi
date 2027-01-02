@@ -2,7 +2,7 @@
    Original content created at KCET. Everything stays on the phone. Every text is [English, Tamil, Thanglish].
    Smoking, alcohol, drugs, food and body weight are never tracked here: those words open a door to a person instead. */
 const GR = {
-  taReviewed: false,
+  taReviewed: true, // approved 2 Jan 2027
   sub: ["Is it about smoking, alcohol or drugs?", "புகை, மது அல்லது போதைப்பொருள் பற்றியதா?", "Smoking, alcohol இல்ல drugs பத்தியா?"],
   subA: ["Thank you for thinking about it. That takes courage. A 21-day page is not the right help for this, and you need not do it alone. Trained people listen without scolding, and the call is free.", "இதைப் பற்றி யோசித்ததற்கு நன்றி. அதற்குத் துணிவு வேண்டும். இதற்கு 21 நாள் பக்கம் சரியான உதவி அல்ல, நீங்கள் தனியாகச் சமாளிக்க வேண்டியதும் இல்லை. பயிற்சி பெற்றவர்கள் திட்டாமல் கேட்பார்கள், அழைப்பு இலவசம்.", "இதை பத்தி யோசிச்சதுக்கு thanks. அதுக்கு தைரியம் வேணும். இதுக்கு 21 நாள் page சரியான help இல்ல, நீங்க தனியா சமாளிக்கவும் வேண்டாம். Trained ஆனவங்க திட்டாம கேட்பாங்க, call free."],
   subL: [["De-addiction helpline (alcohol, drugs)", "போதை மீட்பு உதவி எண் (மது, போதைப்பொருள்)", "De-addiction helpline (alcohol, drugs)"], ["National Tobacco Quitline", "புகையிலை விடுவதற்கான தேசிய உதவி எண்", "Tobacco விட national quitline"]],
