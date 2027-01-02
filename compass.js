@@ -1,8 +1,8 @@
 /* Inner Compass (#compass) and its first phase, Arrive (#arrive). Loaded only when opened.
    Original content created at KCET. Everything here stays on the phone; nothing on these pages is sent to a teacher.
-   Every text is [English, Tamil, Thanglish]. When the Tamil is approved, set CX.taReviewed to true. */
+   Every text is [English, Tamil, Thanglish]. A later phase under review sets taReviewed to false. */
 const CX = {
-  taReviewed: false,
+  taReviewed: true, // approved 2 Jan 2027
   t: ["Inner Compass", "உள் திசைகாட்டி", "Inner Compass"],
   s: ["A road changes with every year of college. A compass goes with you. Five phases, a few minutes at a time, and one quiet pause a day.", "கல்லூரியின் ஒவ்வோர் ஆண்டும் பாதை மாறும். திசைகாட்டி உங்களுடனேயே வரும். ஐந்து கட்டங்கள், ஒரு நேரத்தில் சில நிமிடங்கள், நாளுக்கு ஒரு அமைதியான இடைவேளை.", "College-ல ஒவ்வொரு year-உம் road மாறும். Compass உங்ககூடவே வரும். அஞ்சு phases, ஒரு நேரத்துல சில நிமிஷம், ஒரு நாளைக்கு ஒரு அமைதியான pause."],
   path: ["Five phases", "ஐந்து கட்டங்கள்", "அஞ்சு phases"], pathS: ["The years are only a suggestion. Begin where you are.", "ஆண்டுகள் ஒரு பரிந்துரை மட்டுமே. நீங்கள் இருக்கும் இடத்திலிருந்து தொடங்குங்கள்.", "Year எல்லாம் ஒரு suggestion தான். நீங்க இருக்கிற இடத்துல இருந்து start பண்ணுங்க."],

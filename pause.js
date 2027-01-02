@@ -1,7 +1,7 @@
 /* The daily pause (#pause): one or three quiet minutes. Secular and optional. Nothing here is sent to a teacher.
    It is a rest for the mind, not a treatment. Every text is [English, Tamil, Thanglish]. */
 const PZ = {
-  taReviewed: false,
+  taReviewed: true, // approved 2 Jan 2027
   t: ["The daily pause", "தினசரி அமைதி", "Daily pause"], s: ["The bus stops for a few minutes, and nobody needs anything from you.", "பேருந்து சில நிமிடங்கள் நிற்கிறது. யாருக்கும் உங்களிடமிருந்து எதுவும் தேவையில்லை.", "Bus கொஞ்ச நிமிஷம் நிக்குது. யாருக்கும் உங்ககிட்ட இருந்து எதுவும் வேண்டாம்."],
   why: ["A lake shows the sky only when its water is still. In three quiet minutes you can see what is really going on inside, before the day decides for you.", "நீர் அசையாதபோதுதான் ஏரியில் வானம் தெரியும். மூன்று நிமிட அமைதியில், உள்ளே உண்மையில் என்ன நடக்கிறது என்று பார்க்கலாம், நாள் உங்களுக்காக முடிவு செய்யும் முன்.", "தண்ணி அசையாம இருந்தாதான் ஏரியில வானம் தெரியும். மூணு நிமிஷ அமைதியில, உள்ள உண்மையா என்ன நடக்குதுன்னு பார்க்கலாம், நாள் உங்களுக்காக decide பண்றதுக்கு முன்னாடி."],
   q1: ["What will you rest on?", "எதில் கவனம் வைப்பீர்கள்?", "எதுல கவனம் வைப்பீங்க?"],
