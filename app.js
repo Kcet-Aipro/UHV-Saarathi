@@ -65,7 +65,7 @@ const OPEN = C.stops.map((_, i) => i + 1).filter(isOpen);
 /* Files that are not needed at once are fetched when a page asks for them. file() gives false when the network fails. */
 const got = {}, file = f => got[f] || (got[f] = new Promise(ok => { const s = document.createElement("script"); s.src = f + ".js"; s.async = false; s.onload = () => ok(true); s.onerror = () => { s.remove(); delete got[f]; ok(false); }; document.head.append(s); }));
 const need = n => STOPS[n] ? Promise.resolve(true) : file("stop" + n);
-const USES = { further: ["further"], mentor: ["further", "mentor", "circle"], end: ["further", "end"], together: ["pages"], about: ["pages"], compass: ["compass"], arrive: ["compass"], know: ["compass", "know"], grow: ["compass", "know", "grow"], work: ["compass", "know", "work"], pause: ["pause"] };
+const USES = { further: ["further"], mentor: ["further", "mentor", "circle"], end: ["further", "end"], together: ["pages"], about: ["pages"], compass: ["compass"], arrive: ["compass"], know: ["compass", "know"], grow: ["compass", "know", "grow"], work: ["compass", "know", "work"], give: ["compass", "know", "grow", "work", "give"], pause: ["pause"] };
 
 /* ---- voice ---- */
 let talkBtn = null, player = null;
@@ -253,7 +253,7 @@ window.APP = { L, C, T, get S() { return S; }, $, OPEN, openPerson, need, tbl, s
 let cur = "";
 const have = new Set(), LOADX = ["This page could not be loaded. Check your network and try again.", "இந்தப் பக்கத்தைத் திறக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.", "இந்த page load ஆகல. Network-ஐ check பண்ணி மறுபடி try பண்ணுங்க."], LOADB = ["Try again", "மீண்டும் முயல்க", "மறுபடி try பண்ணு"];
 function chrome(h) {
-  $("#nav").innerHTML = [["home", T.home], ["compass", T.comp], ["missions", X.quests], ["tickets", T.pass], ["together", T.tog], ["about", T.about]].map(([k, t]) => `<a href="#${k}" ${h === k || (k === "compass" && ["arrive", "know", "grow", "work", "pause"].includes(h)) ? 'aria-current="page"' : ""}>${L(t)}</a>`).join("");
+  $("#nav").innerHTML = [["home", T.home], ["compass", T.comp], ["missions", X.quests], ["tickets", T.pass], ["together", T.tog], ["about", T.about]].map(([k, t]) => `<a href="#${k}" ${h === k || (k === "compass" && ["arrive", "know", "grow", "work", "give", "pause"].includes(h)) ? 'aria-current="page"' : ""}>${L(t)}</a>`).join("");
   [0, 1, 2].forEach(i => $("#lang-" + i).setAttribute("aria-pressed", S.lang === i));
   $("#ask").innerHTML = `<b>${L(T.ask)}</b>${GUIDE}`; $("#ask").setAttribute("aria-label", L(T.ask));
   $("#foot").innerHTML = `<div class="in"><p>Created by ${C.faculty}, ${C.college}</p><p>Influenced by the UHV-I course of UHV Foundation and AICTE. ${C.tamilReviewed ? "" : L(T.draft)}</p></div>`;
@@ -275,7 +275,7 @@ function render(top) {
   }
   const h = location.hash.slice(1) || "home", m = /^stop-(\d+)$/.exec(h), n = m && isOpen(+m[1]) ? +m[1] : 0;
   document.documentElement.lang = S.lang ? "ta" : "en";
-  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : h === "further" && C.askFurther ? further() : h === "mentor" ? mentor() : h === "end" ? endPage() : h === "compass" ? compassPage() : h === "arrive" ? arrivePage() : h === "know" ? knowPage() : h === "grow" ? growPage() : h === "work" ? workPage() : h === "pause" ? pausePage() : home();
+  $("#main").innerHTML = n ? stop(n) : h === "tickets" ? tickets() : h === "missions" ? missions() : h === "together" ? together() : h === "about" ? about() : h === "further" && C.askFurther ? further() : h === "mentor" ? mentor() : h === "end" ? endPage() : h === "compass" ? compassPage() : h === "arrive" ? arrivePage() : h === "know" ? knowPage() : h === "grow" ? growPage() : h === "work" ? workPage() : h === "give" ? givePage() : h === "pause" ? pausePage() : home();
   if (h === "further") furtherFill();
   if (h === "mentor") mentorFill();
   if (h === "end") endFill();
@@ -481,7 +481,7 @@ if (window.speechSynthesis) speechSynthesis.getVoices();
 /* The page shows at once. A returning learner's own stops follow, then the next one on a quiet moment. */
 render(true);
 Promise.all(OPEN.filter(n => { const s = S.stops[n]; return !STOPS[n] && s && (s.choice != null || s.act != null || s.punched || (s.sort || []).length); }).map(need)).then(r => {
-  if (r.length && !cur && !/^(further|mentor|together|about|compass|arrive|know|grow|work|pause)$/.test(location.hash.slice(1)) && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) render();
+  if (r.length && !cur && !/^(further|mentor|together|about|compass|arrive|know|grow|work|give|pause)$/.test(location.hash.slice(1)) && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) render();
   sync();
   const nx = OPEN.find(n => !st(n).punched && !STOPS[n]); if (nx) setTimeout(need, 2500, nx);
 });

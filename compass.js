@@ -11,11 +11,12 @@ const CX = {
     [["Know", "அறிதல்", "Know"], ["Year 1: my strengths and my vision", "முதல் ஆண்டு: என் பலங்களும் என் கனவும்", "Year 1: என் strengths, என் vision"], "#00798c"],
     [["Grow", "வளர்தல்", "Grow"], ["Year 2: one habit, 21 days", "இரண்டாம் ஆண்டு: ஒரு பழக்கம், 21 நாட்கள்", "Year 2: ஒரு habit, 21 நாள்"], "#2f8f4e"],
     [["Work", "பணி", "Work"], ["Year 3: right choices in my own field", "மூன்றாம் ஆண்டு: என் துறையில் சரியான தேர்வுகள்", "Year 3: என் field-ல சரியான choices"], "#6b3fa0"],
-    [["Give", "அளித்தல்", "Give"], ["Final year: walk beside a junior", "இறுதி ஆண்டு: ஒரு இளையவருக்குத் துணை", "Final year: ஒரு junior-க்கு துணை"], "#b8560f"]
+    [["Give", "அளித்தல்", "Give"], ["Final year: walk beside one person", "இறுதி ஆண்டு: ஒருவருக்குத் துணையாக நடப்பது", "Final year: ஒருத்தருக்கு துணையா நடக்கிறது"], "#b8560f"]
   ],
   soon: ["Being prepared", "தயாராகிறது", "Ready ஆகுது"], now: ["Open now", "இப்போது திறந்துள்ளது", "இப்போ open"], done: ["Completed", "நிறைவடைந்தது", "முடிஞ்சது"],
   go: ["Begin", "தொடங்கு", "Start"], cont: ["Continue", "தொடர்க", "Continue"], see: ["Open", "திற", "Open"], nextP: ["Next phase", "அடுத்த கட்டம்", "Next phase"],
   pz: ["The daily pause", "தினசரி அமைதி", "Daily pause"], pzS: ["Three minutes of quiet with Saarathi. Eyes open or closed, as you like.", "சாரதியுடன் மூன்று நிமிட அமைதி. கண்கள் திறந்தோ மூடியோ, உங்கள் விருப்பம்.", "Saarathi-யோட மூணு நிமிஷம் அமைதி. கண்ணு open-ஆவோ close-ஆவோ, உங்க இஷ்டம்."], pzB: ["Take a pause", "சற்று அமைதி", "ஒரு pause எடு"],
+  all: ["All five phases are lit. The compass is yours now. Come back whenever a road is not clear.", "ஐந்து கட்டங்களும் ஒளிர்கின்றன. திசைகாட்டி இனி உங்களுடையது. பாதை தெளிவாக இல்லாதபோது திரும்பி வாருங்கள்.", "அஞ்சு phases-உம் light ஆயிடுச்சு. Compass இனி உங்களோடது. Road clear-ஆ இல்லாதப்போ திரும்பி வாங்க."],
   g21: ["My 21 days", "என் 21 நாட்கள்", "என் 21 நாள்"], gDay: ["Day", "நாள்", "Day"], gGo: ["Water my palm", "என் பனைக்கு நீர் ஊற்று", "என் பனைக்கு தண்ணி ஊத்து"],
   gc: [["Why", "ஏன்", "Why"], ["How", "எப்படி", "How"], ["What", "என்ன", "What"]],
   priv: ["Everything you do here stays on this phone. Your teacher does not see it.", "இங்கே நீங்கள் செய்வது அனைத்தும் இந்தக் கைபேசியிலேயே இருக்கும். உங்கள் ஆசிரியர் பார்ப்பதில்லை.", "இங்க நீங்க பண்ற எல்லாமே இந்த phone-லயே இருக்கும். உங்க teacher பார்க்க மாட்டாங்க."],
@@ -99,10 +100,11 @@ const cxA = () => { const S = APP.S; S.cx = S.cx || {}; return S.cx.a = S.cx.a |
 const cxK = () => { cxA(); const c = APP.S.cx; return c.k = c.k || { at: 0, mom: [{}, {}, {}], me: [], who: "", said: "", them: [], hurt: false, edge: null, edgeOwn: "", prac: null, pracOwn: "", when: null, vis: [null, null, null], visOwn: ["", "", ""], mine: null, on: "", took: null, done: [] }; };
 const cxG = () => { cxA(); const c = APP.S.cx; return c.g = c.g || { at: 0, h: null, own: "", pr: null, prOwn: "", tr: null, trOwn: "", pl: null, plOwn: "", start: "", days: {}, time: "", rev: {}, end: null, learnt: "", done: [] }; };
 const cxW = () => { cxA(); const c = APP.S.cx; return c.w = c.w || { at: 0, br: null, see: null, tap: [], forgot: null, c: {}, q: [], keep: null, why: "", line: null, lineOwn: "", say: null, sayOwn: "", on: "", done: [] }; };
+const cxV = () => { cxA(); const c = APP.S.cx; return c.v = c.v || { at: 0, p: [{}, {}, {}], thx: null, talk: [], kind: null, who: "", svc: null, svcOwn: "", rule: [], met: ["", "", ""], saw: ["", "", ""], ln: ["", "", ""], on: "", done: [] }; };
 /* Day number of the 21 days, 1 on the first day; 0 before the start. */
 const cxNth = s => s ? Math.round((new Date(cxDay() + "T12:00") - new Date(s + "T12:00")) / 864e5) + 1 : 0;
 /* Phases that are open: [page, its saved answers]. Add a line here when a new phase is ready. */
-const CXP = [["arrive", cxA], ["know", cxK], ["grow", cxG], ["work", cxW]], CXC = ["#d93a2b", "#00798c", "#2f8f4e", "#6b3fa0"];
+const CXP = [["arrive", cxA], ["know", cxK], ["grow", cxG], ["work", cxW], ["give", cxV]], CXC = ["#d93a2b", "#00798c", "#2f8f4e", "#6b3fa0"];
 const cxLit = (a = cxA()) => [0, 1, 2, 3].filter(i => a.done[i]).length;
 const cxDay = (k = 0) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const cxShow = s => new Date(s + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" });
@@ -116,8 +118,8 @@ function cxDial(a = cxA()) {
   return `<svg class="dial${all ? " all" : ""}" viewBox="-4 -4 308 308" role="img" aria-label="${cxLit(a)} / 4 ${APP.L(CX.lit)}"><circle cx="150" cy="150" r="130" fill="#1c1436" stroke="#ffc629" stroke-width="7"/><circle cx="150" cy="150" r="104" fill="none" stroke="#ffffff33" stroke-width="2" stroke-dasharray="2 10"/>${star}<g class="ndl" style="transform:rotate(${turn}deg)"><path d="M150 62l9 88h-18z" fill="#ffc629"/><path d="M150 228l9-78h-18z" fill="#f6f0ff"/></g><circle cx="150" cy="150" r="10" fill="#1c1436" stroke="#ffc629" stroke-width="4"/>${dots}</svg>`;
 }
 function compassPage() {
-  const L = APP.L, f = CXP.findIndex(p => cxLit(p[1]()) < 4), i0 = f < 0 ? CXP.length - 1 : f, a = CXP[i0][1](), n = cxLit(a), on = n || a.at || (a.bag || []).length || (a.mom || []).some(m => m.s != null) || a.h != null || a.br != null;
-  return `<section class="cxhero"><div class="in"><div><h1>${L(CX.t)}</h1><p>${L(CX.s)}</p>${cxTa()}<div class="row"><a class="btn go" href="#${CXP[i0][0]}">${L(n === 4 ? CX.see : on ? CX.cont : CX.go)}: ${L(CX.ph[i0][0])}</a><a class="btn" href="#pause">${L(CX.pzB)}</a></div><p><b>${n} / 4</b> ${L(CX.lit)}</p></div>${cxDial(a)}</div></section>
+  const L = APP.L, f = CXP.findIndex(p => cxLit(p[1]()) < 4), i0 = f < 0 ? CXP.length - 1 : f, a = CXP[i0][1](), n = cxLit(a), on = n || a.at || (a.bag || []).length || (a.mom || []).some(m => m.s != null) || a.h != null || a.br != null || (a.p || []).some(m => m.w != null);
+  return `<section class="cxhero"><div class="in"><div><h1>${L(CX.t)}</h1><p>${L(CX.s)}</p>${cxTa()}<div class="row"><a class="btn go" href="#${CXP[i0][0]}">${L(n === 4 ? CX.see : on ? CX.cont : CX.go)}: ${L(CX.ph[i0][0])}</a><a class="btn" href="#pause">${L(CX.pzB)}</a></div><p><b>${n} / 4</b> ${L(CX.lit)}</p>${f < 0 ? `<p><b>${L(CX.all)}</b></p>` : ""}</div>${cxDial(a)}</div></section>
 <section class="band"><div class="in"><h2>${L(CX.path)}</h2><p>${L(CX.pathS)}</p><ol class="route">${CX.ph.map((p, i) => { const o = CXP[i], k = o ? cxLit(o[1]()) : 0; return `<li class="${o ? "open" : ""}" style="--c:${p[2]}"><i>${i + 1}</i>${o ? `<a href="#${o[0]}">${L(p[0])}</a>` : `<b>${L(p[0])}</b>`}<span class="cxs">${L(p[1])}</span><small>${!o ? L(CX.soon) : k === 4 ? L(CX.done) : k ? `${k} / 4 ${L(CX.lit)}` : L(CX.now)}</small></li>`; }).join("")}</ol></div></section>
 ${cxG().start && cxNth(cxG().start) <= 21 ? `<section class="band"><div class="in"><h2>${L(CX.g21)}</h2><p>${L(CX.gDay)} ${cxNth(cxG().start)} / 21</p><a class="btn go" href="#grow">${L(CX.gGo)}</a></div></section>` : ""}
 <section class="band soft"><div class="in"><h2>${L(CX.pz)}</h2><p>${L(CX.pzS)}</p><p><a class="btn go" href="#pause">${L(CX.pzB)}</a></p></div></section>
