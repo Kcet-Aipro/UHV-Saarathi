@@ -1,6 +1,6 @@
 /* Inner Compass, phase 5: Give (#give). Needs compass.js, know.js, grow.js and work.js (the last mission looks back on all phases).
    Original content created at KCET. Everything stays on the phone. Every text is [English, Tamil, Thanglish]. */
-const GV = { taReviewed: false, call: ["Talk to a person", "ஒருவரிடம் பேசுங்கள்", "ஒருத்தர்கிட்ட பேசுங்க"] };
+const GV = { taReviewed: true, /* approved 2 Jan 2027 */ call: ["Talk to a person", "ஒருவரிடம் பேசுங்கள்", "ஒருத்தர்கிட்ட பேசுங்க"] };
 HEADS.v = ["#9a5f38", "#1c1436", "#5fa8d3", 0]; // Selvam, the first-year student of Mission 2
 const GVE = [
   { n: ["Who walked beside me?", "என்னுடன் நடந்தவர் யார்?", "என்கூட நடந்தது யாரு?"], col: "#b8560f",
