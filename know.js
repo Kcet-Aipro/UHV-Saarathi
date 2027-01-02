@@ -1,7 +1,7 @@
 /* Inner Compass, phase 2: Know (#know). Needs compass.js. Strengths map, one growing edge and a vision card.
    Original content created at KCET. Everything stays on the phone. Every text is [English, Tamil, Thanglish]. */
 const KN = {
-  taReviewed: false,
+  taReviewed: true, // approved 2 Jan 2027
   own: ["Or write your own", "அல்லது சொந்தமாக எழுதுங்கள்", "இல்ல சொந்தமா எழுதுங்க"],
   map: ["My strengths kolam", "என் பலங்களின் கோலம்", "என் strengths கோலம்"],
   /* nine strengths, one for each dot of the kolam */
